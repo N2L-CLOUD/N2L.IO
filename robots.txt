@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /n2l-design-test.html
+Disallow: /login.html
+Disallow: /join.html
 
 Sitemap: https://n2l.dev/sitemap.xml

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 332 120" fill="none" aria-label="N2L">
+  <!-- N: Crisp architectural stems + clean double diagonal -->
+  <path d="M8 10H26L100 90V10H117V110H101L25 28V110H8V10Z" fill="#F5F4F0"/>
+  <path d="M35 50L90 110H70L35 71V50Z" fill="#F5F4F0"/>
+
+  <!-- Balanced 4-node neural constellation inside N -->
+  <g stroke="#4FD1FF" stroke-width="2.8" stroke-linecap="round">
+    <line x1="58" y1="20" x2="84" y2="38"/>
+    <line x1="84" y1="38" x2="44" y2="86"/>
+    <line x1="44" y1="86" x2="66" y2="100"/>
+  </g>
+  <circle cx="58" cy="20" r="5.8" fill="#4FD1FF"/>
+  <circle cx="84" cy="38" r="6.5" fill="#4FD1FF"/>
+  <circle cx="44" cy="86" r="5.8" fill="#4FD1FF"/>
+  <circle cx="66" cy="100" r="5.2" fill="#4FD1FF"/>
+
+  <!-- 2: Chamfered geometric 2 -->
+  <path d="M140 29L159 10H205L224 29V55L163 94H226L213 110H140V93L206 49V34L197 25H166L156 35V45L140 38V29Z" fill="#F5F4F0"/>
+
+  <!-- L: Vertical stem + 45-deg chamfered horizontal foot -->
+  <path d="M246 10H264V94H324L311 110H246V10Z" fill="#F5F4F0"/>
+</svg>

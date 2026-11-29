@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-lab="spatial">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>N2L.dev &mdash; Applied AI Innovation Lab</title>
   <meta name="description" content="Applied AI innovation &mdash; building breakthrough media platforms, spatial intelligence tools, and next-generation software products powered by world-class agentic systems.">
   <link rel="canonical" href="https://n2l.dev/">
+  <link rel="icon" type="image/svg+xml" href="assets/svg/favicon.svg">
 
   <!-- JSON-LD Structured Data for Search Engine & AI Model Entity Recognition -->
   <script type="application/ld+json">
@@ -25,9 +26,10 @@
         },
         "sameAs": [
           "https://tekbeacon.org",
+          "https://probablesounds.com",
           "https://n2l.dev/about.html"
         ],
-        "description": "AI researcher, founder, and builder of Neural Net Labs (N2L.dev) and TekBeacon, focused on agentic AI systems, spatial intelligence, and media platforms for the Fourth Industrial Revolution."
+        "description": "AI researcher, founder, and builder of Neural Net Labs (N2L.dev), TekBeacon, and Probable Sounds VFX Studio, focused on agentic AI systems, spatial intelligence, and media platforms for the Fourth Industrial Revolution."
       },
       {
         "@type": "Organization",
@@ -46,838 +48,456 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <nav class="site-nav nav-cyan" id="site-nav">
-    <a href="index.html" class="logo-container">
-      <img src="./Upscaled Website Images/Logos/enhanced_N2L_primary_logo_2.png" alt="N2L Logo" class="logo-img">
+  <header class="site-header" id="site-header">
+    <a href="index.html" class="brand-lockup" aria-label="Neural Net Labs Home">
+      <img src="assets/svg/n2l-mark.svg" alt="N2L" class="brand-mark" width="88" height="32">
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-meta">
+        <span class="brand-title">Neural Net Labs</span>
+        <span class="brand-sub">N2L.DEV</span>
+      </span>
     </a>
-    <div class="nav-links" id="nav-links">
+
+    <nav class="nav-links" aria-label="Primary">
       <a href="#mission" class="nav-link">Mission</a>
       <a href="#labs" class="nav-link">Our Labs</a>
       <a href="#projects" class="nav-link">Projects</a>
+      <a href="#atlas" class="nav-link">ATLAS</a>
       <a href="about.html" class="nav-link">About</a>
-      
+    </nav>
+
+    <div class="header-actions">
+      <a href="#contact" class="btn-ghost btn-sm header-cta-desktop">Contact</a>
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">MENU</button>
     </div>
-    <div class="nav-cta" style="display: flex; align-items: center; justify-content: flex-end;">
-      <a href="#contact" class="btn btn-primary glow-btn">Contact</a>
-    </div>
-  </nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <nav class="mobile-drawer-nav" aria-label="Mobile Primary">
+      <a href="#mission" class="mobile-drawer-link">Mission <span>01</span></a>
+      <a href="#labs" class="mobile-drawer-link">Our Labs <span>02</span></a>
+      <a href="#projects" class="mobile-drawer-link">Projects <span>03</span></a>
+      <a href="#atlas" class="mobile-drawer-link">ATLAS World Models <span>04</span></a>
+      <a href="about.html" class="mobile-drawer-link">About <span>05</span></a>
+      <a href="#contact" class="mobile-drawer-link">Contact <span>06</span></a>
+    </nav>
+    <a href="#contact" class="btn-solid">Contact →</a>
+  </div>
 
   <main>
-    <section class="hero" id="home" style="padding-top: 150px; padding-bottom: 1rem;">
-      <div class="hero-bg">
-        <img src="./Upscaled Website Images/Hero Images/enhanced_N2L_homepage_hero_image.png" alt="N2L Abstract Neural Network Hero Background">
-      </div>
-      <div class="hero-content">
-        <a href="#labs" class="hero-eyebrow" style="text-decoration:none; color:inherit;">Neural Net Labs</a>
+    <!-- ====================================================================
+         Centered Hero — Animated Stats Ledger + Centered 3D Geodesic Core
+         ==================================================================== -->
+    <section class="hero-stage" id="home">
+      <div class="hero-main">
+        <a href="#labs" class="hero-eyebrow-tag">
+          <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+          <span>Neural Net Labs</span>
+        </a>
 
-        <!-- Stats Bar -->
         <div class="stats-bar" id="stats">
           <div class="stats-grid">
             <div class="stat-item">
-              <span class="stat-number" data-target="3" data-static="true">0</span>
+              <span class="stat-number" data-target="3">0</span>
               <span class="stat-label">Active Labs</span>
             </div>
             <div class="stat-item">
-              <span class="stat-number" data-target="1" data-static="true">0</span>
-              <span class="stat-label">Live Project</span>
+              <span class="stat-number" data-target="2">0</span>
+              <span class="stat-label">Live Projects</span>
             </div>
             <div class="stat-item">
-              <span class="stat-number" data-target="5" data-static="true">0</span>
+              <span class="stat-number" data-target="5">0</span>
               <span class="stat-label">In Development</span>
             </div>
             <div class="stat-item">
-              <span class="stat-number" data-target="1" data-static="true">0</span>
+              <span class="stat-number" data-target="1">0</span>
               <span class="stat-label">Unified Platform</span>
             </div>
           </div>
         </div>
 
-        <h1 class="hero-headline"><span style="color: #ffffff;">The Fourth Industrial Revolution</span><br><span class="accent">needs a map</span></h1>
-        <p class="hero-tagline" style="font-weight: 400;"><span style="color: #ffffff;">Media platforms, spatial systems, and agentic products &mdash; built to </span><span class="accent">turn emerging technology into understanding, capability, and real-</span><span style="color: #ffffff;">world execution.</span></p>
-        
-      </div>
+        <h1 class="hero-display">The Fourth Industrial Revolution <br><span class="accent">needs a map.</span></h1>
 
-    </section>
+        <p class="hero-subcopy">
+          Media platforms, spatial systems, and agentic products &mdash; built to <span class="accent">turn emerging technology into understanding, capability, and real-world execution.</span>
+        </p>
 
-    <section class="mission-section" id="mission" style="width: 95%; max-width: var(--content-wide); padding-left: var(--space-8); padding-right: var(--space-8);">
-      <div class="section-eyebrow">The Mission</div>
-      <h2 class="mission-statement" style="color: white; font-size: var(--text-lg); font-weight: 400; max-width: 900px; margin-left: auto; margin-right: auto; line-height: 1.6;">Neural Net Labs maps the connective tissue across the domains powering <span class="accent">the Fourth Industrial Revolution.</span></h2>
-
-      <!-- Founder's Note -->
-      <div style="text-align: center; margin-top: var(--space-6); margin-bottom: var(--space-8);">
-        <p style="font-size: var(--text-sm); color: rgba(200, 210, 225, 0.85); font-style: italic; margin: 0 auto; max-width: 680px; line-height: 1.7;">&ldquo;This is the most exciting time in human history to be a builder. N2L is my attempt to prove it.&rdquo;</p>
-        <p style="font-size: var(--text-sm); color: rgba(152, 162, 179, 0.95); font-style: normal; margin: var(--space-2) auto 0; text-align: center; width: fit-content;">&mdash; Herb Chiposi, Founder</p>
-      </div>
-
-      <div class="domain-ticker">
-        <p class="domain-ticker-label">Currently Mapping</p>
-        <div class="domain-ticker-display">
-          <span class="domain-ticker-arrow">›</span>
-          <span id="domain-text">&nbsp;</span>
+        <div class="hero-cta-row">
+          <a href="#labs" class="btn-solid">Explore Our Labs</a>
+          <a href="#projects" class="btn-ghost">Featured Projects →</a>
         </div>
       </div>
     </section>
 
+    <!-- ====================================================================
+         The Mission + Live 'Currently Mapping' Flip Ticker
+         ==================================================================== -->
+    <section class="arch-section" id="mission">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-index">The Mission</div>
+        </div>
 
-    <section class="section" id="labs">
-      <div class="section-eyebrow">Our Labs</div>
-      <p style="text-align: center; color: #ffffff; max-width: 1000px; margin: 0 auto var(--space-8) auto; font-size: var(--text-base); line-height: 1.6;">Three labs translating frontier AI into media intelligence, spatial understanding, and agentic systems.<br>Each built to operate at the frontier.</p>
-      <div class="lab-card-grid">
-        <a href="media-lab.html" class="lab-card media">
-          <div class="lab-card-icon media">
-            <img src="./Upscaled Website Images/Icons/enhanced_Media_Lab_icon_mini_logo.png" alt="Media Lab Icon">
+        <div class="mission-wrap reveal">
+          <h2 class="mission-statement-lg">
+            Neural Net Labs maps the connective tissue across the domains powering <span class="accent">the Fourth Industrial Revolution.</span>
+          </h2>
+
+          <div class="domain-ticker">
+            <p class="domain-ticker-label">Currently Mapping</p>
+            <div class="domain-ticker-display">
+              <span class="domain-ticker-arrow" aria-hidden="true">&rsaquo;</span>
+              <span id="domain-text">AI &amp; Machine Learning</span>
+            </div>
           </div>
-          <p class="lab-card-title media">Media Lab</p>
-          <p class="lab-card-desc">Delivers structured intelligence on the technologies, companies, and breakthroughs driving the Fourth Industrial Revolution.</p>
-          <span class="lab-enter media">Enter Lab &rarr;</span>
-          <div class="live-status" style="margin-top:var(--space-4);">
-            <span class="live-dot"></span>
-            <span class="live-label">Active</span>
-          </div>
-        </a>
-        <a href="spatial-lab.html" class="lab-card spatial">
-          <div class="lab-card-icon spatial">
-            <img src="./Upscaled Website Images/Icons/enhanced_Spatial_Intelligence_Lab_icon_mini_logo.png" alt="Spatial Intelligence Lab Icon">
-          </div>
-          <p class="lab-card-title spatial">Spatial Intelligence Lab</p>
-          <p class="lab-card-desc">Transforms raw satellite, orbital, and spatial data into models, environments, and actionable signal.</p>
-          <span class="lab-enter spatial">Enter Lab &rarr;</span>
-          <div class="live-status" style="margin-top:var(--space-4);">
-            <span class="live-dot"></span>
-            <span class="live-label">Active</span>
-          </div>
-        </a>
-        <a href="applied-intelligence-lab.html" class="lab-card product">
-          <div class="lab-card-icon product">
-            <img src="./Upscaled Website Images/Icons/enhanced_N2L_Product_Lab_icon_mini_logo.png" alt="Applied Intelligence Lab Icon">
-          </div>
-          <p class="lab-card-title product">Applied Intelligence Lab</p>
-          <p class="lab-card-desc">Engineers AI-native, agentic products and systems to execute on complex real-world problems.</p>
-          <span class="lab-enter product">Enter Lab &rarr;</span>
-          <div class="live-status" style="margin-top:var(--space-4);">
-            <span class="live-dot"></span>
-            <span class="live-label">Active</span>
-          </div>
-        </a>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="projects">
-      <div class="section-eyebrow">Featured Projects</div>
-      <div class="project-grid">
-        <a href="anubis.html" target="_blank" class="project-card product">
-          <div class="project-image">
-            <img src="./Upscaled Website Images/Hero Images/Anubis_Agentic_Research_hero_Image.png" alt="Anubis Agentic Research">
+    <!-- ====================================================================
+         Our Labs — 3 Floating 3D Cards with Lab Artwork + Vector Badges
+         ==================================================================== -->
+    <section class="arch-section" id="labs">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-index">Our Labs</div>
+          <div class="section-heading-group">
+            <h2 class="section-title">Three labs translating frontier AI into media intelligence, spatial understanding, and agentic systems.</h2>
+            <p class="section-lead">Each built to operate at the frontier.</p>
           </div>
-          <div class="project-info">
-            <span class="badge badge-amber">Applied Intelligence Lab</span>
-            <h3 class="project-title">Anubis Agentic Research</h3>
-            <p class="project-desc">Agentic research framework where AI agents modeled on the greatest scientific minds of the 20th and 21st centuries, each with its own knowledge archive, collaborate to solve complex cross-domain problems.</p>
-            <span class="project-explore amber">EXPLORE &rarr;</span>
+        </div>
+
+        <div class="cards-stage-3d">
+          <div class="labs-grid">
+            <a href="media-lab.html" class="card-3d card-3d--media reveal">
+              <div class="lab-card-media">
+                <img src="assets/img/heroes/media-lab.webp" alt="Media Lab" width="800" height="500" decoding="async">
+                <span class="lab-index-badge">LAB 01</span>
+                <div class="lab-emblem-badge">
+                  <img src="assets/svg/icon-media-lab.svg" alt="" width="26" height="26">
+                </div>
+              </div>
+              <div class="lab-card-body">
+                <h3 class="lab-name">Media Lab</h3>
+                <p class="lab-desc">
+                  Delivers structured intelligence and original cinema on the technologies, companies, and breakthroughs driving the Fourth Industrial Revolution.
+                </p>
+                <div class="lab-card-foot">
+                  <span class="status-tag"><span class="status-dot"></span>Active</span>
+                  <span class="lab-enter-label">Enter Lab &rarr;</span>
+                </div>
+              </div>
+            </a>
+
+            <a href="spatial-lab.html" class="card-3d card-3d--spatial reveal">
+              <div class="lab-card-media">
+                <img src="assets/img/heroes/spatial-lab.webp" alt="Spatial Intelligence Lab" width="800" height="500" decoding="async">
+                <span class="lab-index-badge">LAB 02</span>
+                <div class="lab-emblem-badge">
+                  <img src="assets/svg/icon-spatial-lab.svg" alt="" width="26" height="26">
+                </div>
+              </div>
+              <div class="lab-card-body">
+                <h3 class="lab-name">Spatial Intelligence Lab</h3>
+                <p class="lab-desc">
+                  Transforms raw satellite, orbital, and spatial data into interactive models, environments, and actionable signal.
+                </p>
+                <div class="lab-card-foot">
+                  <span class="status-tag"><span class="status-dot"></span>Active</span>
+                  <span class="lab-enter-label">Enter Lab &rarr;</span>
+                </div>
+              </div>
+            </a>
+
+            <a href="applied-intelligence-lab.html" class="card-3d card-3d--applied reveal">
+              <div class="lab-card-media">
+                <img src="assets/img/heroes/applied-lab.webp" alt="Applied Intelligence Lab" width="800" height="500" decoding="async">
+                <span class="lab-index-badge">LAB 03</span>
+                <div class="lab-emblem-badge">
+                  <img src="assets/svg/icon-applied-lab.svg" alt="" width="26" height="26">
+                </div>
+              </div>
+              <div class="lab-card-body">
+                <h3 class="lab-name">Applied Intelligence Lab</h3>
+                <p class="lab-desc">
+                  Engineers AI-native, agentic products and systems to execute on complex real-world problems.
+                </p>
+                <div class="lab-card-foot">
+                  <span class="status-tag"><span class="status-dot"></span>Active</span>
+                  <span class="lab-enter-label">Enter Lab &rarr;</span>
+                </div>
+              </div>
+            </a>
           </div>
-        </a>
-        <a href="orbitarium.html" class="project-card spatial">
-          <div class="project-image">
-            <img src="./Upscaled Website Images/Hero Images/enhanced_Orbitarium_hero_image.png" alt="Orbitarium">
-          </div>
-          <div class="project-info">
-            <span class="badge badge-cyan">Spatial Intelligence</span>
-            <h3 class="project-title">Orbitarium</h3>
-            <p class="project-desc">Real-time interactive world model of our solar system, from the Sun out to the Kuiper Belt.</p>
-            <span class="project-explore cyan">EXPLORE &rarr;</span>
-          </div>
-        </a>
-        <a href="satalytics.html" class="project-card spatial">
-          <div class="project-image">
-            <img src="./Upscaled Website Images/Hero Images/enhanced_Satalytics_hero_image.png" alt="Satalytics">
-          </div>
-          <div class="project-info">
-            <span class="badge badge-cyan">Spatial Intelligence</span>
-            <h3 class="project-title">Satalytics</h3>
-            <p class="project-desc">Transforms raw orbital spatial data into actionable intelligence signals using frontier neural networks.</p>
-            <span class="project-explore cyan">EXPLORE &rarr;</span>
-          </div>
-        </a>
-        <a href="https://tekbeacon.org" target="_blank" class="project-card media">
-          <div class="project-image">
-            <img src="./Upscaled Website Images/Hero Images/enhanced_TekBeacon-org_hero_image.png" alt="TekBeacon.org">
-          </div>
-          <div class="project-info">
-            <span class="badge badge-magenta">Media Lab</span>
-            <h3 class="project-title">TekBeacon</h3>
-            <p class="project-desc">Media intelligence platform that maps the technologies, companies, and breakthroughs shaping the Fourth Industrial Revolution.</p>
-            <span class="project-explore magenta">EXPLORE &rarr;</span>
-          </div>
-        </a>
-        <a href="vectorscope.html" class="project-card product">
-          <div class="project-image">
-            <img src="./Upscaled Website Images/Hero Images/enhanced_VectorScope_Cyber_hero_image_1.png" alt="VectorScope Cyber">
-          </div>
-          <div class="project-info">
-            <span class="badge badge-amber">Applied Intelligence Lab</span>
-            <h3 class="project-title">VectorScope Cyber</h3>
-            <p class="project-desc">Agentic cyber platform that uses AI to monitor AI, surfacing emerging attacks worldwide and recommended responses in real time.</p>
-            <span class="project-explore amber">EXPLORE &rarr;</span>
-          </div>
-        </a>
-        <a href="probable-sounds.html" class="project-card media">
-          <div class="project-image">
-            <img src="./Upscaled Website Images/Hero Images/enhanced_MisM_Music_Catalog_hero_image.png" alt="Probable Sounds">
-          </div>
-          <div class="project-info">
-            <span class="badge badge-magenta">Media Lab</span>
-            <h3 class="project-title">Probable Sounds</h3>
-            <p class="project-desc">An AI-native music and film project creating cultural artifacts about near-future human reality.</p>
-            <span class="project-explore magenta">EXPLORE &rarr;</span>
-          </div>
-        </a>
+        </div>
       </div>
     </section>
 
-    <!-- ============================================================
+    <!-- ====================================================================
+         Featured Projects — 6 Floating 3D Cards with Original Artwork
+         ==================================================================== -->
+    <section class="arch-section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-index">Featured Projects</div>
+        </div>
+
+        <div class="cards-stage-3d">
+          <div class="projects-grid">
+            <a href="anubis.html" class="card-3d card-3d--applied reveal">
+              <div class="project-media">
+                <img src="assets/img/heroes/anubis.webp" alt="Anubis Agentic Research" width="800" height="500" decoding="async">
+              </div>
+              <div class="project-body">
+                <div class="project-meta-row">
+                  <span>Applied Intelligence Lab</span>
+                  <span class="project-meta-status">In Development</span>
+                </div>
+                <h3 class="project-name">Anubis Agentic Research</h3>
+                <p class="project-summary">
+                  Agentic research framework where AI agents modeled on the greatest scientific minds of the 20th and 21st centuries, each with its own knowledge archive, collaborate to solve complex cross-domain problems.
+                </p>
+                <div class="project-foot">
+                  <span class="project-foot-cta">Explore &rarr;</span>
+                </div>
+              </div>
+            </a>
+
+            <a href="orbitarium.html" class="card-3d card-3d--spatial reveal">
+              <div class="project-media">
+                <img src="assets/img/heroes/orbitarium.webp" alt="Orbitarium" width="800" height="500" decoding="async">
+              </div>
+              <div class="project-body">
+                <div class="project-meta-row">
+                  <span>Spatial Intelligence</span>
+                  <span class="project-meta-status">In Development</span>
+                </div>
+                <h3 class="project-name">Orbitarium</h3>
+                <p class="project-summary">
+                  Real-time interactive world model of our solar system, from the Sun out to the Kuiper Belt.
+                </p>
+                <div class="project-foot">
+                  <span class="project-foot-cta">Explore &rarr;</span>
+                </div>
+              </div>
+            </a>
+
+            <a href="satalytics.html" class="card-3d card-3d--spatial reveal">
+              <div class="project-media">
+                <img src="assets/img/heroes/satalytics.webp" alt="Satalytics" width="800" height="500" decoding="async">
+              </div>
+              <div class="project-body">
+                <div class="project-meta-row">
+                  <span>Spatial Intelligence</span>
+                  <span class="project-meta-status">In Development</span>
+                </div>
+                <h3 class="project-name">Satalytics</h3>
+                <p class="project-summary">
+                  Transforms raw orbital satellite data into actionable intelligence signals using frontier neural networks.
+                </p>
+                <div class="project-foot">
+                  <span class="project-foot-cta">Explore &rarr;</span>
+                </div>
+              </div>
+            </a>
+
+            <a href="https://tekbeacon.org" target="_blank" rel="noopener" class="card-3d card-3d--media reveal">
+              <div class="project-media">
+                <img src="assets/img/heroes/tekbeacon.webp" alt="TekBeacon.org" width="800" height="500" decoding="async">
+              </div>
+              <div class="project-body">
+                <div class="project-meta-row">
+                  <span>Media Lab</span>
+                  <span class="project-meta-status">Live</span>
+                </div>
+                <h3 class="project-name">TekBeacon</h3>
+                <p class="project-summary">
+                  Media intelligence platform that maps the technologies, companies, and breakthroughs shaping the Fourth Industrial Revolution.
+                </p>
+                <div class="project-foot">
+                  <span class="project-foot-cta">Explore &rarr;</span>
+                </div>
+              </div>
+            </a>
+
+            <a href="vectorscope.html" class="card-3d card-3d--applied reveal">
+              <div class="project-media">
+                <img src="assets/img/heroes/vectorscope.webp" alt="VectorScope Cyber" width="800" height="500" decoding="async">
+              </div>
+              <div class="project-body">
+                <div class="project-meta-row">
+                  <span>Applied Intelligence Lab</span>
+                  <span class="project-meta-status">In Development</span>
+                </div>
+                <h3 class="project-name">VectorScope Cyber</h3>
+                <p class="project-summary">
+                  Agentic cyber platform that uses AI to monitor AI, surfacing emerging attacks worldwide and recommended responses in real time.
+                </p>
+                <div class="project-foot">
+                  <span class="project-foot-cta">Explore &rarr;</span>
+                </div>
+              </div>
+            </a>
+
+            <a href="https://probablesounds.com" target="_blank" rel="noopener" class="card-3d card-3d--media reveal">
+              <div class="project-media">
+                <img src="assets/img/outward/ep06.webp" alt="Probable Sounds VFX Studio — Outward" width="800" height="500" decoding="async">
+              </div>
+              <div class="project-body">
+                <div class="project-meta-row">
+                  <span>Media Lab</span>
+                  <span class="project-meta-status">Live</span>
+                </div>
+                <h3 class="project-name">Probable Sounds VFX Studio</h3>
+                <p class="project-summary">
+                  N2L&rsquo;s film, animation, visual effects, and original music studio. Debut 12-film series <em>Outward</em> pairs original neoclassical scores with real space imagery and custom 3D VFX.
+                </p>
+                <div class="project-foot">
+                  <span class="project-foot-cta">Explore &rarr;</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
          ATLAS World Models Showcase
-    ============================================================ -->
-    <section class="section" style="overflow:hidden;" id="atlas">
-      <div style="text-align:center;margin-bottom:var(--space-8)">
-        <h2 class="mission-statement" style="margin-bottom:var(--space-2)">ATLAS <span class="accent">World Models</span></h2>
-        <p class="project-desc" style="max-width:800px;margin:0 auto;color:rgba(200,210,225,0.85)">From orbital systems to deep-space phenomena, N2L is building interactive world models for exploration and spatial understanding.</p>
-      </div>
-      <div class="marquee-container">
-        <div class="marquee-track">
-          <!-- Set 1 -->
-          <a class="marquee-item" href="atlas.html" style="cursor:pointer;display:block;"><img src="./Upscaled Website Images/ATLAS World Models Images/enhanced_Asteroid_Belts_Image.png" alt="Asteroid Belts"><div class="marquee-label">Asteroid Belts</div></a>
-          <a class="marquee-item" href="atlas.html" style="cursor:pointer;display:block;"><img src="./Upscaled Website Images/ATLAS World Models Images/enhanced_Cosmic_Phenomena_World_Models_main.png" alt="Cosmic Phenomena"><div class="marquee-label">Cosmic Phenomena</div></a>
-          <a class="marquee-item" href="atlas.html" style="cursor:pointer;display:block;"><img src="./Upscaled Website Images/ATLAS World Models Images/enhanced_Fast_radio_bursts_image.png" alt="Fast radio bursts"><div class="marquee-label">Fast Radio Bursts</div></a>
-          <a class="marquee-item" href="atlas.html" style="cursor:pointer;display:block;"><img src="./Upscaled Website Images/ATLAS World Models Images/enhanced_Galaxies_Image.png" alt="Galaxies"><div class="marquee-label">Galaxies</div></a>
-          <a class="marquee-item" href="atlas.html" style="cursor:pointer;display:block;"><img src="./Upscaled Website Images/ATLAS World Models Images/enhanced_Gamma-ray_burst_image.png" alt="Gamma-ray burst"><div class="marquee-label">Gamma-Ray Bursts</div></a>
-          <a class="marquee-item" href="atlas.html" style="cursor:pointer;display:block;"><img src="./Upscaled Website Images/ATLAS World Models Images/enhanced_Kilonovae_image.png" alt="Kilonovae"><div class="marquee-label">Kilonovae</div></a>
-          <a class="marquee-item" href="atlas.html" style="cursor:pointer;display:block;"><img src="./Upscaled Website Images/ATLAS World Models Images/enhanced_Moons_image.png" alt="Moons"><div class="marquee-label">Moons</div></a>
-          <a class="marquee-item" href="atlas.html" style="cursor:pointer;display:block;"><img src="./Upscaled Website Images/ATLAS World Models Images/enhanced_Nebula_image.png" alt="Nebula"><div class="marquee-label">Nebulae</div></a>
-          <a class="marquee-item" href="atlas.html" style="cursor:pointer;display:block;"><img src="./Upscaled Website Images/ATLAS World Models Images/enhanced_Star_system_image.png" alt="Star system"><div class="marquee-label">Star Systems</div></a>
-          <a class="marquee-item" href="atlas.html" style="cursor:pointer;display:block;"><img src="./Upscaled Website Images/ATLAS World Models Images/enhanced_Supernova_image.png" alt="Supernova"><div class="marquee-label">Supernovae</div></a>
-          <a class="marquee-item" href="atlas.html" style="cursor:pointer;display:block;"><img src="./Upscaled Website Images/ATLAS World Models Images/enhanced_Tidal_disruption_events_image.png" alt="Tidal disruption events"><div class="marquee-label">Tidal Disruption Events</div></a>
-          <a class="marquee-item" href="atlas.html" style="cursor:pointer;display:block;"><img src="./Upscaled Website Images/ATLAS World Models Images/enhanced_X-ray_transient_image.png" alt="X-ray transient"><div class="marquee-label">X-Ray Transients</div></a>
-          <!-- Set 2 -->
-          <a class="marquee-item" href="atlas.html" style="cursor:pointer;display:block;"><img src="./Upscaled Website Images/ATLAS World Models Images/enhanced_Asteroid_Belts_Image.png" alt="Asteroid Belts"><div class="marquee-label">Asteroid Belts</div></a>
-          <a class="marquee-item" href="atlas.html" style="cursor:pointer;display:block;"><img src="./Upscaled Website Images/ATLAS World Models Images/enhanced_Cosmic_Phenomena_World_Models_main.png" alt="Cosmic Phenomena"><div class="marquee-label">Cosmic Phenomena</div></a>
-          <a class="marquee-item" href="atlas.html" style="cursor:pointer;display:block;"><img src="./Upscaled Website Images/ATLAS World Models Images/enhanced_Fast_radio_bursts_image.png" alt="Fast radio bursts"><div class="marquee-label">Fast Radio Bursts</div></a>
-          <a class="marquee-item" href="atlas.html" style="cursor:pointer;display:block;"><img src="./Upscaled Website Images/ATLAS World Models Images/enhanced_Galaxies_Image.png" alt="Galaxies"><div class="marquee-label">Galaxies</div></a>
-          <a class="marquee-item" href="atlas.html" style="cursor:pointer;display:block;"><img src="./Upscaled Website Images/ATLAS World Models Images/enhanced_Gamma-ray_burst_image.png" alt="Gamma-ray burst"><div class="marquee-label">Gamma-Ray Bursts</div></a>
-          <a class="marquee-item" href="atlas.html" style="cursor:pointer;display:block;"><img src="./Upscaled Website Images/ATLAS World Models Images/enhanced_Kilonovae_image.png" alt="Kilonovae"><div class="marquee-label">Kilonovae</div></a>
-          <a class="marquee-item" href="atlas.html" style="cursor:pointer;display:block;"><img src="./Upscaled Website Images/ATLAS World Models Images/enhanced_Moons_image.png" alt="Moons"><div class="marquee-label">Moons</div></a>
-          <a class="marquee-item" href="atlas.html" style="cursor:pointer;display:block;"><img src="./Upscaled Website Images/ATLAS World Models Images/enhanced_Nebula_image.png" alt="Nebula"><div class="marquee-label">Nebulae</div></a>
-          <a class="marquee-item" href="atlas.html" style="cursor:pointer;display:block;"><img src="./Upscaled Website Images/ATLAS World Models Images/enhanced_Star_system_image.png" alt="Star system"><div class="marquee-label">Star Systems</div></a>
-          <a class="marquee-item" href="atlas.html" style="cursor:pointer;display:block;"><img src="./Upscaled Website Images/ATLAS World Models Images/enhanced_Supernova_image.png" alt="Supernova"><div class="marquee-label">Supernovae</div></a>
-          <a class="marquee-item" href="atlas.html" style="cursor:pointer;display:block;"><img src="./Upscaled Website Images/ATLAS World Models Images/enhanced_Tidal_disruption_events_image.png" alt="Tidal disruption events"><div class="marquee-label">Tidal Disruption Events</div></a>
-          <a class="marquee-item" href="atlas.html" style="cursor:pointer;display:block;"><img src="./Upscaled Website Images/ATLAS World Models Images/enhanced_X-ray_transient_image.png" alt="X-ray transient"><div class="marquee-label">X-Ray Transients</div></a>
+         ==================================================================== -->
+    <section class="arch-section" id="atlas">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-index">Spatial Engine</div>
+          <div class="section-heading-group">
+            <h2 class="section-title">ATLAS <span class="accent">World Models</span></h2>
+            <p class="section-lead">
+              From orbital systems to deep-space phenomena, N2L is building interactive world models for exploration and spatial understanding.
+            </p>
+          </div>
         </div>
       </div>
-      <div style="text-align:center; margin-top:var(--space-10);">
-        <a href="atlas.html" class="project-explore cyan">EXPLORE ATLAS WORLD MODELS &rarr;</a>
+
+      <div class="atlas-rail-outer">
+        <div class="atlas-rail-track">
+          <!-- Set 1 -->
+          <a href="atlas.html" class="atlas-tile"><div class="atlas-tile-media"><img src="assets/img/atlas/asteroid-belts.webp" alt="Asteroid Belts" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Asteroid Belts</span><span class="atlas-tile-idx">01</span></div></a>
+          <a href="atlas.html" class="atlas-tile"><div class="atlas-tile-media"><img src="assets/img/atlas/cosmic-phenomena.webp" alt="Cosmic Phenomena" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Cosmic Phenomena</span><span class="atlas-tile-idx">02</span></div></a>
+          <a href="atlas.html" class="atlas-tile"><div class="atlas-tile-media"><img src="assets/img/atlas/fast-radio-bursts.webp" alt="Fast Radio Bursts" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Fast Radio Bursts</span><span class="atlas-tile-idx">03</span></div></a>
+          <a href="atlas.html" class="atlas-tile"><div class="atlas-tile-media"><img src="assets/img/atlas/galaxies.webp" alt="Galaxies" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Galaxies</span><span class="atlas-tile-idx">04</span></div></a>
+          <a href="atlas.html" class="atlas-tile"><div class="atlas-tile-media"><img src="assets/img/atlas/gamma-ray-bursts.webp" alt="Gamma-Ray Bursts" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Gamma-Ray Bursts</span><span class="atlas-tile-idx">05</span></div></a>
+          <a href="atlas.html" class="atlas-tile"><div class="atlas-tile-media"><img src="assets/img/atlas/kilonovae.webp" alt="Kilonovae" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Kilonovae</span><span class="atlas-tile-idx">06</span></div></a>
+          <a href="atlas.html" class="atlas-tile"><div class="atlas-tile-media"><img src="assets/img/atlas/moons.webp" alt="Moons" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Moons</span><span class="atlas-tile-idx">07</span></div></a>
+          <a href="atlas.html" class="atlas-tile"><div class="atlas-tile-media"><img src="assets/img/atlas/nebulae.webp" alt="Nebulae" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Nebulae</span><span class="atlas-tile-idx">08</span></div></a>
+          <a href="atlas.html" class="atlas-tile"><div class="atlas-tile-media"><img src="assets/img/atlas/star-systems.webp" alt="Star Systems" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Star Systems</span><span class="atlas-tile-idx">09</span></div></a>
+          <a href="atlas.html" class="atlas-tile"><div class="atlas-tile-media"><img src="assets/img/atlas/supernovae.webp" alt="Supernovae" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Supernovae</span><span class="atlas-tile-idx">10</span></div></a>
+          <a href="atlas.html" class="atlas-tile"><div class="atlas-tile-media"><img src="assets/img/atlas/tidal-disruption-events.webp" alt="Tidal Disruption Events" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Tidal Disruption Events</span><span class="atlas-tile-idx">11</span></div></a>
+          <a href="atlas.html" class="atlas-tile"><div class="atlas-tile-media"><img src="assets/img/atlas/xray-transients.webp" alt="X-Ray Transients" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">X-Ray Transients</span><span class="atlas-tile-idx">12</span></div></a>
+          <!-- Set 2 (Seamless Loop) -->
+          <a href="atlas.html" class="atlas-tile" aria-hidden="true" tabindex="-1"><div class="atlas-tile-media"><img src="assets/img/atlas/asteroid-belts.webp" alt="" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Asteroid Belts</span><span class="atlas-tile-idx">01</span></div></a>
+          <a href="atlas.html" class="atlas-tile" aria-hidden="true" tabindex="-1"><div class="atlas-tile-media"><img src="assets/img/atlas/cosmic-phenomena.webp" alt="" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Cosmic Phenomena</span><span class="atlas-tile-idx">02</span></div></a>
+          <a href="atlas.html" class="atlas-tile" aria-hidden="true" tabindex="-1"><div class="atlas-tile-media"><img src="assets/img/atlas/fast-radio-bursts.webp" alt="" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Fast Radio Bursts</span><span class="atlas-tile-idx">03</span></div></a>
+          <a href="atlas.html" class="atlas-tile" aria-hidden="true" tabindex="-1"><div class="atlas-tile-media"><img src="assets/img/atlas/galaxies.webp" alt="" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Galaxies</span><span class="atlas-tile-idx">04</span></div></a>
+          <a href="atlas.html" class="atlas-tile" aria-hidden="true" tabindex="-1"><div class="atlas-tile-media"><img src="assets/img/atlas/gamma-ray-bursts.webp" alt="" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Gamma-Ray Bursts</span><span class="atlas-tile-idx">05</span></div></a>
+          <a href="atlas.html" class="atlas-tile" aria-hidden="true" tabindex="-1"><div class="atlas-tile-media"><img src="assets/img/atlas/kilonovae.webp" alt="" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Kilonovae</span><span class="atlas-tile-idx">06</span></div></a>
+          <a href="atlas.html" class="atlas-tile" aria-hidden="true" tabindex="-1"><div class="atlas-tile-media"><img src="assets/img/atlas/moons.webp" alt="" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Moons</span><span class="atlas-tile-idx">07</span></div></a>
+          <a href="atlas.html" class="atlas-tile" aria-hidden="true" tabindex="-1"><div class="atlas-tile-media"><img src="assets/img/atlas/nebulae.webp" alt="" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Nebulae</span><span class="atlas-tile-idx">08</span></div></a>
+          <a href="atlas.html" class="atlas-tile" aria-hidden="true" tabindex="-1"><div class="atlas-tile-media"><img src="assets/img/atlas/star-systems.webp" alt="" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Star Systems</span><span class="atlas-tile-idx">09</span></div></a>
+          <a href="atlas.html" class="atlas-tile" aria-hidden="true" tabindex="-1"><div class="atlas-tile-media"><img src="assets/img/atlas/supernovae.webp" alt="" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Supernovae</span><span class="atlas-tile-idx">10</span></div></a>
+          <a href="atlas.html" class="atlas-tile" aria-hidden="true" tabindex="-1"><div class="atlas-tile-media"><img src="assets/img/atlas/tidal-disruption-events.webp" alt="" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Tidal Disruption Events</span><span class="atlas-tile-idx">11</span></div></a>
+          <a href="atlas.html" class="atlas-tile" aria-hidden="true" tabindex="-1"><div class="atlas-tile-media"><img src="assets/img/atlas/xray-transients.webp" alt="" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">X-Ray Transients</span><span class="atlas-tile-idx">12</span></div></a>
+        </div>
+      </div>
+
+      <div class="container atlas-cta-center">
+        <a href="atlas.html" class="text-action">Explore ATLAS World Models &rarr;</a>
       </div>
     </section>
 
-    <!-- ============================================================
+    <!-- ====================================================================
          The Founder
-    ============================================================ -->
-    <section class="section" id="founder" style="text-align: center; background: var(--color-surface); border-top: 1px solid var(--color-divider); border-bottom: 1px solid var(--color-divider); padding-top: var(--space-12); padding-bottom: var(--space-12);">
-      <div class="section-eyebrow" style="color: var(--color-cyan); border-color: rgba(79,209,255,0.3); background: rgba(79,209,255,0.08);">The Founder</div>
-      <h2 class="hero-headline" style="font-size: var(--text-2xl); color: #ffffff; max-width: 800px; margin: 0 auto var(--space-3);">Herb Chiposi</h2>
-      <p style="font-family: var(--font-display); font-size: var(--text-sm); font-weight: 600; color: var(--color-cyan); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: var(--space-6);">Founder &amp; Chief Systems Architect</p>
-      
-      <p style="color: rgba(200, 210, 225, 0.9); font-size: var(--text-base); max-width: 720px; margin: 0 auto var(--space-6); line-height: 1.8; font-style: italic;">
-        &ldquo;This is the most exciting time in human history to be a builder. N2L is my attempt to prove it.&rdquo;
-      </p>
-      
-      <p style="color: var(--color-text-muted); font-size: var(--text-base); max-width: 680px; margin: 0 auto var(--space-8); line-height: 1.7;">
-        Building N2L to engineer agentic systems, interactive world models, and intelligence platforms for the Fourth Industrial Revolution.
-      </p>
+         ==================================================================== -->
+    <section class="arch-section" id="founder">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-index">The Founder</div>
+        </div>
 
-      <a href="about.html" class="btn btn-primary glow-btn" style="text-decoration:none;">Read Full Story &rarr;</a>
+        <div class="founder-centered reveal">
+          <h2 class="founder-name-lg">Herb Chiposi</h2>
+          <p class="founder-role-mono">Founder &amp; Chief Systems Architect</p>
+
+          <blockquote class="founder-quote-centered">
+            &ldquo;This is the most exciting time in human history to be a builder. N2L is my attempt to prove it.&rdquo;
+          </blockquote>
+
+          <p class="founder-copy">
+            Building N2L to engineer agentic systems, interactive world models, and intelligence platforms for the Fourth Industrial Revolution.
+          </p>
+
+          <a href="about.html" class="btn-solid">Read Full Story &rarr;</a>
+        </div>
+      </div>
     </section>
 
-    <!-- ============================================================
+    <!-- ====================================================================
          Contact
-    ============================================================ -->
-    <section class="section" id="contact" style="text-align: center; padding-bottom: var(--space-16);">
-      <div class="section-eyebrow">Contact</div>
-      <h2 class="mission-statement" style="color: white; font-size: var(--text-lg); font-weight: 400; max-width: 700px; margin-left: auto; margin-right: auto; line-height: 1.6;">Let&rsquo;s build the future <span class="accent">together.</span></h2>
-      <p style="color: var(--color-text-muted); font-size: var(--text-sm); max-width: 520px; margin: 0 auto var(--space-8); line-height: 1.7;">Interested in partnering, investing, or collaborating? Reach out directly.</p>
+         ==================================================================== -->
+    <section class="arch-section" id="contact">
+      <div class="container">
+        <div class="contact-centered reveal">
+          <div class="section-header" style="margin-bottom: 18px;">
+            <div class="section-index">Contact</div>
+            <div class="section-heading-group">
+              <h2 class="section-title">Let&rsquo;s build the future <span class="accent">together.</span></h2>
+              <p class="section-lead">
+                Interested in partnering, investing, or collaborating? Reach out directly.
+              </p>
+            </div>
+          </div>
 
-      <!-- Contact Form -->
-      <form id="contact-form" action="https://formspree.io/f/mvzyaagl" method="POST" style="max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--space-4);">
-        <input type="text" name="name" placeholder="Your Name" required
-          style="padding: var(--space-3) var(--space-4); background: var(--color-surface); border: 1px solid var(--color-divider); border-radius: var(--radius-md); color: var(--color-text); font-family: var(--font-body); font-size: var(--text-sm); outline: none; transition: border-color 0.3s ease;"
-          onfocus="this.style.borderColor='rgba(79,209,255,0.6)'" onblur="this.style.borderColor=''"
-        />
-        <input type="email" name="email" placeholder="Your Email" required
-          style="padding: var(--space-3) var(--space-4); background: var(--color-surface); border: 1px solid var(--color-divider); border-radius: var(--radius-md); color: var(--color-text); font-family: var(--font-body); font-size: var(--text-sm); outline: none; transition: border-color 0.3s ease;"
-          onfocus="this.style.borderColor='rgba(79,209,255,0.6)'" onblur="this.style.borderColor=''"
-        />
-        <textarea name="message" placeholder="Your Message" rows="4" required
-          style="padding: var(--space-3) var(--space-4); background: var(--color-surface); border: 1px solid var(--color-divider); border-radius: var(--radius-md); color: var(--color-text); font-family: var(--font-body); font-size: var(--text-sm); outline: none; resize: vertical; transition: border-color 0.3s ease;"
-          onfocus="this.style.borderColor='rgba(79,209,255,0.6)'" onblur="this.style.borderColor=''"
-        ></textarea>
-        <button type="submit" class="btn btn-primary glow-btn" style="font-size: var(--text-sm); cursor: pointer; border: none;">Send Message &nearr;</button>
-      </form>
-      <p id="contact-success" style="display:none; color: var(--color-cyan); font-size: var(--text-sm); margin-top: var(--space-4);">Message sent! We&rsquo;ll be in touch.</p>
-      <p id="contact-error" style="display:none; color: #ff6b6b; font-size: var(--text-sm); margin-top: var(--space-4);">Something went wrong. Please try again.</p>
+          <form class="arch-form" id="contact-form" data-ajax-form action="https://formspree.io/f/mvzyaagl" method="POST">
+            <div class="field-group">
+              <label class="field-label" for="contact-name">Your Name</label>
+              <input class="arch-input" type="text" id="contact-name" name="name" placeholder="Your Name" required>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="contact-email">Your Email</label>
+              <input class="arch-input" type="email" id="contact-email" name="email" placeholder="Your Email" required>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="contact-message">Your Message</label>
+              <textarea class="arch-textarea" id="contact-message" name="message" rows="4" placeholder="Your Message" required></textarea>
+            </div>
+            <div class="form-submit-center">
+              <button type="submit" class="btn-solid">Send Message &nearr;</button>
+            </div>
+          </form>
+          <p class="form-feedback form-feedback--ok" data-form-ok hidden>Message sent! We&rsquo;ll be in touch.</p>
+          <p class="form-feedback form-feedback--err" data-form-err hidden>Something went wrong. Please try again.</p>
+        </div>
+      </div>
     </section>
   </main>
 
-    <footer class="site-footer">
-    <div class="footer-content" style="display:flex; flex-direction:column; align-items:center; gap:var(--space-2);">
-      <div class="footer-links" style="display:flex; gap:var(--space-6); font-family:var(--font-display); font-size:var(--text-sm); font-weight:600; letter-spacing:0.1em; text-transform:uppercase;">
-        <a href="index.html#mission" class="footer-link">Mission</a>
-        <a href="index.html#labs" class="footer-link">Our Labs</a>
-        <a href="index.html#projects" class="footer-link">Projects</a>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#mission" class="footer-link">Mission</a>
+        <a href="#labs" class="footer-link">Our Labs</a>
+        <a href="#projects" class="footer-link">Projects</a>
         <a href="about.html" class="footer-link">About</a>
-        <a href="index.html#contact" class="footer-link">Contact</a>
-      </div>
-            <div class="social-links" style="display:flex; gap:var(--space-4); margin: var(--space-2) 0;">
-        <a href="#" class="social-icon" aria-label="Twitter">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-        </a>
-        <a href="#" class="social-icon" aria-label="LinkedIn">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.603 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        </a>
-        <a href="#" class="social-icon" aria-label="GitHub">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-        </a>
-      </div>
-      <p class="footer-copy" style="color:var(--color-text-muted); font-size:var(--text-sm); margin-top:var(--space-2);">&copy; 2026 Neural Net Labs &mdash; N2L.dev &mdash; Applied AI Innovation</p>
+        <a href="#contact" class="footer-link">Contact</a>
+      </nav>
+      <p class="footer-copy">&copy; 2026 Neural Net Labs &mdash; N2L.dev &mdash; Applied AI Innovation</p>
     </div>
   </footer>
 
-  <script>
-    // ============================================================
-    // Typewriter Effect — "needs a map"
-    // ============================================================
-    (function() {
-      var accentEl = document.querySelector('.hero-headline .accent');
-      if (!accentEl) return;
-
-      var fullText = 'needs a map';
-      var TYPE_SPEED   = 120;  // ms per character typing
-      var ERASE_SPEED  = 50;   // ms per character erasing
-      var HOLD_TYPED   = 3500; // ms to hold the full text
-      var HOLD_ERASED  = 800;  // ms pause before retyping
-
-      // Inject blink keyframe
-      var s = document.createElement('style');
-      s.textContent = '@keyframes tw-blink{0%,100%{opacity:1}50%{opacity:0}}';
-      document.head.appendChild(s);
-
-      // Gradient cursor element (sibling to accent, inside h1)
-      var cursor = document.createElement('span');
-      cursor.style.cssText = [
-        'display:inline-block',
-        'width:3px',
-        'height:0.75em',
-        'background:linear-gradient(135deg,#4FD1FF,#C23BFF)',
-        'margin-left:4px',
-        'vertical-align:middle',
-        'border-radius:2px',
-        'animation:tw-blink 0.7s ease-in-out infinite'
-      ].join(';');
-      accentEl.insertAdjacentElement('afterend', cursor);
-
-      // Start empty
-      accentEl.textContent = '';
-
-      function typeText(done) {
-        var i = 0;
-        var t = setInterval(function() {
-          accentEl.textContent = fullText.slice(0, ++i);
-          if (i >= fullText.length) { clearInterval(t); setTimeout(done, HOLD_TYPED); }
-        }, TYPE_SPEED);
-      }
-
-      function eraseText(done) {
-        var i = fullText.length;
-        var t = setInterval(function() {
-          accentEl.textContent = fullText.slice(0, --i);
-          if (i <= 0) { clearInterval(t); setTimeout(done, HOLD_ERASED); }
-        }, ERASE_SPEED);
-      }
-
-      function loop() { typeText(function() { eraseText(loop); }); }
-
-      // Slight delay so page settles first
-      setTimeout(loop, 800);
-    })();
-
-    // ============================================================
-    // Animated Stats Counter — looping
-    // ============================================================
-    function animateCounterLoop(el, target) {
-      var duration = 8000;
-      function runCycle() {
-        el.textContent = '0';
-        var start = performance.now();
-        function update(now) {
-          var elapsed = now - start;
-          var progress = Math.min(elapsed / duration, 1);
-          var eased = 1 - Math.pow(1 - progress, 3);
-          el.textContent = Math.round(eased * target);
-          if (progress < 1) {
-            requestAnimationFrame(update);
-          } else {
-            el.textContent = target;
-            setTimeout(function() {
-              el.textContent = '0';
-              setTimeout(runCycle, 500);
-            }, 2500);
-          }
-        }
-        requestAnimationFrame(update);
-      }
-      runCycle();
-    }
-    // One-shot counter (for static values that stay)
-    function animateCounterOnce(el, target) {
-      var duration = 8000;
-      var start = performance.now();
-      function update(now) {
-        var elapsed = now - start;
-        var progress = Math.min(elapsed / duration, 1);
-        var eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = Math.round(eased * target);
-        if (progress < 1) requestAnimationFrame(update);
-        else el.textContent = target;
-      }
-      requestAnimationFrame(update);
-    }
-
-    var statsObserver = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          entry.target.querySelectorAll('.stat-number').forEach(function(el) {
-            if (el.dataset.static === 'true') {
-              animateCounterOnce(el, parseInt(el.dataset.target));
-            } else {
-              animateCounterLoop(el, parseInt(el.dataset.target));
-            }
-          });
-          statsObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.4 });
-    var statsEl = document.getElementById('stats');
-    if (statsEl) statsObserver.observe(statsEl);
-
-    // ============================================================
-    // Scroll-Triggered Section Reveals
-    // ============================================================
-    (function() {
-      // Elements to reveal (excluding hero which is above the fold)
-      var revealTargets = [
-        '#mission .section-eyebrow',
-        '#mission .mission-statement',
-        '#labs .section-eyebrow',
-        '#labs > p',
-        '.lab-card',
-        '#projects .section-eyebrow',
-        '.project-card',
-        '#atlas .section-eyebrow',
-        '#atlas h2',
-        '#atlas .project-desc',
-        '#atlas .btn-primary',
-        'footer .footer-logo',
-        'footer .footer-links',
-        'footer .footer-legal'
-      ];
-
-      revealTargets.forEach(function(selector) {
-        document.querySelectorAll(selector).forEach(function(el) {
-          el.classList.add('reveal');
-        });
-      });
-
-      // Stagger cards
-      document.querySelectorAll('.lab-card').forEach(function(el, i) {
-        el.style.transitionDelay = (i * 0.4) + 's';
-      });
-      document.querySelectorAll('.project-card').forEach(function(el, i) {
-        el.style.transitionDelay = (i * 0.32) + 's';
-      });
-
-      var revealObs = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('revealed');
-            // Clear stagger delay after reveal finishes so hover is instant
-            var delay = parseFloat(entry.target.style.transitionDelay) || 0;
-            setTimeout(function() {
-              entry.target.style.transitionDelay = '0s';
-            }, (delay + 2.4) * 1000);
-            revealObs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-      document.querySelectorAll('.reveal').forEach(function(el) {
-        revealObs.observe(el);
-      });
-    })();
-
-    // ============================================================
-    // Eyebrow Pill — Click to Center Section
-    // ============================================================
-    document.querySelectorAll('.section-eyebrow, .hero-eyebrow').forEach(function(pill) {
-      pill.addEventListener('click', function() {
-        var section = pill.closest('section') || pill.closest('[id]');
-        if (section) {
-          section.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-      });
-    });
-
-    // ============================================================
-    // Gradient Glow Cursor Trail
-    // ============================================================
-    (function() {
-      if (window.matchMedia('(pointer: coarse)').matches) return; // skip touch
-
-      // Main glow orb
-      var orb = document.createElement('div');
-      orb.style.cssText = [
-        'position:fixed','top:0','left:0','width:28px','height:28px',
-        'border-radius:50%',
-        'background:radial-gradient(circle,rgba(79,209,255,0.55) 0%,rgba(194,59,255,0.25) 60%,transparent 100%)',
-        'pointer-events:none','z-index:9999',
-        'transform:translate(-50%,-50%)',
-        'filter:blur(4px)',
-        'transition:opacity 0.3s ease',
-        'opacity:0'
-      ].join(';');
-      document.body.appendChild(orb);
-
-      var mouseX = 0, mouseY = 0, orbX = 0, orbY = 0, visible = false;
-
-      document.addEventListener('mousemove', function(e) {
-        mouseX = e.clientX; mouseY = e.clientY;
-        if (!visible) { orb.style.opacity = '1'; visible = true; }
-        spawnDot(e.clientX, e.clientY);
-      });
-      document.addEventListener('mouseleave', function() {
-        orb.style.opacity = '0'; visible = false;
-      });
-
-      // Smooth lerp follow
-      function lerp(a, b, t) { return a + (b - a) * t; }
-      (function animateOrb() {
-        orbX = lerp(orbX, mouseX, 0.1);
-        orbY = lerp(orbY, mouseY, 0.1);
-        orb.style.left = orbX + 'px';
-        orb.style.top  = orbY + 'px';
-        requestAnimationFrame(animateOrb);
-      })();
-
-      // Trail dots
-      var lastDot = 0;
-      function spawnDot(x, y) {
-        var now = Date.now();
-        if (now - lastDot < 30) return;
-        lastDot = now;
-        var d = document.createElement('div');
-        d.style.cssText = [
-          'position:fixed','pointer-events:none','z-index:9998',
-          'border-radius:50%','width:10px','height:10px',
-          'transform:translate(-50%,-50%) scale(1)',
-          'background:radial-gradient(circle,rgba(79,209,255,0.7) 0%,rgba(194,59,255,0.4) 100%)',
-          'filter:blur(2px)',
-          'left:'+x+'px','top:'+y+'px',
-          'transition:opacity 0.6s ease,transform 0.6s ease',
-          'opacity:0.8'
-        ].join(';');
-        document.body.appendChild(d);
-        requestAnimationFrame(function() {
-          d.style.opacity = '0';
-          d.style.transform = 'translate(-50%,-50%) scale(0.3)';
-        });
-        setTimeout(function() { d.remove(); }, 650);
-      }
-    })();
-
-    // ============================================================
-    // Domain Flip Ticker — Solari Board Scramble
-    // ============================================================
-    (function() {
-      var el = document.getElementById('domain-text');
-      if (!el) return;
-
-      var domains = [
-        'AI & Machine Learning',
-        'Robotics & Automation',
-        'Quantum Computing',
-        'Energy Fusion',
-        'Nanotechnology',
-        'Systems Governance',
-        'Post-Labor Economics'
-      ];
-
-      var glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#@&%▓█▒';
-      var currentIndex = 0;
-      var running = false;
-
-      function scramble(target, done) {
-        var len = target.length;
-        var resolved = new Array(len).fill(false);
-        var chars = target.split('');
-        var DURATION = 950;
-        var start = null;
-
-        function tick(ts) {
-          if (!start) start = ts;
-          var elapsed = ts - start;
-          var progress = Math.min(elapsed / DURATION, 1);
-          // Resolve chars left-to-right based on progress
-          var resolveUpTo = Math.floor(progress * len);
-
-          for (var i = 0; i < len; i++) {
-            if (i < resolveUpTo) {
-              chars[i] = target[i];
-              resolved[i] = true;
-            } else if (!resolved[i]) {
-              chars[i] = target[i] === ' ' ? ' ' : glyphs[Math.floor(Math.random() * glyphs.length)];
-            }
-          }
-
-          el.textContent = chars.join('');
-
-          if (progress < 1) {
-            requestAnimationFrame(tick);
-          } else {
-            el.textContent = target;
-            done && done();
-          }
-        }
-        requestAnimationFrame(tick);
-      }
-
-      function cycle() {
-        scramble(domains[currentIndex], function() {
-          currentIndex = (currentIndex + 1) % domains.length;
-          setTimeout(cycle, 2800);
-        });
-      }
-
-      // Start when mission section enters viewport
-      var missionEl = document.getElementById('mission');
-      if (missionEl) {
-        var tickerObs = new IntersectionObserver(function(entries) {
-          if (entries[0].isIntersecting && !running) {
-            running = true;
-            setTimeout(cycle, 400);
-            tickerObs.disconnect();
-          }
-        }, { threshold: 0.3 });
-        tickerObs.observe(missionEl);
-      }
-    })();
-
-    const nav = document.getElementById('site-nav');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 50) {
-        nav.classList.add('scrolled');
-      } else {
-        nav.classList.remove('scrolled');
-      }
-    });
-
-    const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
-    const observer = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
-          observer.unobserve(entry.target);
-        }
-      });
-    }, observerOptions);
-
-    document.querySelectorAll('section').forEach(section => {
-      section.style.opacity = '0';
-      section.style.transform = 'translateY(20px)';
-      section.style.transition = 'opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out)';
-      observer.observe(section);
-    });
-
-    // ============================================================
-    // Premium Micro-Interactions
-    // ============================================================
-    
-    // 2. Magnetic Buttons
-    document.querySelectorAll('.btn').forEach(btn => {
-      btn.addEventListener('mousemove', (e) => {
-        const rect = btn.getBoundingClientRect();
-        const x = e.clientX - rect.left - rect.width / 2;
-        const y = e.clientY - rect.top - rect.height / 2;
-        btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
-      });
-      btn.addEventListener('mouseleave', () => {
-        btn.style.transform = `translate(0px, 0px)`;
-        btn.style.transition = 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s, box-shadow 0.2s, border-color 0.2s, color 0.2s';
-      });
-      btn.addEventListener('mouseenter', () => {
-        btn.style.transition = 'transform 0.05s linear, background 0.2s, box-shadow 0.2s, border-color 0.2s, color 0.2s';
-      });
-    });
-  
-    // ============================================================
-    // Global Neural Particle Canvas
-    // ============================================================
-    (function() {
-      const canvas = document.createElement('canvas');
-      canvas.style.position = 'fixed';
-      canvas.style.top = '0';
-      canvas.style.left = '0';
-      canvas.style.width = '100vw';
-      canvas.style.height = '100vh';
-      canvas.style.zIndex = '-1';
-      canvas.style.pointerEvents = 'none';
-      document.body.appendChild(canvas);
-      
-      const ctx = canvas.getContext('2d');
-      let width, height;
-
-      const particles = [];
-      const BASE_AREA = 1920 * 1080;
-      const MAX_PARTICLES = 240;
-      const MIN_PARTICLES = 30;
-
-      function getTargetCount() {
-        const area = width * height;
-        return Math.max(MIN_PARTICLES, Math.min(MAX_PARTICLES, Math.round(MAX_PARTICLES * (area / BASE_AREA))));
-      }
-
-      function makeParticle() {
-        return {
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.6,
-          vy: (Math.random() - 0.5) * 0.6,
-          radius: Math.random() * 2.8 + 0.9
-        };
-      }
-
-      function adjustParticles() {
-        const target = getTargetCount();
-        while (particles.length > target) particles.pop();
-        while (particles.length < target) particles.push(makeParticle());
-      }
-
-      function resize() {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-        adjustParticles();
-      }
-      window.addEventListener('resize', resize);
-      resize();
-
-      let mouse = { x: -1000, y: -1000 };
-      document.addEventListener('mousemove', e => {
-        mouse.x = e.clientX;
-        mouse.y = e.clientY;
-      });
-      document.addEventListener('mouseleave', () => {
-        mouse.x = -1000;
-        mouse.y = -1000;
-      });
-
-      function draw() {
-        ctx.clearRect(0, 0, width, height);
-        ctx.fillStyle = 'rgba(79, 209, 255, 1.0)';
-
-        // Scale connection distance based on screen: shorter on small screens
-        const connectDist = Math.min(150, Math.max(60, 150 * (width / 1920)));
-        const mouseDist = Math.min(300, Math.max(120, 300 * (width / 1920)));
-        
-        particles.forEach((p, i) => {
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.x < 0 || p.x > width) p.vx *= -1;
-          if (p.y < 0 || p.y > height) p.vy *= -1;
-          
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-          ctx.fill();
-          
-          const dx = p.x - mouse.x;
-          const dy = p.y - mouse.y;
-          const dist = Math.sqrt(dx*dx + dy*dy);
-          if (dist < mouseDist) {
-            ctx.beginPath();
-            ctx.strokeStyle = `rgba(79, 209, 255, ${1.0 - dist/mouseDist})`;
-            ctx.lineWidth = 1;
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(mouse.x, mouse.y);
-            ctx.stroke();
-          }
-
-          for(let j = i + 1; j < particles.length; j++) {
-            const p2 = particles[j];
-            const dx2 = p.x - p2.x;
-            const dy2 = p.y - p2.y;
-            const dist2 = Math.sqrt(dx2*dx2 + dy2*dy2);
-            if(dist2 < connectDist) {
-              ctx.beginPath();
-              ctx.strokeStyle = `rgba(79, 209, 255, ${0.68 - dist2/(connectDist * 1.48)})`;
-              ctx.lineWidth = 0.5;
-              ctx.moveTo(p.x, p.y);
-              ctx.lineTo(p2.x, p2.y);
-              ctx.stroke();
-            }
-          }
-        });
-        requestAnimationFrame(draw);
-      }
-      draw();
-    })();
-    // ============================================================
-    // Contact Form — AJAX Submit
-    // ============================================================
-    (function() {
-      var form = document.getElementById('contact-form');
-      if (!form) return;
-      form.addEventListener('submit', function(e) {
-        e.preventDefault();
-        var btn = form.querySelector('button[type="submit"]');
-        var origText = btn.textContent;
-        btn.textContent = 'Sending...';
-        btn.disabled = true;
-
-        fetch(form.action, {
-          method: 'POST',
-          body: new FormData(form),
-          headers: { 'Accept': 'application/json' }
-        }).then(function(resp) {
-          if (resp.ok) {
-            form.reset();
-            form.style.display = 'none';
-            document.getElementById('contact-success').style.display = 'block';
-          } else {
-            document.getElementById('contact-error').style.display = 'block';
-            btn.textContent = origText;
-            btn.disabled = false;
-          }
-        }).catch(function() {
-          document.getElementById('contact-error').style.display = 'block';
-          btn.textContent = origText;
-          btn.disabled = false;
-        });
-      });
-    })();
-</script>
-  <script src="mobile.js"></script>
+  <script src="assets/js/n2l-engine.js"></script>
 </body>
 </html>

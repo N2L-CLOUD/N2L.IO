@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <!-- Applied Intelligence Lab: Multi-Agent Lattice + Amber Compute Core -->
+  <rect x="22" y="22" width="20" height="20" fill="#FFB547"/>
+  <!-- Connecting bus rails -->
+  <rect x="17" y="17" width="30" height="30" stroke="#F5F4F0" stroke-width="2.4"/>
+  <line x1="32" y1="17" x2="32" y2="22" stroke="#F5F4F0" stroke-width="2.4"/>
+  <line x1="32" y1="42" x2="32" y2="47" stroke="#F5F4F0" stroke-width="2.4"/>
+  <line x1="17" y1="32" x2="22" y2="32" stroke="#F5F4F0" stroke-width="2.4"/>
+  <line x1="42" y1="32" x2="47" y2="32" stroke="#F5F4F0" stroke-width="2.4"/>
+  <!-- 4 Corner Agent Nodes -->
+  <rect x="9" y="9" width="13" height="13" fill="#050507" stroke="#F5F4F0" stroke-width="2.6"/>
+  <rect x="42" y="9" width="13" height="13" fill="#050507" stroke="#F5F4F0" stroke-width="2.6"/>
+  <rect x="9" y="42" width="13" height="13" fill="#050507" stroke="#F5F4F0" stroke-width="2.6"/>
+  <rect x="42" y="42" width="13" height="13" fill="#050507" stroke="#F5F4F0" stroke-width="2.6"/>
+  <!-- Cyan corner bracket accent (matching original mark) -->
+  <path d="M42 48V42H48" stroke="#4FD1FF" stroke-width="2.8" stroke-linecap="square"/>
+</svg>
