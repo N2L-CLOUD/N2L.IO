@@ -566,13 +566,12 @@
     if (!el) return;
 
     var domains = [
-      'AI & Machine Learning',
-      'Robotics & Automation',
-      'Quantum Computing',
-      'Energy Fusion',
-      'Nanotechnology',
-      'Systems Governance',
-      'Post-Labor Economics'
+      'AGI & Autonomous Intelligence',
+      'Quantum Compute & Digital Trust',
+      'Fusion, Fission & The AI Grid',
+      'Space Infrastructure',
+      'Physical AI & Robotics',
+      'Applied AI & 4IR'
     ];
     if (reducedMotion) {
       el.textContent = domains[0];
