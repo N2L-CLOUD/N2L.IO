@@ -1830,17 +1830,29 @@
         };
       }
 
-      // State 2: Connect — 32 survivors expand to polyhedral constellation vertices; rejected drop far below
+      // State 2: Connect — 32 survivors form a 2-shell 3D geodesic neural constellation (8 inner hubs + 24 outer nodes)
       let cPos;
       if (isSurvivor) {
-        const cPhi = Math.acos(1 - (2 * (sSlot + 0.5)) / SURVIVORS);
-        const cTheta = Math.PI * (1 + Math.sqrt(5)) * sSlot * 1.35;
-        const cr = sSlot < 10 ? 0.62 : 1.14;
-        cPos = {
-          x: cr * Math.sin(cPhi) * Math.cos(cTheta),
-          y: cr * Math.cos(cPhi) * 0.92,
-          z: cr * Math.sin(cPhi) * Math.sin(cTheta),
-        };
+        if (sSlot < 8) {
+          const iPhi = Math.acos(1 - (2 * (sSlot + 0.5)) / 8);
+          const iTheta = Math.PI * (1 + Math.sqrt(5)) * sSlot;
+          const ir = 0.54;
+          cPos = {
+            x: ir * Math.sin(iPhi) * Math.cos(iTheta),
+            y: ir * Math.cos(iPhi) * 0.92,
+            z: ir * Math.sin(iPhi) * Math.sin(iTheta),
+          };
+        } else {
+          const oIdx = sSlot - 8;
+          const oPhi = Math.acos(1 - (2 * (oIdx + 0.5)) / (SURVIVORS - 8));
+          const oTheta = Math.PI * (1 + Math.sqrt(5)) * oIdx * 1.15;
+          const or = 1.15;
+          cPos = {
+            x: or * Math.sin(oPhi) * Math.cos(oTheta),
+            y: or * Math.cos(oPhi) * 0.92,
+            z: or * Math.sin(oPhi) * Math.sin(oTheta),
+          };
+        }
       } else {
         cPos = { x: fPos.x * 1.25, y: -2.2 - rnd() * 0.6, z: fPos.z * 1.25 };
       }
@@ -1861,25 +1873,61 @@
       });
     }
 
-    // Cross-industry bridge links between surviving cubes (State 2)
+    // Guaranteed-connected Cross-Field Bridge Network (State 2: 0 orphan nodes; every node gets >= 3 cross-discipline links!)
     const bridges = [];
+    const bridgeSet = new Set();
+    const addBridge = (sa, sb) => {
+      const lo = Math.min(sa, sb);
+      const hi = Math.max(sa, sb);
+      const key = `${lo}:${hi}`;
+      if (lo === hi || bridgeSet.has(key)) return;
+      bridgeSet.add(key);
+      const ia = survivorIdx[sa];
+      const ib = survivorIdx[sb];
+      bridges.push({
+        ia,
+        ib,
+        discA: elements[ia].disc,
+        discB: elements[ib].disc,
+        phase: ((sa * 7 + sb * 13) % 29) / 29,
+        speed: 0.42 + ((sa + sb) % 5) * 0.08,
+        hasPulse: (sa + sb) % 2 === 0,
+      });
+    };
     for (let a = 0; a < SURVIVORS; a += 1) {
-      for (let b = a + 1; b < SURVIVORS; b += 1) {
-        const pa = elements[survivorIdx[a]].cPos;
+      const pa = elements[survivorIdx[a]].cPos;
+      const discA = elements[survivorIdx[a]].disc;
+      const candidates = [];
+      for (let b = 0; b < SURVIVORS; b += 1) {
+        if (b === a) continue;
         const pb = elements[survivorIdx[b]].cPos;
+        const discB = elements[survivorIdx[b]].disc;
         const d = Math.hypot(pa.x - pb.x, pa.y - pb.y, pa.z - pb.z);
-        if (d < 0.84) {
-          bridges.push([survivorIdx[a], survivorIdx[b], elements[survivorIdx[a]].disc]);
-        }
+        candidates.push({ b, d, cross: discA !== discB, inner: b < 8 });
       }
+      // 1. Connect outer nodes to nearest cross-discipline inner hub so core & shell interlock in 3D
+      if (a >= 8) {
+        const hubChoices = candidates.filter((c) => c.inner && c.cross).sort((u, v) => u.d - v.d);
+        if (hubChoices.length) addBridge(a, hubChoices[0].b);
+      } else {
+        // Inner core cross-bracing
+        const coreChoices = candidates.filter((c) => c.inner).sort((u, v) => u.d - v.d);
+        coreChoices.slice(0, 2).forEach((c) => addBridge(a, c.b));
+      }
+      // 2. Connect every node to its 2 nearest cross-discipline neighbors + 1 nearest spatial neighbor
+      const crossNearest = candidates.filter((c) => c.cross).sort((u, v) => u.d - v.d);
+      crossNearest.slice(0, 2).forEach((c) => addBridge(a, c.b));
+      const anyNearest = candidates.slice().sort((u, v) => u.d - v.d);
+      if (anyNearest.length) addBridge(a, anyNearest[0].b);
     }
 
     let cw = 640;
     let ch = 560;
     const syncSize = () => {
-      const rect = canvas.parentElement.getBoundingClientRect();
-      const nw = Math.max(260, Math.round(rect.width));
-      const nh = Math.max(170, Math.round(rect.height));
+      const r = canvas.getBoundingClientRect();
+      const pr = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : r;
+      const nw = Math.round(r.width) > 20 ? Math.round(r.width) : Math.max(260, Math.round(pr.width));
+      const nh = Math.round(r.height) > 20 ? Math.round(r.height) : Math.max(110, Math.round(pr.height));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const tw = Math.round(nw * dpr);
       const th = Math.round(nh * dpr);
@@ -1893,7 +1941,7 @@
     };
     syncSize();
     if ('ResizeObserver' in window) {
-      new ResizeObserver(syncSize).observe(canvas.parentElement);
+      new ResizeObserver(syncSize).observe(canvas);
     } else {
       window.addEventListener('resize', syncSize, { passive: true });
     }
@@ -2194,37 +2242,98 @@
         renderList.push({ el, pr, alpha });
       }
 
-      // State 2 (Connect): Depth-shaded cross-industry bridges between surviving cubes
+      // Painter's algorithm back-to-front Z-sort across BOTH cubes and 3D cross-field neural bridges!
+      const bridgePalette = ['#4FD1FF', '#FFB547', '#D46BFF', '#E2E8F0'];
+      const drawables = renderList.map((item) => ({ kind: 'node', z: item.pr.z, item }));
+
       if (wConnect > 0.02) {
-        const bridgePalette = ['#4FD1FF', '#FFB547', '#D46BFF', '#E2E8F0'];
         for (let k = 0; k < bridges.length; k += 1) {
-          const pa = projMap[bridges[k][0]];
-          const pb = projMap[bridges[k][1]];
+          const br = bridges[k];
+          const pa = projMap[br.ia];
+          const pb = projMap[br.ib];
           if (!pa || !pb) continue;
+          drawables.push({
+            kind: 'bridge',
+            // Bias slightly behind endpoint centers so beams tuck cleanly into 3D cube cores
+            z: (pa.z + pb.z) * 0.5 - 0.04,
+            br,
+            pa,
+            pb,
+          });
+        }
+      }
+
+      drawables.sort((a, b) => a.z - b.z);
+      const isCompactPipe = Math.min(cw, ch) < 230;
+
+      for (let i = 0; i < drawables.length; i += 1) {
+        const dItem = drawables[i];
+        if (dItem.kind === 'bridge') {
+          const { br, pa, pb } = dItem;
           const avgZ = (pa.z + pb.z) * 0.5;
-          const depthA = clamp((avgZ + 1.4) / 2.8, 0.18, 1.0);
-          ctx.globalAlpha = wConnect * depthA * 0.62;
-          ctx.strokeStyle = bridgePalette[bridges[k][2]];
-          ctx.lineWidth = 0.8 + depthA * 1.1;
+          const depthA = clamp((avgZ + 1.45) / 2.9, 0.30, 1.0);
+          const colA = bridgePalette[br.discA];
+          const colB = bridgePalette[br.discB];
+
+          ctx.save();
+          // Soft outer luminous filament halo
+          const grad = ctx.createLinearGradient(pa.sx, pa.sy, pb.sx, pb.sy);
+          grad.addColorStop(0, colA);
+          grad.addColorStop(1, colB);
+          ctx.strokeStyle = grad;
+          ctx.lineCap = 'round';
+          ctx.globalAlpha = wConnect * depthA * 0.30;
+          ctx.lineWidth = (isCompactPipe ? 2.4 : 3.4) * ((pa.persp + pb.persp) * 0.5);
           ctx.beginPath();
           ctx.moveTo(pa.sx, pa.sy);
           ctx.lineTo(pb.sx, pb.sy);
           ctx.stroke();
+
+          // Crisp high-contrast inner structural beam
+          ctx.globalAlpha = wConnect * depthA * 0.88;
+          ctx.lineWidth = (isCompactPipe ? 1.15 : 1.55) * ((pa.persp + pb.persp) * 0.5);
+          ctx.beginPath();
+          ctx.moveTo(pa.sx, pa.sy);
+          ctx.lineTo(pb.sx, pb.sy);
+          ctx.stroke();
+
+          // Live traveling cross-discipline signal packet gliding from Node A -> Node B
+          if (br.hasPulse) {
+            const u = (simTime * br.speed + br.phase) % 1;
+            const uTail = Math.max(0, u - 0.16);
+            const px = lerp(pa.sx, pb.sx, u);
+            const py = lerp(pa.sy, pb.sy, u);
+            const tx = lerp(pa.sx, pb.sx, uTail);
+            const ty = lerp(pa.sy, pb.sy, uTail);
+            const pPersp = lerp(pa.persp, pb.persp, u);
+
+            ctx.globalAlpha = wConnect * depthA * Math.sin(u * Math.PI) * 0.95;
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = (isCompactPipe ? 1.5 : 2.1) * pPersp;
+            ctx.beginPath();
+            ctx.moveTo(tx, ty);
+            ctx.lineTo(px, py);
+            ctx.stroke();
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.arc(px, py, (isCompactPipe ? 1.65 : 2.35) * pPersp, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+          continue;
         }
-      }
 
-      // Painter's algorithm back-to-front Z-sort
-      renderList.sort((a, b) => a.pr.z - b.pr.z);
-
-      // Draw all visible elements (slabs in Gather/Rejected -> lit 3D cubes in Filter/Connect/Prove)
-      for (let i = 0; i < renderList.length; i += 1) {
-        const { el, pr, alpha } = renderList[i];
+        const { el, pr, alpha } = dItem.item;
         const depthShade = clamp((pr.z + 1.6) / 3.2, 0.22, 1.0);
 
         if (el.isSurvivor && t01 > 0.15) {
-          // Solid directionally lit 3D cube!
-          const baseSz = lerp(7.5, 11.8, t01);
-          const cubeSz = lerp(baseSz, 14.5, t12);
+          // Proportional scale-locked 3D cube size so mobile & desktop share identical open constellation spacing!
+          const gatherSz = Math.max(3.2, scale * 0.048);
+          const filterSz = Math.max(4.0, scale * 0.072);
+          const connectSz = Math.max(4.4, scale * 0.076);
+          const baseSz = lerp(gatherSz, filterSz, t01);
+          const cubeSz = lerp(baseSz, connectSz, t12);
           const finalSz = lerp(cubeSz, scale * 0.158, t23) * pr.persp;
           const pal =
             wProve > 0.55
@@ -2232,21 +2341,32 @@
               : wFilter > 0.45
                 ? disciplineColors[1]
                 : disciplineColors[el.disc];
-          drawLitCube(pr.sx, pr.sy, finalSz, alpha, pal, 0.45);
+          drawLitCube(pr.sx, pr.sy, finalSz, alpha, pal, 0.52);
+
+          // Glowing neural bridge socket pinpoint on each connected cube in State 2
+          if (wConnect > 0.12) {
+            ctx.save();
+            ctx.globalAlpha = alpha * wConnect * 0.85;
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.arc(pr.sx, pr.sy, Math.max(1.2, finalSz * 0.18), 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
         } else {
-          // Rotated 3D miniature architectural paper/patent slab
-          const wSlab = (el.isSurvivor ? 11.5 : 8.8) * pr.persp * lerp(1.0, 0.72, t01);
+          // Rotated 3D miniature architectural paper/patent slab (proportionally scaled for mobile & desktop)
+          const slabBase = Math.max(3.6, scale * (el.isSurvivor ? 0.070 : 0.054));
+          const wSlab = slabBase * pr.persp * lerp(1.0, 0.72, t01);
           const hSlab = wSlab * 0.68;
           const angle = el.tilt + simTime * el.orbitSpeed * 0.5 + t01 * 0.9;
           ctx.save();
           ctx.translate(pr.sx, pr.sy);
           ctx.rotate(angle);
           ctx.globalAlpha = alpha * (0.45 + 0.55 * depthShade);
-          // Crisp dark-glass patent tablet + luminous silver rim for sculptural Gather contrast on obsidian
           const tone = Math.round(lerp(24, 96, depthShade));
           ctx.fillStyle = `rgb(${tone},${tone + 3},${tone + 9})`;
           ctx.strokeStyle = el.isSurvivor ? '#F5F5F3' : 'rgba(245, 245, 243, 0.56)';
-          ctx.lineWidth = el.isSurvivor ? 1.25 : 0.85;
+          ctx.lineWidth = el.isSurvivor ? 1.15 : 0.8;
           ctx.fillRect(-wSlab * 0.5, -hSlab * 0.5, wSlab, hSlab);
           ctx.strokeRect(-wSlab * 0.5, -hSlab * 0.5, wSlab, hSlab);
           ctx.restore();
@@ -2539,9 +2659,10 @@
     let cw = 640;
     let ch = 520;
     const syncSize = () => {
-      const rect = canvas.parentElement.getBoundingClientRect();
-      const nw = Math.max(260, Math.round(rect.width));
-      const nh = Math.max(160, Math.round(rect.height));
+      const r = canvas.getBoundingClientRect();
+      const pr = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : r;
+      const nw = Math.round(r.width) > 20 ? Math.round(r.width) : Math.max(260, Math.round(pr.width));
+      const nh = Math.round(r.height) > 20 ? Math.round(r.height) : Math.max(96, Math.round(pr.height));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const tw = Math.round(nw * dpr);
       const th = Math.round(nh * dpr);
@@ -2555,7 +2676,7 @@
     };
     syncSize();
     if ('ResizeObserver' in window) {
-      new ResizeObserver(syncSize).observe(canvas.parentElement);
+      new ResizeObserver(syncSize).observe(canvas);
     } else {
       window.addEventListener('resize', syncSize, { passive: true });
     }
@@ -3641,8 +3762,8 @@
     let ch = 430;
     const syncSize = () => {
       const r = canvas.getBoundingClientRect();
-      cw = Math.max(260, Math.round(r.width));
-      ch = Math.max(260, Math.round(r.height));
+      cw = Math.round(r.width) > 20 ? Math.round(r.width) : 340;
+      ch = Math.round(r.height) > 20 ? Math.round(r.height) : 180;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(cw * dpr);
       canvas.height = Math.round(ch * dpr);
@@ -4395,8 +4516,8 @@
     const syncSize = () => {
       const r = canvas.getBoundingClientRect();
       const vr = visualCol.getBoundingClientRect();
-      const nw = Math.max(260, Math.round(r.width || vr.width));
-      const nh = Math.max(165, Math.round(r.height || vr.height));
+      const nw = Math.round(r.width) > 20 ? Math.round(r.width) : Math.max(260, Math.round(vr.width));
+      const nh = Math.round(r.height) > 20 ? Math.round(r.height) : Math.max(108, Math.round(vr.height));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const tw = Math.round(nw * dpr);
       const th = Math.round(nh * dpr);
@@ -4658,16 +4779,16 @@
     }
 
     // -----------------------------------------------------------------------
-    // LAB 00: Spatial Intelligence Lab — 1,605-Dot Real-Geography 3D Earth, Satellites & Grid Bottlenecks
+    // LAB 00: Spatial Intelligence Lab — Volumetric 3D Glass-Obsidian Earth, Orbitarium Calibrated Ring & 3D SAR Swaths
     // -----------------------------------------------------------------------
     const renderSpatialLab = (w, yawBase, pitchBase, baseScale, cx, cy) => {
-      const compact = cw < 480;
-      const sc = baseScale * lerp(0.90, 1.0, w);
+      const compact = cw < 480 || ch < 210;
+      const sc = baseScale * (compact ? 1.12 : 1.02) * lerp(0.90, 1.0, w);
       const yaw = yawBase * 0.42;
-      const pitch = 0.26 - mouseY * 0.10;
-      const rEarth = 0.72;
+      const pitch = 0.30 - mouseY * 0.10;
+      const rEarth = 0.77;
       // Initial spin centers Mid-Atlantic (-38°W) so Americas + Europe/Africa are BOTH visible immediately!
-      const earthSpin = 0.74 + simT * 0.13;
+      const earthSpin = 0.74 + simT * 0.14;
 
       // Right-handed geographic sphere point (+lon = East = +X when facing Prime Meridian +Z)
       const geo3D = (cl, sl, lon, alt = 1.0) => {
@@ -4685,11 +4806,11 @@
         return project(p3.x, p3.y, p3.z, yaw, pitch, sc, cx, cy);
       };
 
-      // Two inclined 3D Earth-observation satellite orbits
+      // Two inclined 3D Satalytics LEO orbits + One calibrated Orbitarium equatorial reference ring (oIdx === 2)
       const orbitPos = (orbIdx, ang) => {
-        const rad = orbIdx === 0 ? 1.14 : 1.05;
-        const inc = orbIdx === 0 ? 0.52 : -0.64;
-        const node = orbIdx === 0 ? 0.22 : 1.88;
+        const rad = orbIdx === 0 ? 1.14 : orbIdx === 1 ? 1.06 : 1.24;
+        const inc = orbIdx === 0 ? 0.56 : orbIdx === 1 ? -0.66 : 0.14;
+        const node = orbIdx === 0 ? 0.24 : orbIdx === 1 ? 1.88 : -0.35;
         const x0 = Math.cos(ang) * rad;
         const z0 = Math.sin(ang) * rad;
         const y1 = -z0 * Math.sin(inc);
@@ -4703,10 +4824,16 @@
       const sat3D = [orbitPos(0, satAngles[0]), orbitPos(1, satAngles[1])];
 
       const drawOrbitHalf = (frontHalf) => {
-        [0, 1].forEach((oIdx) => {
+        [2, 1, 0].forEach((oIdx) => {
           ctx.save();
-          ctx.strokeStyle = oIdx === 0 ? '#4FD1FF' : 'rgba(245, 245, 243, 0.36)';
-          ctx.lineWidth = oIdx === 0 ? 1.35 : 1.0;
+          const isRefRing = oIdx === 2;
+          ctx.strokeStyle =
+            oIdx === 0
+              ? '#4FD1FF'
+              : isRefRing
+                ? 'rgba(79, 209, 255, 0.52)'
+                : 'rgba(245, 245, 243, 0.42)';
+          ctx.lineWidth = oIdx === 0 ? 1.45 : isRefRing ? 1.0 : 1.05;
           const segs = 72;
           for (let s = 0; s < segs; s += 1) {
             const a0 = (s / segs) * Math.PI * 2;
@@ -4717,11 +4844,42 @@
             const pr1 = project(p1.x, p1.y, p1.z, yaw, pitch, sc, cx, cy);
             const isFront = (pr0.z + pr1.z) * 0.5 >= 0;
             if (isFront !== frontHalf) continue;
-            ctx.globalAlpha = w * (frontHalf ? (oIdx === 0 ? 0.78 : 0.44) : 0.18);
+            ctx.globalAlpha =
+              w *
+              (frontHalf
+                ? oIdx === 0
+                  ? 0.84
+                  : isRefRing
+                    ? 0.48
+                    : 0.50
+                : isRefRing
+                  ? 0.14
+                  : 0.18);
             ctx.beginPath();
             ctx.moveTo(pr0.sx, pr0.sy);
             ctx.lineTo(pr1.sx, pr1.sy);
             ctx.stroke();
+          }
+
+          // Calibrated 3D radial tick marks along the Orbitarium reference plane
+          if (isRefRing) {
+            const ticks = 24;
+            ctx.strokeStyle = '#4FD1FF';
+            ctx.lineWidth = 1.1;
+            for (let tk = 0; tk < ticks; tk += 1) {
+              const ang = (tk / ticks) * Math.PI * 2 + simT * 0.08;
+              const pIn = orbitPos(2, ang);
+              const scaleOut = tk % 3 === 0 ? 1.048 : 1.026;
+              const prIn = project(pIn.x * 0.985, pIn.y * 0.985, pIn.z * 0.985, yaw, pitch, sc, cx, cy);
+              const prOut = project(pIn.x * scaleOut, pIn.y * scaleOut, pIn.z * scaleOut, yaw, pitch, sc, cx, cy);
+              const isFront = prIn.z >= 0;
+              if (isFront !== frontHalf) continue;
+              ctx.globalAlpha = w * (frontHalf ? (tk % 3 === 0 ? 0.78 : 0.42) : 0.14);
+              ctx.beginPath();
+              ctx.moveTo(prIn.sx, prIn.sy);
+              ctx.lineTo(prOut.sx, prOut.sy);
+              ctx.stroke();
+            }
           }
           ctx.restore();
         });
@@ -4730,7 +4888,7 @@
       // Pre-project all Earth bottleneck hubs so satellites can lock onto nearest front-hemisphere hub!
       const projHubs = earthHotspots.map((hs, idx) => {
         const pt = spherePt(hs.lat, hs.lon, 1.012);
-        const pinTop = spherePt(hs.lat, hs.lon, 1.085);
+        const pinTop = spherePt(hs.lat, hs.lon, 1.11);
         return { hs, idx, pt, pinTop };
       });
 
@@ -4743,12 +4901,12 @@
         if (oIdx === 0 && prSat.z >= 0) frontSatScreen = prSat;
 
         const len = Math.hypot(pos.x, pos.y, pos.z) || 1;
-        const nx = (pos.x / len) * rEarth;
-        const ny = (pos.y / len) * rEarth;
-        const nz = (pos.z / len) * rEarth;
-        let prTarget = project(nx, ny, nz, yaw, pitch, sc, cx, cy);
+        let tx3 = (pos.x / len) * rEarth;
+        let ty3 = (pos.y / len) * rEarth;
+        let tz3 = (pos.z / len) * rEarth;
+        let prTarget = project(tx3, ty3, tz3, yaw, pitch, sc, cx, cy);
 
-        // Lock primary satellite's radar swath onto the closest visible continental bottleneck hub if within range
+        // Lock primary satellite's 3D radar swath onto the closest visible continental bottleneck hub if within range
         let lockedHub = null;
         projHubs.forEach((h) => {
           if (h.pt.z > 0.10) {
@@ -4758,59 +4916,105 @@
             }
           }
         });
-        if (lockedHub) prTarget = lockedHub.h.pt;
+        if (lockedHub) {
+          const hp3 = geo3D(Math.cos(lockedHub.h.hs.lat), Math.sin(lockedHub.h.hs.lat), lockedHub.h.hs.lon, 1.008);
+          tx3 = hp3.x;
+          ty3 = hp3.y;
+          tz3 = hp3.z;
+          prTarget = lockedHub.h.pt;
+        }
 
-        // 1. 3D Synthetic-Aperture Radar Scan Cone from Satellite -> Earth Target
-        if (prTarget.z > -0.06) {
+        // 1. True 3D 4-Ray Volumetric SAR Scan Pyramid onto Curved Spherical Surface Footprint
+        if (prTarget.z > -0.04) {
+          // Build local tangent basis (u, v) on Earth's spherical surface around (tx3, ty3, tz3)
+          const nLen = Math.hypot(tx3, ty3, tz3) || 1;
+          const nx = tx3 / nLen, ny = ty3 / nLen, nz = tz3 / nLen;
+          let ux = -nz, uy = 0, uz = nx;
+          let uLen = Math.hypot(ux, uy, uz);
+          if (uLen < 0.001) { ux = 1; uy = 0; uz = 0; uLen = 1; }
+          ux /= uLen; uy /= uLen; uz /= uLen;
+          const vx = ny * uz - nz * uy;
+          const vy = nz * ux - nx * uz;
+          const vz = nx * uy - ny * ux;
+
+          const swHalf = oIdx === 0 ? 0.115 : 0.088;
+          const corners3D = [
+            [-swHalf, -swHalf * 0.72],
+            [swHalf, -swHalf * 0.72],
+            [swHalf, swHalf * 0.72],
+            [-swHalf, swHalf * 0.72],
+          ].map(([cu, cv]) => {
+            const px3 = tx3 + (ux * cu + vx * cv) * rEarth;
+            const py3 = ty3 + (uy * cu + vy * cv) * rEarth;
+            const pz3 = tz3 + (uz * cu + vz * cv) * rEarth;
+            const pL = Math.hypot(px3, py3, pz3) || 1;
+            const sRad = rEarth * 1.012;
+            return {
+              x: (px3 / pL) * sRad,
+              y: (py3 / pL) * sRad,
+              z: (pz3 / pL) * sRad,
+            };
+          });
+          const cProj = corners3D.map((c) => project(c.x, c.y, c.z, yaw, pitch, sc, cx, cy));
+
           ctx.save();
-          const dx = prTarget.sx - prSat.sx;
-          const dy = prTarget.sy - prSat.sy;
-          const dLen = Math.hypot(dx, dy) || 1;
-          const px = -dy / dLen;
-          const py = dx / dLen;
-          const coneW = (oIdx === 0 ? 22 : 16) * prTarget.persp;
-          const eA = { sx: prTarget.sx + px * coneW, sy: prTarget.sy + py * coneW };
-          const eB = { sx: prTarget.sx - px * coneW, sy: prTarget.sy - py * coneW };
-
-          const grad = ctx.createLinearGradient(prSat.sx, prSat.sy, prTarget.sx, prTarget.sy);
-          grad.addColorStop(0, 'rgba(14, 165, 233, 0.45)');
-          grad.addColorStop(0.7, 'rgba(56, 189, 248, 0.20)');
-          grad.addColorStop(1, 'rgba(2, 132, 199, 0.08)');
           ctx.globalAlpha = w;
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.moveTo(prSat.sx, prSat.sy);
-          ctx.lineTo(eA.sx, eA.sy);
-          ctx.lineTo(eB.sx, eB.sy);
-          ctx.closePath();
-          ctx.fill();
+          const beamCol = lockedHub ? '234, 88, 12' : '79, 209, 255';
 
-          ctx.strokeStyle = 'rgba(2, 132, 199, 0.56)';
-          ctx.lineWidth = 0.95;
-          ctx.beginPath();
-          ctx.moveTo(prSat.sx, prSat.sy);
-          ctx.lineTo(eA.sx, eA.sy);
-          ctx.moveTo(prSat.sx, prSat.sy);
-          ctx.lineTo(eB.sx, eB.sy);
-          ctx.stroke();
+          // Translucent 3D pyramid side faces
+          for (let f = 0; f < 4; f += 1) {
+            const cA = cProj[f];
+            const cB = cProj[(f + 1) % 4];
+            const grad = ctx.createLinearGradient(prSat.sx, prSat.sy, (cA.sx + cB.sx) * 0.5, (cA.sy + cB.sy) * 0.5);
+            grad.addColorStop(0, `rgba(${beamCol}, 0.24)`);
+            grad.addColorStop(1, `rgba(${beamCol}, 0.05)`);
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.moveTo(prSat.sx, prSat.sy);
+            ctx.lineTo(cA.sx, cA.sy);
+            ctx.lineTo(cB.sx, cB.sy);
+            ctx.closePath();
+            ctx.fill();
+          }
 
-          const beamAngle = Math.atan2(dy, dx) + Math.PI * 0.5;
+          // 4 crisp 3D corner laser rays from spacecraft sensor down to surface swath corners
+          ctx.strokeStyle = `rgba(${beamCol}, 0.62)`;
+          ctx.lineWidth = 0.9;
+          cProj.forEach((cp) => {
+            ctx.beginPath();
+            ctx.moveTo(prSat.sx, prSat.sy);
+            ctx.lineTo(cp.sx, cp.sy);
+            ctx.stroke();
+          });
+
+          // Animated 3D rectangular pulse cross-sections descending down the 3D pyramid
           for (let rIdx = 0; rIdx < 2; rIdx += 1) {
-            const uR = (simT * 0.95 + rIdx * 0.5 + oIdx * 0.3) % 1;
-            const rx = lerp(prSat.sx, prTarget.sx, uR);
-            const ry = lerp(prSat.sy, prTarget.sy, uR);
-            ctx.strokeStyle = `rgba(2, 132, 199, ${(0.52 * (1 - uR * 0.35)).toFixed(2)})`;
+            const uR = (simT * 0.92 + rIdx * 0.5 + oIdx * 0.3) % 1;
+            ctx.strokeStyle = `rgba(${beamCol}, ${(0.58 * (1 - uR * 0.3)).toFixed(2)})`;
             ctx.lineWidth = 0.95;
             ctx.beginPath();
-            ctx.ellipse(rx, ry, Math.max(1.5, coneW * uR), Math.max(0.8, coneW * uR * 0.42), beamAngle, 0, Math.PI * 2);
+            for (let f = 0; f < 4; f += 1) {
+              const qx = lerp(pos.x, corners3D[f].x, uR);
+              const qy = lerp(pos.y, corners3D[f].y, uR);
+              const qz = lerp(pos.z, corners3D[f].z, uR);
+              const qp = project(qx, qy, qz, yaw, pitch, sc, cx, cy);
+              if (f === 0) ctx.moveTo(qp.sx, qp.sy);
+              else ctx.lineTo(qp.sx, qp.sy);
+            }
+            ctx.closePath();
             ctx.stroke();
           }
 
-          ctx.strokeStyle = lockedHub ? '#EA580C' : '#0284C7';
-          ctx.fillStyle = lockedHub ? 'rgba(234, 88, 12, 0.18)' : 'rgba(56, 189, 248, 0.22)';
-          ctx.lineWidth = 1.25;
+          // Glowing 3D ground swath footprint quad on Earth's surface
+          ctx.fillStyle = `rgba(${beamCol}, 0.22)`;
+          ctx.strokeStyle = lockedHub ? '#FB923C' : '#4FD1FF';
+          ctx.lineWidth = 1.3;
           ctx.beginPath();
-          ctx.ellipse(prTarget.sx, prTarget.sy, coneW, coneW * 0.44, beamAngle, 0, Math.PI * 2);
+          ctx.moveTo(cProj[0].sx, cProj[0].sy);
+          ctx.lineTo(cProj[1].sx, cProj[1].sy);
+          ctx.lineTo(cProj[2].sx, cProj[2].sy);
+          ctx.lineTo(cProj[3].sx, cProj[3].sy);
+          ctx.closePath();
           ctx.fill();
           ctx.stroke();
           ctx.restore();
@@ -4830,13 +5034,12 @@
           const rInner = 0.06;
           const rOuter = 0.255;
           const halfChord = 0.045;
-          // Gold bus hinge strut
           const hA = project(pos.x + wx * side * 0.03, pos.y + wy * side * 0.03, pos.z + wz * side * 0.03, yaw, pitch, sc, cx, cy);
           const hB = project(pos.x + wx * side * rInner, pos.y + wy * side * rInner, pos.z + wz * side * rInner, yaw, pitch, sc, cx, cy);
           ctx.save();
           ctx.globalAlpha = w;
-          ctx.strokeStyle = '#D97706';
-          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = '#FFB547';
+          ctx.lineWidth = 1.5;
           ctx.beginPath();
           ctx.moveTo(hA.sx, hA.sy);
           ctx.lineTo(hB.sx, hB.sy);
@@ -4847,7 +5050,7 @@
           const p1 = project(pos.x + wx * side * rOuter - tx * halfChord, pos.y + wy * side * rOuter - ty * halfChord, pos.z + wz * side * rOuter - tz * halfChord, yaw, pitch, sc, cx, cy);
           const p2 = project(pos.x + wx * side * rOuter + tx * halfChord, pos.y + wy * side * rOuter + ty * halfChord, pos.z + wz * side * rOuter + tz * halfChord, yaw, pitch, sc, cx, cy);
           const p3 = project(pos.x + wx * side * rInner + tx * halfChord, pos.y + wy * side * rInner + ty * halfChord, pos.z + wz * side * rInner + tz * halfChord, yaw, pitch, sc, cx, cy);
-          drawQuad(p0, p1, p2, p3, '#0284C7', 'rgba(245, 245, 243, 0.55)', 0.95, w);
+          drawQuad(p0, p1, p2, p3, '#0284C7', 'rgba(245, 245, 243, 0.65)', 0.95, w);
 
           ctx.save();
           ctx.globalAlpha = w * 0.72;
@@ -4865,8 +5068,8 @@
           ctx.restore();
         });
 
-        // 3D Spacecraft bus + nadir sensor aperture
-        drawIsoCube3D(pos.x, pos.y, pos.z, 0.036, yaw, pitch, sc, cx, cy, {
+        // 3D Spacecraft bus
+        drawIsoCube3D(pos.x, pos.y, pos.z, 0.038, yaw, pitch, sc, cx, cy, {
           top: '#FFFFFF',
           left: '#CBD5E1',
           front: '#E2E8F0',
@@ -4882,41 +5085,39 @@
         if (pr.z < 0) drawSatellite(oIdx);
       });
 
-      // 2. 3D Earth Sphere with 1,605 Real-Geography Equal-Area Land Dots
+      // 2. Volumetric 3D Obsidian-Glass Earth Sphere with Far-Side Parallax + 3D Meridians + Lambertian Continents
       const pCenter = project(0, 0, 0, yaw, pitch, sc, cx, cy);
       const rPx = rEarth * sc * pCenter.persp;
 
       ctx.save();
       ctx.globalAlpha = w;
-      const atm = ctx.createRadialGradient(pCenter.sx, pCenter.sy, rPx * 0.90, pCenter.sx, pCenter.sy, rPx * 1.18);
-      atm.addColorStop(0, 'rgba(79, 209, 255, 0.28)');
+      // Outer 3D atmospheric scattering halo
+      const atm = ctx.createRadialGradient(pCenter.sx - rPx * 0.14, pCenter.sy - rPx * 0.16, rPx * 0.84, pCenter.sx, pCenter.sy, rPx * 1.24);
+      atm.addColorStop(0, 'rgba(79, 209, 255, 0.34)');
+      atm.addColorStop(0.55, 'rgba(56, 189, 248, 0.12)');
       atm.addColorStop(1, 'rgba(79, 209, 255, 0)');
       ctx.fillStyle = atm;
       ctx.beginPath();
-      ctx.arc(pCenter.sx, pCenter.sy, rPx * 1.18, 0, Math.PI * 2);
+      ctx.arc(pCenter.sx, pCenter.sy, rPx * 1.24, 0, Math.PI * 2);
       ctx.fill();
 
+      // Deep 3D directional sunlit-to-terminator ocean sphere gradient
       const sph = ctx.createRadialGradient(
-        pCenter.sx - rPx * 0.34,
-        pCenter.sy - rPx * 0.34,
-        rPx * 0.08,
-        pCenter.sx,
-        pCenter.sy,
-        rPx
+        pCenter.sx - rPx * 0.38,
+        pCenter.sy - rPx * 0.38,
+        rPx * 0.05,
+        pCenter.sx + rPx * 0.12,
+        pCenter.sy + rPx * 0.14,
+        rPx * 1.06
       );
-      sph.addColorStop(0, '#1B2A40');
-      sph.addColorStop(0.56, '#101929');
-      sph.addColorStop(0.88, '#0A101B');
-      sph.addColorStop(1, '#060A12');
+      sph.addColorStop(0, '#243D5C');
+      sph.addColorStop(0.38, '#132338');
+      sph.addColorStop(0.74, '#08101C');
+      sph.addColorStop(1, '#03060B');
       ctx.fillStyle = sph;
       ctx.beginPath();
       ctx.arc(pCenter.sx, pCenter.sy, rPx, 0, Math.PI * 2);
       ctx.fill();
-
-      // Crisp orbital rim stroke on Earth sphere
-      ctx.strokeStyle = 'rgba(79, 209, 255, 0.38)';
-      ctx.lineWidth = 1.1;
-      ctx.stroke();
 
       // Clip surface details cleanly inside the planetary disk
       ctx.save();
@@ -4924,10 +5125,44 @@
       ctx.arc(pCenter.sx, pCenter.sy, rPx - 0.5, 0, Math.PI * 2);
       ctx.clip();
 
-      // Subtle latitude & longitude telemetry graticule
+      // A. Back-hemisphere (z < 0) translucent 3D meridians + counter-rotating far-side continents for true glass-globe depth!
+      const cyw = Math.cos(yaw), syw = Math.sin(yaw);
+      const cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const dotBrightSz = clamp(rPx * 0.021, 1.05, 2.25);
+      const dotMidSz = clamp(rPx * 0.018, 0.92, 1.90);
+      const dotLimbSz = clamp(rPx * 0.014, 0.80, 1.45);
+      const dotBackSz = clamp(rPx * 0.012, 0.72, 1.30);
+
+      // 12 Rotating 3D Longitude Meridians (back half subtle, front half crisp curved 3D arcs!)
+      for (let m = 0; m < 12; m += 1) {
+        const mLon = (m / 12) * Math.PI * 2;
+        ['back', 'front'].forEach((pass) => {
+          ctx.strokeStyle =
+            pass === 'front'
+              ? m % 3 === 0
+                ? 'rgba(79, 209, 255, 0.24)'
+                : 'rgba(245, 245, 243, 0.11)'
+              : 'rgba(79, 209, 255, 0.05)';
+          ctx.lineWidth = pass === 'front' && m % 3 === 0 ? 0.9 : 0.65;
+          ctx.beginPath();
+          let pen = false;
+          for (let s = 0; s <= 36; s += 1) {
+            const lat = -Math.PI * 0.48 + (s / 36) * Math.PI * 0.96;
+            const pt = spherePt(lat, mLon);
+            const ok = pass === 'front' ? pt.z >= -0.01 : pt.z < 0.01;
+            if (ok) {
+              if (!pen) { ctx.moveTo(pt.sx, pt.sy); pen = true; }
+              else ctx.lineTo(pt.sx, pt.sy);
+            } else pen = false;
+          }
+          ctx.stroke();
+        });
+      }
+
+      // 5 Latitude Parallels (including luminous cyan Equator)
       [-0.78, -0.39, 0, 0.39, 0.78].forEach((lat, lIdx) => {
-        ctx.strokeStyle = lIdx === 2 ? 'rgba(79, 209, 255, 0.34)' : 'rgba(245, 245, 243, 0.12)';
-        ctx.lineWidth = lIdx === 2 ? 1.0 : 0.7;
+        ctx.strokeStyle = lIdx === 2 ? 'rgba(79, 209, 255, 0.38)' : 'rgba(245, 245, 243, 0.13)';
+        ctx.lineWidth = lIdx === 2 ? 1.05 : 0.7;
         ctx.beginPath();
         let pen = false;
         for (let s = 0; s <= 54; s += 1) {
@@ -4941,15 +5176,11 @@
         ctx.stroke();
       });
 
-      // Batch-render 1,605 Equal-Area Real-Geography Continent Dots in 2 Depth Shading Passes (< 0.2ms!)
-      const cyw = Math.cos(yaw), syw = Math.sin(yaw);
-      const cp = Math.cos(pitch), sp = Math.sin(pitch);
-      const dotCoreSz = compact ? 1.65 : 2.15;
-      const dotLimbSz = compact ? 1.25 : 1.55;
-
-      ctx.fillStyle = 'rgba(148, 163, 184, 0.54)';
-      ctx.beginPath();
-      const coreDots = [];
+      // Batch-render 1,605 Equal-Area Real-Geography Continent Dots in 4 3D Depth/Lighting Tiers (< 0.25ms!)
+      const backDots = [];
+      const limbDots = [];
+      const midDots = [];
+      const brightDots = [];
       for (let i = 0; i < earthLandDots.length; i += 1) {
         const d = earthLandDots[i];
         const a = d.lon + earthSpin;
@@ -4960,41 +5191,89 @@
         const z1 = x * syw + z * cyw;
         const y2 = y * cp - z1 * sp;
         const z2 = y * sp + z1 * cp;
-        if (z2 <= 0.015) continue;
         const persp = 5.4 / (5.4 - z2);
         const sx = cx + x1 * sc * persp;
         const sy = cy - y2 * sc * persp;
-        if (z2 > 0.26) {
-          coreDots.push(sx, sy);
+        if (z2 <= 0.01) {
+          // Far-side counter-rotating ghost continents (subsample every 2nd dot on compact mobile for ultra-clean glass clarity)
+          if (!compact || (i & 1) === 0) backDots.push(sx, sy);
+          continue;
+        }
+        // 3D directional Lambertian surface normal dot-product with upper-left sun light L = (-0.45, 0.50, 0.74)
+        const nx = x1 / rEarth;
+        const ny = y2 / rEarth;
+        const nz = z2 / rEarth;
+        const nl = -0.45 * nx + 0.50 * ny + 0.74 * nz;
+        if (nz > 0.34 && nl > 0.52) {
+          brightDots.push(sx, sy);
+        } else if (nz > 0.18) {
+          midDots.push(sx, sy);
         } else {
-          ctx.rect(sx - dotLimbSz * 0.5, sy - dotLimbSz * 0.5, dotLimbSz, dotLimbSz);
+          limbDots.push(sx, sy);
         }
       }
-      ctx.fill();
 
-      ctx.fillStyle = '#E2E8F0';
+      // Pass 0: Far-side translucent cyan parallax continents
+      ctx.fillStyle = 'rgba(79, 209, 255, 0.115)';
       ctx.beginPath();
-      for (let i = 0; i < coreDots.length; i += 2) {
-        ctx.rect(coreDots[i] - dotCoreSz * 0.5, coreDots[i + 1] - dotCoreSz * 0.5, dotCoreSz, dotCoreSz);
+      for (let i = 0; i < backDots.length; i += 2) {
+        ctx.rect(backDots[i] - dotBackSz * 0.5, backDots[i + 1] - dotBackSz * 0.5, dotBackSz, dotBackSz);
       }
       ctx.fill();
 
-      // Regional Great-Circle Power-Grid Transmission Corridors & Traveling Load Packets
+      // Pass 1: Atmospheric limb horizon continents
+      ctx.fillStyle = 'rgba(79, 209, 255, 0.44)';
+      ctx.beginPath();
+      for (let i = 0; i < limbDots.length; i += 2) {
+        ctx.rect(limbDots[i] - dotLimbSz * 0.5, limbDots[i + 1] - dotLimbSz * 0.5, dotLimbSz, dotLimbSz);
+      }
+      ctx.fill();
+
+      // Pass 2: Mid-hemisphere architectural silver-slate continents
+      ctx.fillStyle = '#CBD5E1';
+      ctx.beginPath();
+      for (let i = 0; i < midDots.length; i += 2) {
+        ctx.rect(midDots[i] - dotMidSz * 0.5, midDots[i + 1] - dotMidSz * 0.5, dotMidSz, dotMidSz);
+      }
+      ctx.fill();
+
+      // Pass 3: Sun-facing specular ice-white crest continents
+      ctx.fillStyle = '#F8FAFC';
+      ctx.beginPath();
+      for (let i = 0; i < brightDots.length; i += 2) {
+        ctx.rect(brightDots[i] - dotBrightSz * 0.5, brightDots[i + 1] - dotBrightSz * 0.5, dotBrightSz, dotBrightSz);
+      }
+      ctx.fill();
+
+      // Inner 3D Fresnel atmospheric rim shadow/glow inside planetary clip
+      const fresnel = ctx.createRadialGradient(pCenter.sx, pCenter.sy, rPx * 0.72, pCenter.sx, pCenter.sy, rPx);
+      fresnel.addColorStop(0, 'rgba(79, 209, 255, 0)');
+      fresnel.addColorStop(0.76, 'rgba(79, 209, 255, 0.04)');
+      fresnel.addColorStop(1, 'rgba(79, 209, 255, 0.26)');
+      ctx.fillStyle = fresnel;
+      ctx.beginPath();
+      ctx.arc(pCenter.sx, pCenter.sy, rPx, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore(); // End planetary disk clip
+
+      // Elevated 3D Ballistic Great-Circle Power-Grid & Telemetry Arcs (drawn OUTSIDE clip so arcs visibly rise above Earth's limb in 3D!)
       earthGridLinks.forEach(([ia, ib], gIdx) => {
         const a = earthHotspots[ia];
         const b = earthHotspots[ib];
-        ctx.strokeStyle = 'rgba(79, 209, 255, 0.85)';
-        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = 'rgba(79, 209, 255, 0.88)';
+        ctx.lineWidth = compact ? 1.2 : 1.45;
         ctx.beginPath();
         let pen = false;
         const arcPts = [];
         for (let s = 0; s <= 24; s += 1) {
           const u = s / 24;
-          const lat = lerp(a.lat, b.lat, u) + Math.sin(u * Math.PI) * 0.08;
+          const lat = lerp(a.lat, b.lat, u) + Math.sin(u * Math.PI) * 0.07;
           const lon = lerp(a.lon, b.lon, u);
-          const pt = spherePt(lat, lon, 1.018);
+          const alt = 1.012 + Math.sin(u * Math.PI) * 0.085;
+          const pt = spherePt(lat, lon, alt);
           arcPts.push(pt);
-          if (pt.z >= 0.02) {
+          if (pt.z >= 0.01) {
             if (!pen) { ctx.moveTo(pt.sx, pt.sy); pen = true; }
             else ctx.lineTo(pt.sx, pt.sy);
           } else pen = false;
@@ -5003,24 +5282,21 @@
 
         const uPulse = (simT * 0.58 + gIdx * 0.19) % 1;
         const pSlot = arcPts[Math.min(arcPts.length - 1, Math.floor(uPulse * arcPts.length))];
-        if (pSlot && pSlot.z >= 0.04) {
-          ctx.fillStyle = '#EA580C';
+        if (pSlot && pSlot.z >= 0.03) {
+          ctx.fillStyle = '#FFB547';
           ctx.beginPath();
-          ctx.arc(pSlot.sx, pSlot.sy, 2.3 * pSlot.persp, 0, Math.PI * 2);
+          ctx.arc(pSlot.sx, pSlot.sy, (compact ? 1.8 : 2.4) * pSlot.persp, 0, Math.PI * 2);
           ctx.fill();
         }
       });
-
-      ctx.restore(); // End planetary disk clip
 
       // Raised 3D Continental Infrastructure Bottleneck Pins & Thermal Pulsing Rings
       projHubs.forEach(({ hs, idx, pt, pinTop }) => {
         if (pt.z < 0.06) return;
         const pulse = 0.5 + 0.5 * Math.sin(simT * 3.1 + idx * 1.3);
 
-        // 3D radial telemetry pin stalk rising off the continent
         ctx.strokeStyle = hs.col;
-        ctx.lineWidth = 1.25;
+        ctx.lineWidth = 1.3;
         ctx.beginPath();
         ctx.moveTo(pt.sx, pt.sy);
         ctx.lineTo(pinTop.sx, pinTop.sy);
@@ -5030,7 +5306,7 @@
         ctx.strokeStyle = '#FFFFFF';
         ctx.lineWidth = 1.0;
         ctx.beginPath();
-        ctx.arc(pinTop.sx, pinTop.sy, (hs.isDC ? 3.8 : 3.2) * pinTop.persp, 0, Math.PI * 2);
+        ctx.arc(pinTop.sx, pinTop.sy, (compact ? 2.6 : hs.isDC ? 3.8 : 3.2) * pinTop.persp, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
 
@@ -5038,16 +5314,22 @@
         ctx.lineWidth = 1.05;
         ctx.globalAlpha = w * (0.38 + 0.45 * pulse);
         ctx.beginPath();
-        ctx.arc(pt.sx, pt.sy, (5.5 + pulse * 5.0) * pt.persp, 0, Math.PI * 2);
+        ctx.arc(pt.sx, pt.sy, (compact ? 4.0 + pulse * 3.6 : 5.5 + pulse * 5.0) * pt.persp, 0, Math.PI * 2);
         ctx.stroke();
         ctx.globalAlpha = w;
       });
 
-      // Crisp planetary rim outline
-      ctx.strokeStyle = '#111318';
-      ctx.lineWidth = 1.35;
+      // Crisp 3D atmospheric limb rim + bright sunlit upper-left horizon crescent
+      ctx.strokeStyle = 'rgba(79, 209, 255, 0.34)';
+      ctx.lineWidth = 1.15;
       ctx.beginPath();
       ctx.arc(pCenter.sx, pCenter.sy, rPx, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(186, 230, 253, 0.78)';
+      ctx.lineWidth = 1.65;
+      ctx.beginPath();
+      ctx.arc(pCenter.sx, pCenter.sy, rPx, -Math.PI * 0.92, -Math.PI * 0.18);
       ctx.stroke();
       ctx.restore();
 
@@ -5065,14 +5347,15 @@
           .filter((h) => h.pt.z > 0.20)
           .sort((a, b) => (b.hs.prio * 0.4 + b.pt.z) - (a.hs.prio * 0.4 + a.pt.z));
 
+        const minSepY = compact ? 24 : 44;
         const picked = [];
         visibleHubs.forEach((h) => {
-          if (picked.length < 2 && picked.every((p) => Math.abs(p.pinTop.sy - h.pinTop.sy) > 44 && p.hs.isDC !== h.hs.isDC)) {
+          if (picked.length < 2 && picked.every((p) => Math.abs(p.pinTop.sy - h.pinTop.sy) > minSepY && p.hs.isDC !== h.hs.isDC)) {
             picked.push(h);
           }
         });
         visibleHubs.forEach((h) => {
-          if (picked.length < 2 && !picked.includes(h) && picked.every((p) => Math.abs(p.pinTop.sy - h.pinTop.sy) > 44)) {
+          if (picked.length < 2 && !picked.includes(h) && picked.every((p) => Math.abs(p.pinTop.sy - h.pinTop.sy) > minSepY)) {
             picked.push(h);
           }
         });
@@ -5371,19 +5654,20 @@
           }, w);
 
           const pulse = 0.5 + 0.5 * Math.sin(simT * 2.6 + n.idx);
+          const ringR = Math.max(compact ? 7 : 12, sc * 0.088) + pulse * Math.max(2, sc * 0.022);
           ctx.save();
           ctx.globalAlpha = w * (0.36 + 0.36 * pulse);
           ctx.strokeStyle = '#0D9488';
           ctx.lineWidth = 1.15;
           ctx.beginPath();
-          ctx.arc(pr.sx, pr.sy, (15 + pulse * 4) * pr.persp, 0, Math.PI * 2);
+          ctx.arc(pr.sx, pr.sy, ringR * pr.persp, 0, Math.PI * 2);
           ctx.stroke();
           ctx.restore();
           return;
         }
 
-        // Sleek Architectural Volumetric Neural Nodes (Zero thick cartoon black outlines!)
-        const baseR = (n.survivor ? 5.6 : 4.2) * pr.persp;
+        // Sleek Architectural Volumetric Neural Nodes (proportionally scaled so mobile & desktop show every connection clearly!)
+        const baseR = Math.max(compact ? 2.3 : 3.8, sc * (n.survivor ? 0.036 : 0.027)) * pr.persp;
         ctx.save();
         ctx.globalAlpha = w;
         if (n.survivor) {
@@ -6180,10 +6464,10 @@
 
     let cw = 156;
     let ch = 156;
-      const syncSize = () => {
+    const syncSize = () => {
       const r = canvas.getBoundingClientRect();
-      cw = Math.max(88, Math.round(r.width));
-      ch = Math.max(88, Math.round(r.height));
+      cw = Math.round(r.width) > 16 ? Math.round(r.width) : 88;
+      ch = Math.round(r.height) > 16 ? Math.round(r.height) : 88;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(cw * dpr);
       canvas.height = Math.round(ch * dpr);

@@ -318,8 +318,8 @@
     var syncSize = function () {
       var r = canvas.getBoundingClientRect();
       var sr = stageWrap.getBoundingClientRect();
-      var nw = Math.max(260, Math.round(r.width || sr.width || 520));
-      var nh = Math.max(210, Math.round(r.height || sr.height || 340));
+      var nw = Math.round(r.width) > 20 ? Math.round(r.width) : Math.max(260, Math.round(sr.width || 520));
+      var nh = Math.round(r.height) > 20 ? Math.round(r.height) : Math.max(120, Math.round(sr.height || 320));
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       var tw = Math.round(nw * dpr);
       var th = Math.round(nh * dpr);
@@ -333,7 +333,7 @@
     };
     syncSize();
     if ('ResizeObserver' in window) {
-      new ResizeObserver(syncSize).observe(stageWrap);
+      new ResizeObserver(syncSize).observe(canvas);
     } else {
       window.addEventListener('resize', syncSize, { passive: true });
     }
@@ -575,25 +575,29 @@
 
     var simT = 0;
 
-    var renderSpatial = function (sc, cx, cy) {
-      var compact = cw < 480;
+    var renderSpatial = function (baseScale, cx, cy) {
+      var compact = cw < 480 || ch < 210;
+      var sc = baseScale * (compact ? 1.12 : 1.02);
       var yaw = (0.34 + Math.sin(simT * 0.22) * 0.14 + mouseX * 0.22) * 0.42;
-      var pitch = 0.26 - mouseY * 0.10;
-      var rEarth = 0.72;
-      var earthSpin = 0.74 + simT * 0.13;
+      var pitch = 0.30 - mouseY * 0.10;
+      var rEarth = 0.77;
+      var earthSpin = 0.74 + simT * 0.14;
 
-      var spherePt = function (lat, lon, alt) {
+      var geo3D = function (cl, sl, lon, alt) {
         var rad = rEarth * (alt || 1.0);
         var a = lon + earthSpin;
-        var cl = Math.cos(lat);
-        var sl = Math.sin(lat);
-        return project(rad * cl * Math.sin(a), rad * sl, rad * cl * Math.cos(a), yaw, pitch, sc, cx, cy);
+        return { x: rad * cl * Math.sin(a), y: rad * sl, z: rad * cl * Math.cos(a) };
+      };
+
+      var spherePt = function (lat, lon, alt) {
+        var p3 = geo3D(Math.cos(lat), Math.sin(lat), lon, alt || 1.0);
+        return project(p3.x, p3.y, p3.z, yaw, pitch, sc, cx, cy);
       };
 
       var orbitPos = function (orbIdx, ang) {
-        var rad = orbIdx === 0 ? 1.14 : 1.05;
-        var inc = orbIdx === 0 ? 0.52 : -0.64;
-        var node = orbIdx === 0 ? 0.22 : 1.88;
+        var rad = orbIdx === 0 ? 1.14 : orbIdx === 1 ? 1.06 : 1.24;
+        var inc = orbIdx === 0 ? 0.56 : orbIdx === 1 ? -0.66 : 0.14;
+        var node = orbIdx === 0 ? 0.24 : orbIdx === 1 ? 1.88 : -0.35;
         var x0 = Math.cos(ang) * rad;
         var z0 = Math.sin(ang) * rad;
         var y1 = -z0 * Math.sin(inc);
@@ -607,10 +611,11 @@
       var sat3D = [orbitPos(0, satAngles[0]), orbitPos(1, satAngles[1])];
 
       var drawOrbitHalf = function (frontHalf) {
-        [0, 1].forEach(function (oIdx) {
+        [2, 1, 0].forEach(function (oIdx) {
           ctx.save();
-          ctx.strokeStyle = oIdx === 0 ? '#4FD1FF' : 'rgba(245, 245, 243, 0.36)';
-          ctx.lineWidth = oIdx === 0 ? 1.35 : 1.0;
+          var isRefRing = oIdx === 2;
+          ctx.strokeStyle = oIdx === 0 ? '#4FD1FF' : isRefRing ? 'rgba(79, 209, 255, 0.52)' : 'rgba(245, 245, 243, 0.42)';
+          ctx.lineWidth = oIdx === 0 ? 1.45 : isRefRing ? 1.0 : 1.05;
           var segs = 72;
           for (var s = 0; s < segs; s += 1) {
             var p0 = orbitPos(oIdx, (s / segs) * Math.PI * 2);
@@ -619,18 +624,35 @@
             var pr1 = project(p1.x, p1.y, p1.z, yaw, pitch, sc, cx, cy);
             var isFront = (pr0.z + pr1.z) * 0.5 >= 0;
             if (isFront !== frontHalf) continue;
-            ctx.globalAlpha = frontHalf ? (oIdx === 0 ? 0.78 : 0.44) : 0.18;
+            ctx.globalAlpha = frontHalf ? (oIdx === 0 ? 0.84 : 0.48) : (isRefRing ? 0.14 : 0.18);
             ctx.beginPath();
             ctx.moveTo(pr0.sx, pr0.sy);
             ctx.lineTo(pr1.sx, pr1.sy);
             ctx.stroke();
+          }
+          if (isRefRing) {
+            ctx.strokeStyle = '#4FD1FF';
+            ctx.lineWidth = 1.1;
+            for (var tk = 0; tk < 24; tk += 1) {
+              var ang = (tk / 24) * Math.PI * 2 + simT * 0.08;
+              var pIn = orbitPos(2, ang);
+              var scaleOut = tk % 3 === 0 ? 1.048 : 1.026;
+              var prIn = project(pIn.x * 0.985, pIn.y * 0.985, pIn.z * 0.985, yaw, pitch, sc, cx, cy);
+              var prOut = project(pIn.x * scaleOut, pIn.y * scaleOut, pIn.z * scaleOut, yaw, pitch, sc, cx, cy);
+              if ((prIn.z >= 0) !== frontHalf) continue;
+              ctx.globalAlpha = frontHalf ? (tk % 3 === 0 ? 0.78 : 0.42) : 0.14;
+              ctx.beginPath();
+              ctx.moveTo(prIn.sx, prIn.sy);
+              ctx.lineTo(prOut.sx, prOut.sy);
+              ctx.stroke();
+            }
           }
           ctx.restore();
         });
       };
 
       var projHubs = earthHotspots.map(function (hs, idx) {
-        return { hs: hs, idx: idx, pt: spherePt(hs.lat, hs.lon, 1.012), pinTop: spherePt(hs.lat, hs.lon, 1.085) };
+        return { hs: hs, idx: idx, pt: spherePt(hs.lat, hs.lon, 1.012), pinTop: spherePt(hs.lat, hs.lon, 1.11) };
       });
 
       var frontSatScreen = null;
@@ -641,7 +663,10 @@
         if (oIdx === 0 && prSat.z >= 0) frontSatScreen = prSat;
 
         var len = Math.hypot(pos.x, pos.y, pos.z) || 1;
-        var prTarget = project((pos.x / len) * rEarth, (pos.y / len) * rEarth, (pos.z / len) * rEarth, yaw, pitch, sc, cx, cy);
+        var tx3 = (pos.x / len) * rEarth;
+        var ty3 = (pos.y / len) * rEarth;
+        var tz3 = (pos.z / len) * rEarth;
+        var prTarget = project(tx3, ty3, tz3, yaw, pitch, sc, cx, cy);
         var lockedHub = null;
         projHubs.forEach(function (h) {
           if (h.pt.z > 0.10) {
@@ -649,35 +674,66 @@
             if (d < 78 * prTarget.persp && (!lockedHub || d < lockedHub.d)) lockedHub = { h: h, d: d };
           }
         });
-        if (lockedHub) prTarget = lockedHub.h.pt;
+        if (lockedHub) {
+          var hp3 = geo3D(Math.cos(lockedHub.h.hs.lat), Math.sin(lockedHub.h.hs.lat), lockedHub.h.hs.lon, 1.008);
+          tx3 = hp3.x; ty3 = hp3.y; tz3 = hp3.z;
+          prTarget = lockedHub.h.pt;
+        }
 
-        if (prTarget.z > -0.06) {
+        if (prTarget.z > -0.04) {
+          var nLen = Math.hypot(tx3, ty3, tz3) || 1;
+          var nx = tx3 / nLen, ny = ty3 / nLen, nz = tz3 / nLen;
+          var ux = -nz, uy = 0, uz = nx;
+          var uLen = Math.hypot(ux, uy, uz) || 1;
+          ux /= uLen; uy /= uLen; uz /= uLen;
+          var vx = ny * uz - nz * uy, vy = nz * ux - nx * uz, vz = nx * uy - ny * ux;
+          var swHalf = oIdx === 0 ? 0.115 : 0.088;
+          var corners3D = [
+            [-swHalf, -swHalf * 0.72],
+            [swHalf, -swHalf * 0.72],
+            [swHalf, swHalf * 0.72],
+            [-swHalf, swHalf * 0.72]
+          ].map(function (pair) {
+            var px3 = tx3 + (ux * pair[0] + vx * pair[1]) * rEarth;
+            var py3 = ty3 + (uy * pair[0] + vy * pair[1]) * rEarth;
+            var pz3 = tz3 + (uz * pair[0] + vz * pair[1]) * rEarth;
+            var pL = Math.hypot(px3, py3, pz3) || 1;
+            var sRad = rEarth * 1.012;
+            return { x: (px3 / pL) * sRad, y: (py3 / pL) * sRad, z: (pz3 / pL) * sRad };
+          });
+          var cProj = corners3D.map(function (c) { return project(c.x, c.y, c.z, yaw, pitch, sc, cx, cy); });
           ctx.save();
-          var dx = prTarget.sx - prSat.sx;
-          var dy = prTarget.sy - prSat.sy;
-          var dLen = Math.hypot(dx, dy) || 1;
-          var px = -dy / dLen;
-          var py = dx / dLen;
-          var coneW = (oIdx === 0 ? 22 : 16) * prTarget.persp;
-          var eA = { sx: prTarget.sx + px * coneW, sy: prTarget.sy + py * coneW };
-          var eB = { sx: prTarget.sx - px * coneW, sy: prTarget.sy - py * coneW };
-          var grad = ctx.createLinearGradient(prSat.sx, prSat.sy, prTarget.sx, prTarget.sy);
-          grad.addColorStop(0, 'rgba(79, 209, 255, 0.44)');
-          grad.addColorStop(0.7, 'rgba(56, 189, 248, 0.18)');
-          grad.addColorStop(1, 'rgba(2, 132, 199, 0.06)');
-          ctx.fillStyle = grad;
+          var beamCol = lockedHub ? '234, 88, 12' : '79, 209, 255';
+          for (var f = 0; f < 4; f += 1) {
+            var cA = cProj[f], cB = cProj[(f + 1) % 4];
+            var grad = ctx.createLinearGradient(prSat.sx, prSat.sy, (cA.sx + cB.sx) * 0.5, (cA.sy + cB.sy) * 0.5);
+            grad.addColorStop(0, 'rgba(' + beamCol + ', 0.24)');
+            grad.addColorStop(1, 'rgba(' + beamCol + ', 0.05)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.moveTo(prSat.sx, prSat.sy);
+            ctx.lineTo(cA.sx, cA.sy);
+            ctx.lineTo(cB.sx, cB.sy);
+            ctx.closePath();
+            ctx.fill();
+          }
+          ctx.strokeStyle = 'rgba(' + beamCol + ', 0.62)';
+          ctx.lineWidth = 0.9;
+          cProj.forEach(function (cp) {
+            ctx.beginPath();
+            ctx.moveTo(prSat.sx, prSat.sy);
+            ctx.lineTo(cp.sx, cp.sy);
+            ctx.stroke();
+          });
+          ctx.fillStyle = 'rgba(' + beamCol + ', 0.22)';
+          ctx.strokeStyle = lockedHub ? '#FB923C' : '#4FD1FF';
+          ctx.lineWidth = 1.3;
           ctx.beginPath();
-          ctx.moveTo(prSat.sx, prSat.sy);
-          ctx.lineTo(eA.sx, eA.sy);
-          ctx.lineTo(eB.sx, eB.sy);
+          ctx.moveTo(cProj[0].sx, cProj[0].sy);
+          ctx.lineTo(cProj[1].sx, cProj[1].sy);
+          ctx.lineTo(cProj[2].sx, cProj[2].sy);
+          ctx.lineTo(cProj[3].sx, cProj[3].sy);
           ctx.closePath();
-          ctx.fill();
-
-          ctx.strokeStyle = lockedHub ? '#EA580C' : '#4FD1FF';
-          ctx.fillStyle = lockedHub ? 'rgba(234, 88, 12, 0.18)' : 'rgba(79, 209, 255, 0.20)';
-          ctx.lineWidth = 1.2;
-          ctx.beginPath();
-          ctx.ellipse(prTarget.sx, prTarget.sy, coneW, coneW * 0.44, Math.atan2(dy, dx) + Math.PI * 0.5, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
           ctx.restore();
@@ -697,10 +753,10 @@
           var p1 = project(pos.x + wx * side * rOuter - tx * halfChord, pos.y + wy * side * rOuter - ty * halfChord, pos.z + wz * side * rOuter - tz * halfChord, yaw, pitch, sc, cx, cy);
           var p2 = project(pos.x + wx * side * rOuter + tx * halfChord, pos.y + wy * side * rOuter + ty * halfChord, pos.z + wz * side * rOuter + tz * halfChord, yaw, pitch, sc, cx, cy);
           var p3 = project(pos.x + wx * side * rInner + tx * halfChord, pos.y + wy * side * rInner + ty * halfChord, pos.z + wz * side * rInner + tz * halfChord, yaw, pitch, sc, cx, cy);
-          drawQuad(p0, p1, p2, p3, '#0284C7', 'rgba(245, 245, 243, 0.55)', 0.95, 1);
+          drawQuad(p0, p1, p2, p3, '#0284C7', 'rgba(245, 245, 243, 0.65)', 0.95, 1);
         });
 
-        drawIsoCube3D(pos.x, pos.y, pos.z, 0.036, yaw, pitch, sc, cx, cy, {
+        drawIsoCube3D(pos.x, pos.y, pos.z, 0.038, yaw, pitch, sc, cx, cy, {
           top: '#FFFFFF', left: '#CBD5E1', front: '#E2E8F0', right: '#94A3B8', stroke: '#0F172A'
         }, 1);
       };
@@ -713,39 +769,57 @@
       var pCenter = project(0, 0, 0, yaw, pitch, sc, cx, cy);
       var rPx = rEarth * sc * pCenter.persp;
       ctx.save();
-      var atm = ctx.createRadialGradient(pCenter.sx, pCenter.sy, rPx * 0.90, pCenter.sx, pCenter.sy, rPx * 1.18);
-      atm.addColorStop(0, 'rgba(79, 209, 255, 0.28)');
+      var atm = ctx.createRadialGradient(pCenter.sx - rPx * 0.14, pCenter.sy - rPx * 0.16, rPx * 0.84, pCenter.sx, pCenter.sy, rPx * 1.24);
+      atm.addColorStop(0, 'rgba(79, 209, 255, 0.34)');
+      atm.addColorStop(0.55, 'rgba(56, 189, 248, 0.12)');
       atm.addColorStop(1, 'rgba(79, 209, 255, 0)');
       ctx.fillStyle = atm;
       ctx.beginPath();
-      ctx.arc(pCenter.sx, pCenter.sy, rPx * 1.18, 0, Math.PI * 2);
+      ctx.arc(pCenter.sx, pCenter.sy, rPx * 1.24, 0, Math.PI * 2);
       ctx.fill();
 
-      var sph = ctx.createRadialGradient(pCenter.sx - rPx * 0.34, pCenter.sy - rPx * 0.34, rPx * 0.08, pCenter.sx, pCenter.sy, rPx);
-      sph.addColorStop(0, '#1B2A40');
-      sph.addColorStop(0.56, '#101929');
-      sph.addColorStop(0.88, '#0A101B');
-      sph.addColorStop(1, '#060A12');
+      var sph = ctx.createRadialGradient(pCenter.sx - rPx * 0.38, pCenter.sy - rPx * 0.38, rPx * 0.05, pCenter.sx + rPx * 0.12, pCenter.sy + rPx * 0.14, rPx * 1.06);
+      sph.addColorStop(0, '#243D5C');
+      sph.addColorStop(0.38, '#132338');
+      sph.addColorStop(0.74, '#08101C');
+      sph.addColorStop(1, '#03060B');
       ctx.fillStyle = sph;
       ctx.beginPath();
       ctx.arc(pCenter.sx, pCenter.sy, rPx, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = 'rgba(79, 209, 255, 0.38)';
-      ctx.lineWidth = 1.1;
-      ctx.stroke();
 
       ctx.save();
       ctx.beginPath();
       ctx.arc(pCenter.sx, pCenter.sy, rPx - 0.5, 0, Math.PI * 2);
       ctx.clip();
 
+      for (var m = 0; m < 12; m += 1) {
+        var mLon = (m / 12) * Math.PI * 2;
+        ['back', 'front'].forEach(function (pass) {
+          ctx.strokeStyle = pass === 'front' ? (m % 3 === 0 ? 'rgba(79, 209, 255, 0.24)' : 'rgba(245, 245, 243, 0.11)') : 'rgba(79, 209, 255, 0.05)';
+          ctx.lineWidth = pass === 'front' && m % 3 === 0 ? 0.9 : 0.65;
+          ctx.beginPath();
+          var pen = false;
+          for (var s = 0; s <= 36; s += 1) {
+            var lat = -Math.PI * 0.48 + (s / 36) * Math.PI * 0.96;
+            var pt = spherePt(lat, mLon);
+            var ok = pass === 'front' ? pt.z >= -0.01 : pt.z < 0.01;
+            if (ok) {
+              if (!pen) { ctx.moveTo(pt.sx, pt.sy); pen = true; }
+              else ctx.lineTo(pt.sx, pt.sy);
+            } else pen = false;
+          }
+          ctx.stroke();
+        });
+      }
+
       var cyw = Math.cos(yaw), syw = Math.sin(yaw);
       var cp = Math.cos(pitch), sp = Math.sin(pitch);
-      var dotCoreSz = compact ? 1.65 : 2.1;
-      var dotLimbSz = compact ? 1.25 : 1.5;
-      ctx.fillStyle = 'rgba(148, 163, 184, 0.54)';
-      ctx.beginPath();
-      var coreDots = [];
+      var dotBrightSz = clamp(rPx * 0.021, 1.05, 2.2);
+      var dotMidSz = clamp(rPx * 0.018, 0.92, 1.85);
+      var dotLimbSz = clamp(rPx * 0.014, 0.80, 1.45);
+      var dotBackSz = clamp(rPx * 0.012, 0.72, 1.25);
+      var backDots = [], limbDots = [], midDots = [], brightDots = [];
       for (var di = 0; di < earthLandDots.length; di += 1) {
         var d = earthLandDots[di];
         var da = d.lon + earthSpin;
@@ -756,35 +830,44 @@
         var z1 = dx3 * syw + dz3 * cyw;
         var y2 = dy3 * cp - z1 * sp;
         var z2 = dy3 * sp + z1 * cp;
-        if (z2 <= 0.015) continue;
         var persp = 5.4 / (5.4 - z2);
         var sx = cx + x1 * sc * persp;
         var sy = cy - y2 * sc * persp;
-        if (z2 > 0.26) coreDots.push(sx, sy);
-        else ctx.rect(sx - dotLimbSz * 0.5, sy - dotLimbSz * 0.5, dotLimbSz, dotLimbSz);
+        if (z2 <= 0.01) {
+          if (!compact || (di & 1) === 0) backDots.push(sx, sy);
+          continue;
+        }
+        var nl = -0.45 * (x1 / rEarth) + 0.50 * (y2 / rEarth) + 0.74 * (z2 / rEarth);
+        if (z2 / rEarth > 0.34 && nl > 0.52) brightDots.push(sx, sy);
+        else if (z2 / rEarth > 0.18) midDots.push(sx, sy);
+        else limbDots.push(sx, sy);
       }
-      ctx.fill();
 
-      ctx.fillStyle = '#E2E8F0';
-      ctx.beginPath();
-      for (var ci = 0; ci < coreDots.length; ci += 2) {
-        ctx.rect(coreDots[ci] - dotCoreSz * 0.5, coreDots[ci + 1] - dotCoreSz * 0.5, dotCoreSz, dotCoreSz);
-      }
-      ctx.fill();
+      var paintDots = function (arr, sz, col) {
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        for (var k = 0; k < arr.length; k += 2) ctx.rect(arr[k] - sz * 0.5, arr[k + 1] - sz * 0.5, sz, sz);
+        ctx.fill();
+      };
+      paintDots(backDots, dotBackSz, 'rgba(79, 209, 255, 0.115)');
+      paintDots(limbDots, dotLimbSz, 'rgba(79, 209, 255, 0.44)');
+      paintDots(midDots, dotMidSz, '#CBD5E1');
+      paintDots(brightDots, dotBrightSz, '#F8FAFC');
+      ctx.restore();
 
       earthGridLinks.forEach(function (pair, gIdx) {
         var ha = earthHotspots[pair[0]];
         var hb = earthHotspots[pair[1]];
-        ctx.strokeStyle = 'rgba(79, 209, 255, 0.82)';
-        ctx.lineWidth = 1.3;
+        ctx.strokeStyle = 'rgba(79, 209, 255, 0.88)';
+        ctx.lineWidth = 1.35;
         ctx.beginPath();
         var pen = false;
         var arcPts = [];
         for (var s = 0; s <= 22; s += 1) {
           var u = s / 22;
-          var pt = spherePt(lerp(ha.lat, hb.lat, u) + Math.sin(u * Math.PI) * 0.08, lerp(ha.lon, hb.lon, u), 1.018);
+          var pt = spherePt(lerp(ha.lat, hb.lat, u) + Math.sin(u * Math.PI) * 0.07, lerp(ha.lon, hb.lon, u), 1.012 + Math.sin(u * Math.PI) * 0.085);
           arcPts.push(pt);
-          if (pt.z >= 0.02) {
+          if (pt.z >= 0.01) {
             if (!pen) { ctx.moveTo(pt.sx, pt.sy); pen = true; }
             else ctx.lineTo(pt.sx, pt.sy);
           } else pen = false;
@@ -792,28 +875,42 @@
         ctx.stroke();
         var uPulse = (simT * 0.58 + gIdx * 0.19) % 1;
         var pSlot = arcPts[Math.min(arcPts.length - 1, Math.floor(uPulse * arcPts.length))];
-        if (pSlot && pSlot.z >= 0.04) {
-          ctx.fillStyle = '#EA580C';
+        if (pSlot && pSlot.z >= 0.03) {
+          ctx.fillStyle = '#FFB547';
           ctx.beginPath();
           ctx.arc(pSlot.sx, pSlot.sy, 2.2 * pSlot.persp, 0, Math.PI * 2);
           ctx.fill();
         }
       });
-      ctx.restore();
 
       projHubs.forEach(function (item) {
         if (item.pt.z < 0.06) return;
         ctx.strokeStyle = item.hs.col;
-        ctx.lineWidth = 1.2;
+        ctx.lineWidth = 1.25;
         ctx.beginPath();
         ctx.moveTo(item.pt.sx, item.pt.sy);
         ctx.lineTo(item.pinTop.sx, item.pinTop.sy);
         ctx.stroke();
         ctx.fillStyle = item.hs.col;
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 1.0;
         ctx.beginPath();
         ctx.arc(item.pinTop.sx, item.pinTop.sy, 3.3 * item.pinTop.persp, 0, Math.PI * 2);
         ctx.fill();
+        ctx.stroke();
       });
+
+      ctx.strokeStyle = 'rgba(79, 209, 255, 0.34)';
+      ctx.lineWidth = 1.15;
+      ctx.beginPath();
+      ctx.arc(pCenter.sx, pCenter.sy, rPx, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(186, 230, 253, 0.78)';
+      ctx.lineWidth = 1.65;
+      ctx.beginPath();
+      ctx.arc(pCenter.sx, pCenter.sy, rPx, -Math.PI * 0.92, -Math.PI * 0.18);
+      ctx.stroke();
       ctx.restore();
 
       drawOrbitHalf(true);
