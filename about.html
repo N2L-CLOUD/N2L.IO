@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050608">
   <title>About &mdash; Herb Chiposi &mdash; N2L.dev</title>
-  <meta name="description" content="Herb Chiposi is the founder of Neural Net Labs (N2L.dev) &mdash; from Transformers and early GAN experiments in 2020 to engineering deterministic, scalable agentic infrastructure across three labs.">
+  <meta name="description" content="Herb Chiposi is the founder and chief systems architect of Neural Net Labs (N2L.dev) — building with neural networks since 2019.">
   <link rel="canonical" href="https://n2l.dev/about.html">
   <link rel="icon" type="image/svg+xml" href="assets/svg/favicon.svg">
 
@@ -24,10 +25,9 @@
           "url": "https://n2l.dev"
         },
         "sameAs": [
-          "https://tekbeacon.org",
-          "https://probablesounds.com"
+          "https://tekbeacon.org"
         ],
-        "description": "Founder and Chief Systems Architect of Neural Net Labs (N2L.dev). Started hands-on with Transformers and GANs in 2020, moved through CNNs and early generative infrastructure, and now engineers deterministic, scalable agentic infrastructure incorporating TCP/IP principles across N2L's three labs."
+        "description": "Founder and Chief Systems Architect of Neural Net Labs (N2L.dev) — building with neural networks since 2019."
       },
       {
         "@type": "Organization",
@@ -38,7 +38,7 @@
         "founder": {
           "@id": "https://n2l.dev/#herb-chiposi"
         },
-        "description": "Frontier neural network innovation lab building breakthrough media platforms, spatial intelligence tools, and next-generation agentic systems."
+        "description": "Neural Net Labs runs focused science missions, searching expired patents and research across fields for practical solutions others missed."
       }
     ]
   }
@@ -46,14 +46,14 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261218obs2">
 </head>
 <body>
 
   <header class="site-header" id="site-header">
-    <a href="index.html" class="brand-lockup" aria-label="Neural Net Labs Home">
-      <img src="assets/svg/n2l-mark.svg" alt="N2L" class="brand-mark" width="88" height="32">
+    <a href="index.html#control" class="brand-lockup" aria-label="Neural Net Labs Home">
+      <img src="assets/svg/n2l-mark-light.svg" alt="N2L" class="brand-mark" width="88" height="32">
       <span class="brand-divider" aria-hidden="true"></span>
       <span class="brand-meta">
         <span class="brand-title">Neural Net Labs</span>
@@ -62,94 +62,95 @@
     </a>
 
     <nav class="nav-links" aria-label="Primary">
-      <a href="index.html#mission" class="nav-link">Mission</a>
-      <a href="index.html#labs" class="nav-link">Our Labs</a>
-      <a href="index.html#projects" class="nav-link">Projects</a>
-      <a href="about.html" class="nav-link is-active">About</a>
+      <a href="index.html#control" class="nav-link">Mission Control</a>
+      <a href="index.html#missions" class="nav-link">Missions</a>
+      <a href="index.html#findings" class="nav-link">Findings</a>
+      <a href="index.html#labs" class="nav-link">Labs</a>
+      <a href="index.html#crew" class="nav-link">Crew</a>
     </nav>
 
     <div class="header-actions">
       <a href="index.html#contact" class="btn-ghost btn-sm header-cta-desktop">Contact</a>
-      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">MENU</button>
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
     </div>
   </header>
 
   <div class="mobile-drawer" id="mobile-drawer" hidden>
     <nav class="mobile-drawer-nav" aria-label="Mobile Primary">
-      <a href="index.html" class="mobile-drawer-link">Home <span>01</span></a>
-      <a href="index.html#labs" class="mobile-drawer-link">Our Labs <span>02</span></a>
-      <a href="index.html#projects" class="mobile-drawer-link">Projects <span>03</span></a>
-      <a href="atlas.html" class="mobile-drawer-link">ATLAS World Models <span>04</span></a>
-      <a href="about.html" class="mobile-drawer-link">About <span>05</span></a>
-      <a href="index.html#contact" class="mobile-drawer-link">Contact <span>06</span></a>
+      <a href="index.html#control" class="mobile-drawer-link">Mission Control <span>00</span></a>
+      <a href="index.html#pipeline" class="mobile-drawer-link">How It Works <span>01</span></a>
+      <a href="index.html#missions" class="mobile-drawer-link">Missions <span>02</span></a>
+      <a href="index.html#findings" class="mobile-drawer-link">Findings <span>03</span></a>
+      <a href="index.html#labs" class="mobile-drawer-link">Three Labs <span>04</span></a>
+      <a href="index.html#crew" class="mobile-drawer-link">Crew &amp; Contact <span>05</span></a>
     </nav>
-    <a href="index.html#contact" class="btn-solid">Contact →</a>
+    <a href="index.html#contact" class="btn-solid">Contact &rarr;</a>
   </div>
 
   <main>
-    <!-- Band 1: Tight 2-Line Hero -->
     <section class="subpage-hero-centered">
       <div class="container subpage-hero-inner">
-        <div class="breadcrumb-mono">About &amp; Founder</div>
-        <h1 class="subpage-title">Engineering Neural Networks <br><span class="accent">From First Principles</span></h1>
+        <div class="breadcrumb-mono">
+          <span class="breadcrumb-dot" aria-hidden="true"></span>
+          <span>About &amp; Founder</span>
+        </div>
+        <h1 class="subpage-title">Why We Built Mission Control.</h1>
         <p class="subpage-lead">
-          The story, principles, and active labs behind Neural Net Labs.
+          The founder, engineering discipline, and three labs behind Neural Net Labs.
         </p>
       </div>
     </section>
 
-    <!-- Band 2: Editorial Founder Spread -->
-    <section class="arch-section" id="founder-note" style="padding-top: 36px; padding-bottom: 72px;">
+    <section class="arch-section" id="founder-note" style="padding-top: 44px; padding-bottom: 72px;">
       <div class="container">
         <div class="founder-spread">
-          <aside class="founder-dossier-plate reveal" aria-label="Founder Dossier">
-            <div class="dossier-kicker">
-              <span class="dossier-dot" aria-hidden="true"></span>
-              <span>Founder Dossier</span>
+          <aside class="founder-profile-plate reveal" aria-label="Founder Profile">
+            <div class="profile-kicker">
+              <span class="profile-dot" aria-hidden="true"></span>
+              <span>Founder Profile</span>
             </div>
-            <h2 class="dossier-name">Herb Chiposi</h2>
-            <p class="dossier-role">Founder &amp; Chief Systems Architect</p>
+            <h2 class="profile-name">Herb Chiposi</h2>
+            <p class="profile-role">Founder &amp; Chief Systems Architect</p>
 
-            <div class="dossier-ledger">
-              <div class="dossier-row">
-                <span class="dossier-key">Organization</span>
-                <span class="dossier-val">Neural Net Labs (N2L.dev)</span>
+            <div class="profile-ledger">
+              <div class="profile-row">
+                <span class="profile-key">Organization</span>
+                <span class="profile-val">Neural Net Labs (N2L.dev)</span>
               </div>
-              <div class="dossier-row">
-                <span class="dossier-key">Active Since</span>
-                <span class="dossier-val">2020</span>
+              <div class="profile-row">
+                <span class="profile-key">Active Since</span>
+                <span class="profile-val">2019</span>
               </div>
-              <div class="dossier-row">
-                <span class="dossier-key">Focus</span>
-                <span class="dossier-val">Deterministic Agentic Infrastructure</span>
+              <div class="profile-row">
+                <span class="profile-key">Focus</span>
+                <span class="profile-val">Focused Science Missions &amp; Neural Network Pipelines</span>
               </div>
-              <div class="dossier-row">
-                <span class="dossier-key">Live Properties</span>
-                <span class="dossier-val">
-                  <a href="https://tekbeacon.org" target="_blank" rel="noopener">TekBeacon.org</a> &middot;
-                  <a href="https://probablesounds.com" target="_blank" rel="noopener">ProbableSounds.com</a>
+              <div class="profile-row">
+                <span class="profile-key">Live Properties</span>
+                <span class="profile-val">
+                  <a href="https://tekbeacon.org" target="_blank" rel="noopener">TekBeacon.org</a>
                 </span>
               </div>
             </div>
 
-            <blockquote class="dossier-quote">
+            <blockquote class="profile-quote">
               &ldquo;This is the most exciting time in human history to be a builder. N2L is my attempt to prove it.&rdquo;
             </blockquote>
           </aside>
 
           <article class="founder-letter reveal">
             <div class="letter-kicker">Founder&rsquo;s Note</div>
-            <h2 class="letter-heading">From crude GANs in 2020 to deterministic agentic infrastructure.</h2>
+            <h2 class="letter-heading">From raw neural networks in 2019 to focused science missions.</h2>
 
             <div class="letter-body">
               <p>
-                I started experimenting with neural networks in 2020 &mdash; building early applications directly on top of raw architectures long before the mainstream wave arrived.
+                I started experimenting with neural networks in 2019 &mdash; building early applications directly on top of raw architectures long before the mainstream wave arrived.
               </p>
               <p>
                 Being on the front lines since the beginning taught me something most people outside the engineering still miss: <strong>real capability never comes from shallow prompting. It comes from understanding how neural networks actually behave and engineering disciplined systems around them.</strong>
               </p>
               <p>
-                Today, years of that work have compounded into Neural Net Labs &mdash; where I&rsquo;m building <strong>deterministic, scalable agentic infrastructure</strong> incorporating TCP/IP principles to coordinate large-scale autonomous networks across a structured, three-dimensional topology with repeatable precision.
+                Today, that discipline powers Neural Net Labs. Important answers keep getting missed because specialists work in separate fields and millions of expired patents sit unread. We build strict software pipelines &mdash; combining neural networks, hard Python math and physics filters, and blinded human testing &mdash; to run focused missions into those blind spots and publish what holds up.
               </p>
             </div>
           </article>
@@ -157,7 +158,6 @@
       </div>
     </section>
 
-    <!-- Band 3: Open Borderless Operating Principles -->
     <section class="arch-section" id="principles" style="padding-block: 72px;">
       <div class="container">
         <div class="section-header reveal">
@@ -170,104 +170,99 @@
         <div class="principles-open reveal">
           <div class="principle-open-item">
             <span class="principle-num">01</span>
-            <h3 class="principle-title">Systems Over Hype</h3>
+            <h3 class="principle-title">Pipelines Over Prompting</h3>
             <p class="principle-desc">
-              Neural networks are infrastructure, not shortcuts. Every platform is engineered from the architecture layer up for predictable, repeatable execution.
+              Neural networks don&rsquo;t guess their way to working chemistry or grid materials. Every mission pairs neural networks with strict Python physics, safety, and cost checks.
             </p>
           </div>
 
           <div class="principle-open-item">
             <span class="principle-num">02</span>
-            <h3 class="principle-title">Grounded in Real Data</h3>
+            <h3 class="principle-title">Anchored in Physical Reality</h3>
             <p class="principle-desc">
-              Whether modeling our solar system, processing orbital telemetry, or tracking industrial shifts, our software starts with real signals and concrete domain models.
+              Every mission starts with real bottlenecks on the ground &mdash; power grid strain, data center heat, and material limits &mdash; tracked through primary data, patents, and satellite feeds.
             </p>
           </div>
 
           <div class="principle-open-item">
             <span class="principle-num">03</span>
-            <h3 class="principle-title">Built to Ship</h3>
+            <h3 class="principle-title">Tested Before It&rsquo;s Published</h3>
             <p class="principle-desc">
-              Each lab exists to put working products into the world &mdash; from live media networks and visual effects studios to autonomous platforms in active build.
+              Survivors go through blinded specialist checks before release. We publish the problem, the plain-English result, and what failed openly on TekBeacon.org, while protecting core formulas.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Band 4: Live Ecosystem Ledger -->
     <section class="arch-section" id="ecosystem" style="padding-top: 72px;">
       <div class="container">
         <div class="section-header reveal">
           <div class="section-index">The Ecosystem</div>
           <div class="section-heading-group">
-            <h2 class="section-title">Three Labs. One Architecture.</h2>
+            <h2 class="section-title">Three Labs. One Mission Control.</h2>
           </div>
         </div>
 
         <div class="ecosystem-grid">
-          <div class="eco-col eco-col--media reveal">
-            <a href="media-lab.html" class="eco-col-head">
-              <img src="assets/svg/icon-media-lab.svg" alt="" width="22" height="22">
-              <span class="eco-col-title">Media Lab</span>
-              <span class="eco-col-arrow">&rarr;</span>
-            </a>
-            <div class="eco-list">
-              <a href="https://tekbeacon.org" target="_blank" rel="noopener" class="eco-item">
-                <span class="eco-item-name">TekBeacon.org</span>
-                <span class="eco-status eco-status--live">Live</span>
-              </a>
-              <a href="https://probablesounds.com" target="_blank" rel="noopener" class="eco-item">
-                <span class="eco-item-name">Probable Sounds VFX Studio</span>
-                <span class="eco-status eco-status--live">Live</span>
-              </a>
-            </div>
-          </div>
-
           <div class="eco-col eco-col--spatial reveal">
             <a href="spatial-lab.html" class="eco-col-head">
-              <img src="assets/svg/icon-spatial-lab.svg" alt="" width="22" height="22">
+              <img src="assets/svg/icon-spatial-lab-dark.svg" alt="" width="22" height="22">
               <span class="eco-col-title">Spatial Intelligence Lab</span>
               <span class="eco-col-arrow">&rarr;</span>
             </a>
             <div class="eco-list">
-              <a href="atlas.html" class="eco-item">
-                <span class="eco-item-name">ATLAS World Models</span>
-                <span class="eco-status eco-status--dev">In Development</span>
+              <a href="satalytics.html" class="eco-item">
+                <span class="eco-item-name">Satalytics</span>
+                <span class="eco-status eco-status--live">Active Engine</span>
               </a>
               <a href="orbitarium.html" class="eco-item">
                 <span class="eco-item-name">Orbitarium</span>
-                <span class="eco-status eco-status--dev">In Development</span>
+                <span class="eco-status eco-status--dev">Internal R&amp;D</span>
               </a>
-              <a href="satalytics.html" class="eco-item">
-                <span class="eco-item-name">Satalytics</span>
-                <span class="eco-status eco-status--dev">In Development</span>
+              <a href="atlas.html" class="eco-item">
+                <span class="eco-item-name">ATLAS World Models</span>
+                <span class="eco-status eco-status--dev">Internal R&amp;D</span>
               </a>
             </div>
           </div>
 
           <div class="eco-col eco-col--applied reveal">
             <a href="applied-intelligence-lab.html" class="eco-col-head">
-              <img src="assets/svg/icon-applied-lab.svg" alt="" width="22" height="22">
+              <img src="assets/svg/icon-applied-lab-dark.svg" alt="" width="22" height="22">
               <span class="eco-col-title">Applied Intelligence Lab</span>
               <span class="eco-col-arrow">&rarr;</span>
             </a>
             <div class="eco-list">
               <a href="anubis.html" class="eco-item">
-                <span class="eco-item-name">Anubis Agentic Research</span>
-                <span class="eco-status eco-status--dev">In Development</span>
+                <span class="eco-item-name">Anubis</span>
+                <span class="eco-status eco-status--live">Mission Engine</span>
               </a>
               <a href="vectorscope.html" class="eco-item">
                 <span class="eco-item-name">VectorScope Cyber</span>
-                <span class="eco-status eco-status--dev">In Development</span>
+                <span class="eco-status eco-status--dev">Internal R&amp;D</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="eco-col eco-col--media reveal">
+            <a href="media-lab.html" class="eco-col-head">
+              <img src="assets/svg/icon-media-lab-dark.svg" alt="" width="22" height="22">
+              <span class="eco-col-title">Media Lab</span>
+              <span class="eco-col-arrow">&rarr;</span>
+            </a>
+            <div class="eco-list">
+              <a href="https://tekbeacon.org" target="_blank" rel="noopener" class="eco-item">
+                <span class="eco-item-name">TekBeacon.org</span>
+                <span class="eco-status eco-status--live">Video &amp; Open Reports</span>
               </a>
             </div>
           </div>
         </div>
 
         <div class="ecosystem-cta-row reveal">
-          <a href="index.html#projects" class="btn-solid">Explore Projects &rarr;</a>
-          <a href="index.html#contact" class="btn-ghost">Get in Touch &rarr;</a>
+          <a href="index.html#control" class="btn-solid">Explore Mission Control &rarr;</a>
+          <a href="index.html#contact" class="btn-ghost">Contact &rarr;</a>
         </div>
       </div>
     </section>
@@ -276,16 +271,17 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <nav class="footer-nav" aria-label="Footer">
-        <a href="index.html#mission" class="footer-link">Mission</a>
-        <a href="index.html#labs" class="footer-link">Our Labs</a>
-        <a href="index.html#projects" class="footer-link">Projects</a>
+        <a href="index.html#control" class="footer-link">Mission Control</a>
+        <a href="spatial-lab.html" class="footer-link">Spatial Lab</a>
+        <a href="applied-intelligence-lab.html" class="footer-link">Applied Lab</a>
+        <a href="media-lab.html" class="footer-link">Media Lab</a>
         <a href="about.html" class="footer-link">About</a>
         <a href="index.html#contact" class="footer-link">Contact</a>
       </nav>
-      <p class="footer-copy">&copy; 2026 Neural Net Labs &mdash; N2L.dev &mdash; Frontier Neural Networks</p>
+      <p class="footer-copy">&copy; 2026 Neural Net Labs &mdash; N2L.dev</p>
     </div>
   </footer>
 
-  <script src="assets/js/n2l-engine.js"></script>
+  <script src="assets/js/n2l-engine.js?v=20261218obs2"></script>
 </body>
 </html>

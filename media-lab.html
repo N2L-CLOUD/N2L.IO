@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050608">
   <title>Media Lab &mdash; N2L.dev</title>
-  <meta name="description" content="N2L's Media Lab delivers structured intelligence on the technologies, companies, and breakthroughs driving the Fourth Industrial Revolution, alongside Probable Sounds VFX Studio.">
+  <meta name="description" content="N2L's Media Lab turns verified mission findings into plain-language science video broadcasts and zero-paywall open reports at TekBeacon.org.">
   <link rel="canonical" href="https://n2l.dev/media-lab.html">
   <link rel="icon" type="image/svg+xml" href="assets/svg/favicon.svg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261218obs2">
 </head>
 <body>
 
   <header class="site-header" id="site-header">
-    <a href="index.html" class="brand-lockup" aria-label="Neural Net Labs Home">
-      <img src="assets/svg/n2l-mark.svg" alt="N2L" class="brand-mark" width="88" height="32">
+    <a href="index.html#control" class="brand-lockup" aria-label="Neural Net Labs Home">
+      <img src="assets/svg/n2l-mark-light.svg" alt="N2L" class="brand-mark" width="88" height="32">
       <span class="brand-divider" aria-hidden="true"></span>
       <span class="brand-meta">
         <span class="brand-title">Neural Net Labs</span>
@@ -26,94 +27,65 @@
     </a>
 
     <nav class="nav-links" aria-label="Primary">
-      <a href="index.html#labs" class="nav-link is-active">Our Labs</a>
-      <a href="index.html#projects" class="nav-link">Projects</a>
-      <a href="index.html#mission" class="nav-link">Mission</a>
-      <a href="about.html" class="nav-link">About</a>
+      <a href="index.html#control" class="nav-link">Mission Control</a>
+      <a href="index.html#missions" class="nav-link">Missions</a>
+      <a href="index.html#findings" class="nav-link">Findings</a>
+      <a href="index.html#labs" class="nav-link is-active">Labs</a>
+      <a href="index.html#crew" class="nav-link">Crew</a>
     </nav>
 
     <div class="header-actions">
-      <a href="index.html" class="btn-ghost btn-sm header-cta-desktop">&larr; Back Home</a>
-      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">MENU</button>
+      <a href="index.html#contact" class="btn-ghost btn-sm header-cta-desktop">Contact</a>
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
     </div>
   </header>
 
   <div class="mobile-drawer" id="mobile-drawer" hidden>
     <nav class="mobile-drawer-nav" aria-label="Mobile Primary">
-      <a href="index.html" class="mobile-drawer-link">N2L Home <span>01</span></a>
-      <a href="#projects" class="mobile-drawer-link">Lab Projects <span>02</span></a>
-      <a href="spatial-lab.html" class="mobile-drawer-link">Spatial Intelligence Lab <span>03</span></a>
-      <a href="applied-intelligence-lab.html" class="mobile-drawer-link">Applied Intelligence Lab <span>04</span></a>
-      <a href="about.html" class="mobile-drawer-link">About <span>05</span></a>
+      <a href="index.html#control" class="mobile-drawer-link">Mission Control <span>00</span></a>
+      <a href="index.html#pipeline" class="mobile-drawer-link">How It Works <span>01</span></a>
+      <a href="index.html#missions" class="mobile-drawer-link">Missions <span>02</span></a>
+      <a href="index.html#findings" class="mobile-drawer-link">Findings <span>03</span></a>
+      <a href="index.html#labs" class="mobile-drawer-link">Three Labs <span>04</span></a>
+      <a href="index.html#crew" class="mobile-drawer-link">Crew &amp; Contact <span>05</span></a>
     </nav>
-    <a href="index.html#contact" class="btn-solid">Contact →</a>
+    <a href="index.html#contact" class="btn-solid">Contact &rarr;</a>
   </div>
 
   <main>
-    <section class="subpage-hero-centered">
-      <div class="container subpage-hero-inner">
-        <div class="breadcrumb-mono">
-          <img src="assets/svg/icon-media-lab.svg" alt="" width="24" height="24">
-          <span>Media Lab</span>
+    <section class="subpage-hero-editorial">
+      <div class="container subpage-hero-split">
+        <div class="subpage-hero-inner">
+          <div class="breadcrumb-mono">
+            <span class="breadcrumb-dot" aria-hidden="true"></span>
+            <img src="assets/svg/icon-media-lab-dark.svg" alt="" width="20" height="20">
+            <span>Media Lab</span>
+          </div>
+          <h1 class="subpage-title">Shares what we find.</h1>
+          <p class="subpage-lead">
+            Plain-language science video broadcasts and open mission reports &mdash; published with zero paywall so specialists across different fields can build on the same verified result.
+          </p>
         </div>
-        <h1 class="subpage-title">Delivering <br><span class="accent">Intelligence</span></h1>
-        <p class="subpage-lead">
-          Where Fourth Industrial Revolution intelligence meets score-driven space cinema and interactive 3D worlds.
-        </p>
-
-        <div class="hero-frame-centered">
-          <img src="assets/img/heroes/media-lab.webp" alt="N2L Media Lab" width="1280" height="720">
-          <span class="hero-frame-caption">N2L &middot; MEDIA LAB</span>
+        <div class="subpage-hero-visual subpage-3d-stage">
+          <canvas class="subpage-lab-canvas" data-subpage-lab="media" aria-label="Interactive 3D TekBeacon video broadcast player and zero-paywall open mission report"></canvas>
         </div>
       </div>
     </section>
 
-    <section class="arch-section" id="projects">
+    <section class="ed-cards-section" id="projects">
       <div class="container">
-        <div class="section-header reveal">
-          <div class="section-index">Projects</div>
-        </div>
-
-        <div class="cards-stage-3d">
-          <div class="projects-grid projects-grid--two">
-            <a href="https://tekbeacon.org" target="_blank" rel="noopener" class="card-3d card-3d--media reveal">
-              <div class="project-media">
-                <img src="assets/img/heroes/tekbeacon.webp" alt="TekBeacon.org" width="900" height="562" decoding="async">
-              </div>
-              <div class="project-body">
-                <div class="project-meta-row">
-                  <span>Media Lab</span>
-                  <span class="project-meta-status">Live</span>
-                </div>
-                <h3 class="project-name">TekBeacon.org</h3>
-                <p class="project-summary">
-                  Media intelligence platform that maps the technologies, companies, and breakthroughs shaping the Fourth Industrial Revolution.
-                </p>
-                <div class="project-foot">
-                  <span class="project-foot-cta">Explore &rarr;</span>
-                </div>
-              </div>
-            </a>
-
-            <a href="https://probablesounds.com" target="_blank" rel="noopener" class="card-3d card-3d--media reveal">
-              <div class="project-media">
-                <img src="assets/img/outward/ep06.webp" alt="Probable Sounds VFX Studio — Outward" width="900" height="562" decoding="async">
-              </div>
-              <div class="project-body">
-                <div class="project-meta-row">
-                  <span>Media Lab</span>
-                  <span class="project-meta-status">Live</span>
-                </div>
-                <h3 class="project-name">Probable Sounds VFX Studio</h3>
-                <p class="project-summary">
-                  Space is silent. We give it a score &mdash; pairing original music with real planetary archives and interactive 3D worlds.
-                </p>
-                <div class="project-foot">
-                  <span class="project-foot-cta">Explore &rarr;</span>
-                </div>
-              </div>
-            </a>
-          </div>
+        <div class="ed-cards-list">
+          <a href="https://tekbeacon.org" target="_blank" rel="noopener" class="ed-card reveal">
+            <div class="ed-card-meta">
+              <span>Media Lab</span>
+              <span class="status-pill status-pill--active">Live &middot; Video &amp; Zero-Paywall Reports</span>
+            </div>
+            <h2 class="ed-card-title">TekBeacon.org</h2>
+            <p class="ed-card-desc">
+              Turns N2L mission findings into plain-language video broadcasts and open technical reports with zero paywall &mdash; pairing visual explainers with hard physics limits and source trails.
+            </p>
+            <span class="ed-card-cta">Visit TekBeacon.org &nearr;</span>
+          </a>
         </div>
       </div>
     </section>
@@ -122,16 +94,17 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <nav class="footer-nav" aria-label="Footer">
-        <a href="index.html#labs" class="footer-link">Our Labs</a>
-        <a href="index.html#projects" class="footer-link">Projects</a>
-        <a href="index.html#mission" class="footer-link">Mission</a>
+        <a href="index.html#control" class="footer-link">Mission Control</a>
+        <a href="spatial-lab.html" class="footer-link">Spatial Lab</a>
+        <a href="applied-intelligence-lab.html" class="footer-link">Applied Lab</a>
+        <a href="media-lab.html" class="footer-link">Media Lab</a>
         <a href="about.html" class="footer-link">About</a>
         <a href="index.html#contact" class="footer-link">Contact</a>
       </nav>
-      <p class="footer-copy">&copy; 2026 Neural Net Labs &mdash; N2L.dev &mdash; Frontier Neural Networks</p>
+      <p class="footer-copy">&copy; 2026 Neural Net Labs &mdash; N2L.dev</p>
     </div>
   </footer>
 
-  <script src="assets/js/n2l-engine.js"></script>
+  <script src="assets/js/n2l-engine.js?v=20261218obs2"></script>
 </body>
 </html>

@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050608">
   <title>Orbitarium &mdash; N2L.dev</title>
-  <meta name="description" content="Orbitarium is N2L's real-time interactive model of our solar system &mdash; explore planetary orbits, spacecraft trajectories, and orbital mechanics in 3D.">
+  <meta name="description" content="Real-time 3D world model of our solar system — from the Sun to the Kuiper Belt — built on live orbital data for human exploration and training future space robots.">
   <link rel="canonical" href="https://n2l.dev/orbitarium.html">
   <link rel="icon" type="image/svg+xml" href="assets/svg/favicon.svg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261218obs2">
 </head>
 <body>
 
   <header class="site-header" id="site-header">
-    <a href="index.html" class="brand-lockup" aria-label="Neural Net Labs Home">
-      <img src="assets/svg/n2l-mark.svg" alt="N2L" class="brand-mark" width="88" height="32">
+    <a href="index.html#control" class="brand-lockup" aria-label="Neural Net Labs Home">
+      <img src="assets/svg/n2l-mark-light.svg" alt="N2L" class="brand-mark" width="88" height="32">
       <span class="brand-divider" aria-hidden="true"></span>
       <span class="brand-meta">
         <span class="brand-title">Spatial Intelligence Lab</span>
@@ -26,70 +27,65 @@
     </a>
 
     <nav class="nav-links" aria-label="Primary">
-      <a href="index.html#labs" class="nav-link">Our Labs</a>
-      <a href="index.html#projects" class="nav-link">Projects</a>
-      <a href="#launch" class="nav-link">Launch</a>
-      <a href="#overview" class="nav-link">Overview</a>
+      <a href="index.html#control" class="nav-link">Mission Control</a>
+      <a href="index.html#missions" class="nav-link">Missions</a>
+      <a href="index.html#findings" class="nav-link">Findings</a>
+      <a href="index.html#labs" class="nav-link is-active">Labs</a>
+      <a href="index.html#crew" class="nav-link">Crew</a>
     </nav>
 
     <div class="header-actions">
-      <a href="spatial-lab.html" class="btn-ghost btn-sm header-cta-desktop">&larr; Back to Lab</a>
-      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">MENU</button>
+      <a href="index.html#contact" class="btn-ghost btn-sm header-cta-desktop">Contact</a>
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
     </div>
   </header>
 
   <div class="mobile-drawer" id="mobile-drawer" hidden>
     <nav class="mobile-drawer-nav" aria-label="Mobile Primary">
-      <a href="index.html" class="mobile-drawer-link">N2L Home <span>01</span></a>
-      <a href="spatial-lab.html" class="mobile-drawer-link">Spatial Intelligence Lab <span>02</span></a>
-      <a href="#launch" class="mobile-drawer-link">Launch Countdown <span>03</span></a>
-      <a href="#overview" class="mobile-drawer-link">Overview <span>04</span></a>
-      <a href="atlas.html" class="mobile-drawer-link">ATLAS World Models <span>05</span></a>
+      <a href="index.html#control" class="mobile-drawer-link">Mission Control <span>00</span></a>
+      <a href="index.html#pipeline" class="mobile-drawer-link">How It Works <span>01</span></a>
+      <a href="index.html#missions" class="mobile-drawer-link">Missions <span>02</span></a>
+      <a href="index.html#findings" class="mobile-drawer-link">Findings <span>03</span></a>
+      <a href="index.html#labs" class="mobile-drawer-link">Three Labs <span>04</span></a>
+      <a href="index.html#crew" class="mobile-drawer-link">Crew &amp; Contact <span>05</span></a>
     </nav>
-    <a href="#launch" class="btn-solid">Join the Waitlist →</a>
+    <a href="index.html#contact" class="btn-solid">Contact &rarr;</a>
   </div>
 
   <main>
-    <section class="subpage-hero-centered">
+    <section class="subpage-hero-editorial">
       <div class="container subpage-hero-inner">
-        <div class="breadcrumb-mono">Spatial Intelligence Lab</div>
-        <h1 class="subpage-title"><span class="accent">Orbitarium</span></h1>
-        <p class="subpage-lead">
-          Real-time interactive world model of our solar system, from the Sun out to the Kuiper Belt.
-        </p>
-
-        <div class="subpage-actions">
-          <a href="#launch" class="btn-solid">Join the Waitlist &darr;</a>
-          <a href="#overview" class="btn-ghost">Overview &rarr;</a>
+        <div class="breadcrumb-mono">
+          <span class="breadcrumb-dot" aria-hidden="true"></span>
+          <span>Spatial Intelligence Lab &middot; Internal R&amp;D</span>
         </div>
-
-        <div class="hero-frame-centered">
-          <img src="assets/img/heroes/orbitarium.webp" alt="Orbitarium Hero" width="1280" height="720">
-          <span class="hero-frame-caption">ORBITARIUM</span>
+        <h1 class="subpage-title">Orbitarium</h1>
+        <p class="subpage-lead">
+          Real-time 3D world model of our solar system &mdash; from the Sun to the Kuiper Belt &mdash; built on live orbital data for human exploration and training future space robots.
+        </p>
+        <div class="subpage-actions">
+          <a href="spatial-lab.html" class="btn-ghost btn-sm">&larr; Spatial Intelligence Lab</a>
         </div>
       </div>
     </section>
 
-    <section class="telemetry-launch-band" id="launch">
-      <div class="container telemetry-launch-centered">
-        <div style="width: 100%;">
-          <div class="countdown-label-row">Launching In</div>
-          <div class="countdown-ledger" data-countdown-target="2026-12-27T16:05:00-05:00" data-countdown-hours="720">
-            <div class="countdown-cell"><span class="countdown-num" id="cd-days">30</span><span class="countdown-unit-label">Days</span></div>
-            <div class="countdown-cell"><span class="countdown-num" id="cd-hours">00</span><span class="countdown-unit-label">Hrs</span></div>
-            <div class="countdown-cell"><span class="countdown-num" id="cd-mins">00</span><span class="countdown-unit-label">Mins</span></div>
-            <div class="countdown-cell"><span class="countdown-num" id="cd-secs">00</span><span class="countdown-unit-label">Secs</span></div>
+    <section class="engine-status-band" id="status">
+      <div class="container engine-status-centered">
+        <div class="engine-status-card">
+          <div class="engine-status-head">
+            <span class="status-pill status-pill--rd">Internal R&amp;D</span>
+            <span class="engine-status-route">3D Space World Model &middot; Spatial Intelligence Lab</span>
           </div>
         </div>
 
         <div class="waitlist-panel">
           <p class="waitlist-copy">
-            Be among the first to navigate N2L&rsquo;s real-time interactive model of our solar system.
+            Orbitarium is in internal R&amp;D inside the Spatial Intelligence Lab. Leave your email for updates when external access opens.
           </p>
           <form class="waitlist-inline-form" data-ajax-form action="https://formspree.io/f/mdajggao" method="POST">
             <input type="hidden" name="project" value="Orbitarium">
             <input class="arch-input" type="email" name="email" placeholder="Enter your email" required>
-            <button type="submit" class="btn-solid">Join the Waitlist &nearr;</button>
+            <button type="submit" class="btn-solid">Request Updates &nearr;</button>
           </form>
           <p class="form-feedback form-feedback--ok" data-form-ok hidden>You&rsquo;re on the list! We&rsquo;ll be in touch.</p>
           <p class="form-feedback form-feedback--err" data-form-err hidden>Something went wrong. Please try again.</p>
@@ -102,16 +98,16 @@
         <div class="section-header reveal">
           <div class="section-index">Project Overview</div>
           <div class="section-heading-group">
-            <h2 class="section-title">A Working Model of Our Solar System</h2>
+            <h2 class="section-title">Live Orbital Mechanics for Exploration and Robotics</h2>
           </div>
         </div>
 
-        <div class="prose-centered reveal">
+        <div class="prose-editorial reveal">
           <p>
-            Orbitarium is a real-time, navigable 3D model of our solar system &mdash; spanning from the Sun out to the Kuiper Belt. Every planet, moon, and orbital trajectory is computed from live ephemeris data rather than static illustrations.
+            Orbitarium is a navigable, real-time 3D model of our solar system spanning from the Sun out to the Kuiper Belt. Every planet, moon, and spacecraft trajectory is driven by live orbital ephemeris data rather than stylized animation.
           </p>
           <p>
-            The future of space travel belongs to robotics, and autonomous systems built for space must train inside physically accurate world models before they ever leave orbit. Orbitarium serves as both an interactive environment for human exploration and a real-time spatial foundation for training autonomous navigation and orbital reasoning.
+            The future of space travel belongs to robotics, and autonomous systems built for deep space must train inside physically accurate world models before they ever leave orbit. Orbitarium serves as both an interactive environment for human exploration and a precision spatial foundation for autonomous navigation and orbital reasoning.
           </p>
         </div>
       </div>
@@ -121,16 +117,17 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <nav class="footer-nav" aria-label="Footer">
-        <a href="index.html#labs" class="footer-link">Our Labs</a>
-        <a href="index.html#projects" class="footer-link">Projects</a>
-        <a href="index.html#mission" class="footer-link">Mission</a>
+        <a href="index.html#control" class="footer-link">Mission Control</a>
+        <a href="spatial-lab.html" class="footer-link">Spatial Lab</a>
+        <a href="applied-intelligence-lab.html" class="footer-link">Applied Lab</a>
+        <a href="media-lab.html" class="footer-link">Media Lab</a>
         <a href="about.html" class="footer-link">About</a>
         <a href="index.html#contact" class="footer-link">Contact</a>
       </nav>
-      <p class="footer-copy">&copy; 2026 Neural Net Labs &mdash; N2L.dev &mdash; Frontier Neural Networks</p>
+      <p class="footer-copy">&copy; 2026 Neural Net Labs &mdash; N2L.dev</p>
     </div>
   </footer>
 
-  <script src="assets/js/n2l-engine.js"></script>
+  <script src="assets/js/n2l-engine.js?v=20261218obs2"></script>
 </body>
 </html>

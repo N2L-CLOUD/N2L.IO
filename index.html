@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" data-lab="spatial">
+<html lang="en" class="home-html" data-lab="neutral">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>N2L.dev &mdash; Frontier Neural Network Innovation Lab</title>
-  <meta name="description" content="Frontier neural network innovation &mdash; building breakthrough media platforms, spatial intelligence tools, and next-generation software products powered by world-class agentic systems.">
+  <meta name="theme-color" content="#050608">
+  <title>N2L.dev &mdash; Mission control for scientific discovery</title>
+  <meta name="description" content="Neural Net Labs runs focused science missions on hard industrial problems, searching expired patents and research across every field for practical solutions others missed.">
   <link rel="canonical" href="https://n2l.dev/">
   <link rel="icon" type="image/svg+xml" href="assets/svg/favicon.svg">
 
-  <!-- JSON-LD Structured Data for Search Engine & AI Model Entity Recognition -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -26,10 +26,9 @@
         },
         "sameAs": [
           "https://tekbeacon.org",
-          "https://probablesounds.com",
           "https://n2l.dev/about.html"
         ],
-        "description": "Neural network researcher, founder, and builder of Neural Net Labs (N2L.dev), TekBeacon, and Probable Sounds VFX Studio, focused on frontier neural networks, agentic systems, spatial intelligence, and media platforms for the Fourth Industrial Revolution."
+        "description": "Founder and Chief Systems Architect of Neural Net Labs (N2L.dev) — building with neural networks since 2019."
       },
       {
         "@type": "Organization",
@@ -40,7 +39,7 @@
         "founder": {
           "@id": "https://n2l.dev/#herb-chiposi"
         },
-        "description": "Frontier neural network innovation lab building breakthrough media platforms, spatial intelligence tools, and next-generation agentic systems."
+        "description": "Neural Net Labs runs focused science missions, searching expired patents and research across fields for practical solutions others missed."
       }
     ]
   }
@@ -48,14 +47,17 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261218obs4">
 </head>
-<body>
+<body class="home-body">
 
-  <header class="site-header" id="site-header">
-    <a href="index.html" class="brand-lockup" aria-label="Neural Net Labs Home">
-      <img src="assets/svg/n2l-mark.svg" alt="N2L" class="brand-mark" width="88" height="32">
+  <header class="site-header is-dark is-at-top" id="site-header">
+    <a href="#control" class="brand-lockup" aria-label="Neural Net Labs Home">
+      <span class="brand-mark-stack">
+        <img src="assets/svg/n2l-mark.svg" alt="N2L" class="brand-mark brand-mark--dark" width="88" height="32">
+        <img src="assets/svg/n2l-mark-light.svg" alt="" aria-hidden="true" class="brand-mark brand-mark--light" width="88" height="32">
+      </span>
       <span class="brand-divider" aria-hidden="true"></span>
       <span class="brand-meta">
         <span class="brand-title">Neural Net Labs</span>
@@ -64,455 +66,739 @@
     </a>
 
     <nav class="nav-links" aria-label="Primary">
-      <a href="#mission" class="nav-link">Mission</a>
-      <a href="#labs" class="nav-link">Our Labs</a>
-      <a href="#projects" class="nav-link">Projects</a>
-      <a href="#atlas" class="nav-link">ATLAS</a>
-      <a href="about.html" class="nav-link">About</a>
+      <a href="#control" class="nav-link is-active" data-section="control" data-decode>Mission Control</a>
+      <a href="#missions" class="nav-link" data-section="missions" data-decode>Missions</a>
+      <a href="#findings" class="nav-link" data-section="findings" data-decode>Findings</a>
+      <a href="#labs" class="nav-link" data-section="labs" data-decode>Labs</a>
+      <a href="#crew" class="nav-link" data-section="crew" data-decode>Crew</a>
     </nav>
 
     <div class="header-actions">
       <a href="#contact" class="btn-ghost btn-sm header-cta-desktop">Contact</a>
-      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">MENU</button>
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
     </div>
   </header>
 
   <div class="mobile-drawer" id="mobile-drawer" hidden>
     <nav class="mobile-drawer-nav" aria-label="Mobile Primary">
-      <a href="#mission" class="mobile-drawer-link">Mission <span>01</span></a>
-      <a href="#labs" class="mobile-drawer-link">Our Labs <span>02</span></a>
-      <a href="#projects" class="mobile-drawer-link">Projects <span>03</span></a>
-      <a href="#atlas" class="mobile-drawer-link">ATLAS World Models <span>04</span></a>
-      <a href="about.html" class="mobile-drawer-link">About <span>05</span></a>
-      <a href="#contact" class="mobile-drawer-link">Contact <span>06</span></a>
+      <a href="#control" class="mobile-drawer-link">Mission Control <span>00</span></a>
+      <a href="#pipeline" class="mobile-drawer-link">How It Works <span>01</span></a>
+      <a href="#missions" class="mobile-drawer-link">Missions <span>02</span></a>
+      <a href="#findings" class="mobile-drawer-link">Findings <span>03</span></a>
+      <a href="#labs" class="mobile-drawer-link">Three Labs <span>04</span></a>
+      <a href="#crew" class="mobile-drawer-link">Crew &amp; Contact <span>05</span></a>
     </nav>
-    <a href="#contact" class="btn-solid">Contact →</a>
+    <a href="#contact" class="btn-solid">Contact &rarr;</a>
   </div>
 
-  <main>
-    <!-- ====================================================================
-         Centered Hero — Animated Stats Ledger + Centered 3D Geodesic Core
-         ==================================================================== -->
-    <section class="hero-stage" id="home">
-      <div class="hero-main">
-        <a href="#labs" class="hero-eyebrow-tag">
-          <span class="hero-eyebrow-dot" aria-hidden="true"></span>
-          <span>Neural Net Labs</span>
-        </a>
+  <!-- Desktop native scroll height spacer (drives in-place full-screen transitions cleanly) -->
+  <div class="cinema-scroll-spacer" id="cinema-scroll-spacer" aria-hidden="true"></div>
 
-        <div class="stats-bar" id="stats">
-          <div class="stats-grid">
-            <div class="stat-item">
-              <span class="stat-number" data-target="3">0</span>
-              <span class="stat-label">Active Labs</span>
+  <!-- Quiet right-edge 7-act reel indicator (desktop) -->
+  <nav class="cinema-rail is-dark" id="cinema-rail" aria-label="Page chapters">
+    <button type="button" class="cinema-rail-btn is-active" data-cinema-jump="0" aria-label="00 Mission Control" title="Mission Control"><span></span></button>
+    <button type="button" class="cinema-rail-btn" data-cinema-jump="1" aria-label="01 The Blind Spot" title="The Blind Spot"><span></span></button>
+    <button type="button" class="cinema-rail-btn" data-cinema-jump="2" aria-label="02 How It Works" title="How It Works"><span></span></button>
+    <button type="button" class="cinema-rail-btn" data-cinema-jump="3" aria-label="03 Missions" title="Missions"><span></span></button>
+    <button type="button" class="cinema-rail-btn" data-cinema-jump="4" aria-label="04 Findings" title="Findings"><span></span></button>
+    <button type="button" class="cinema-rail-btn" data-cinema-jump="5" aria-label="05 The Three Labs" title="The Three Labs"><span></span></button>
+    <button type="button" class="cinema-rail-btn" data-cinema-jump="6" aria-label="06 Crew &amp; Contact" title="Crew &amp; Contact"><span></span></button>
+  </nav>
+
+  <main class="cinema-viewport" id="cinema-viewport">
+
+    <!-- ======================================================================
+         ACT 00 — UNBOXED OBSIDIAN 3D DISCOVERY HORIZON HERO
+         ====================================================================== -->
+    <section class="obs-hero-act cinema-act is-current" id="control" data-act="0" data-theme="dark" aria-label="Mission Control">
+      <div class="obs-hero-stage" id="obs-hero-stage">
+        <canvas id="hero-horizon-gl" class="hero-canvas hero-canvas--gl" aria-hidden="true"></canvas>
+        <canvas id="hero-field-pts" class="hero-canvas hero-canvas--pts" aria-hidden="true"></canvas>
+
+        <div class="hero-telemetry" aria-hidden="true">
+          <div class="hero-telemetry-row"><span>MISSION 01</span><strong>THERMAL</strong></div>
+          <div class="hero-telemetry-row"><span>STATUS</span><strong>ACTIVE</strong></div>
+          <div class="hero-telemetry-row"><span>HORIZON</span><strong id="hero-depth-val">1.00&times;</strong></div>
+        </div>
+
+        <div class="container obs-hero-inner">
+          <div class="obs-hero-copy" id="obs-hero-copy">
+            <div class="eyebrow-kicker eyebrow-kicker--dark">
+              <span class="eyebrow-dot eyebrow-dot--dark" aria-hidden="true"></span>
+              <span>Neural Net Labs &middot; Mission Control</span>
             </div>
-            <div class="stat-item">
-              <span class="stat-number" data-target="2">0</span>
-              <span class="stat-label">Live Projects</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number" data-target="5">0</span>
-              <span class="stat-label">In Development</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number" data-target="1">0</span>
-              <span class="stat-label">Unified Platform</span>
-            </div>
-          </div>
-        </div>
-
-        <h1 class="hero-display">The Fourth Industrial Revolution <br><span class="accent">needs a map.</span></h1>
-
-        <p class="hero-subcopy">
-          Media platforms, spatial systems, and agentic products &mdash; built to <span class="accent">turn emerging technology into understanding, capability, and real-world execution.</span>
-        </p>
-
-        <div class="hero-cta-row">
-          <a href="#labs" class="btn-solid">Explore Our Labs</a>
-          <a href="#projects" class="btn-ghost">Featured Projects →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         The Mission + Live 'Currently Mapping' Flip Ticker
-         ==================================================================== -->
-    <section class="arch-section" id="mission">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="section-index">The Mission</div>
-        </div>
-
-        <div class="mission-wrap reveal">
-          <h2 class="mission-statement-lg">
-            Neural Net Labs maps the connective tissue across the domains powering <span class="accent">the Fourth Industrial Revolution.</span>
-          </h2>
-
-          <div class="domain-ticker">
-            <p class="domain-ticker-label">Currently Mapping</p>
-            <div class="domain-ticker-display">
-              <span class="domain-ticker-arrow" aria-hidden="true">&rsaquo;</span>
-              <span id="domain-text">AGI &amp; Autonomous Intelligence</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         Our Labs — 3 Floating 3D Cards with Lab Artwork + Vector Badges
-         ==================================================================== -->
-    <section class="arch-section" id="labs">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="section-index">Our Labs</div>
-          <div class="section-heading-group">
-            <h2 class="section-title">Three labs powered by frontier neural networks &mdash; built for media, spatial worlds, and autonomous systems.</h2>
-            <p class="section-lead">Each built to operate at the frontier.</p>
-          </div>
-        </div>
-
-        <div class="cards-stage-3d">
-          <div class="labs-grid">
-            <a href="media-lab.html" class="card-3d card-3d--media reveal">
-              <div class="lab-card-media">
-                <img src="assets/img/heroes/media-lab.webp" alt="Media Lab" width="800" height="500" decoding="async">
-                <span class="lab-index-badge">LAB 01</span>
-                <div class="lab-emblem-badge">
-                  <img src="assets/svg/icon-media-lab.svg" alt="" width="26" height="26">
-                </div>
-              </div>
-              <div class="lab-card-body">
-                <h3 class="lab-name">Media Lab</h3>
-                <p class="lab-desc">
-                  Translates complex science and technology into structured intelligence, original space cinema, and interactive 3D worlds.
-                </p>
-                <div class="lab-card-foot">
-                  <span class="status-tag"><span class="status-dot"></span>Active</span>
-                  <span class="lab-enter-label">Enter Lab &rarr;</span>
-                </div>
-              </div>
-            </a>
-
-            <a href="spatial-lab.html" class="card-3d card-3d--spatial reveal">
-              <div class="lab-card-media">
-                <img src="assets/img/heroes/spatial-lab.webp" alt="Spatial Intelligence Lab" width="800" height="500" decoding="async">
-                <span class="lab-index-badge">LAB 02</span>
-                <div class="lab-emblem-badge">
-                  <img src="assets/svg/icon-spatial-lab.svg" alt="" width="26" height="26">
-                </div>
-              </div>
-              <div class="lab-card-body">
-                <h3 class="lab-name">Spatial Intelligence Lab</h3>
-                <p class="lab-desc">
-                  Transforms raw satellite, orbital, and spatial data into interactive models, environments, and actionable signal.
-                </p>
-                <div class="lab-card-foot">
-                  <span class="status-tag"><span class="status-dot"></span>Active</span>
-                  <span class="lab-enter-label">Enter Lab &rarr;</span>
-                </div>
-              </div>
-            </a>
-
-            <a href="applied-intelligence-lab.html" class="card-3d card-3d--applied reveal">
-              <div class="lab-card-media">
-                <img src="assets/img/heroes/applied-lab.webp" alt="Applied Intelligence Lab" width="800" height="500" decoding="async">
-                <span class="lab-index-badge">LAB 03</span>
-                <div class="lab-emblem-badge">
-                  <img src="assets/svg/icon-applied-lab.svg" alt="" width="26" height="26">
-                </div>
-              </div>
-              <div class="lab-card-body">
-                <h3 class="lab-name">Applied Intelligence Lab</h3>
-                <p class="lab-desc">
-                  Engineers agentic products and systems powered by frontier neural networks to execute on complex real-world problems.
-                </p>
-                <div class="lab-card-foot">
-                  <span class="status-tag"><span class="status-dot"></span>Active</span>
-                  <span class="lab-enter-label">Enter Lab &rarr;</span>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         Featured Projects — 6 Floating 3D Cards with Original Artwork
-         ==================================================================== -->
-    <section class="arch-section" id="projects">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="section-index">Featured Projects</div>
-        </div>
-
-        <div class="cards-stage-3d">
-          <div class="projects-grid">
-            <a href="anubis.html" class="card-3d card-3d--applied reveal">
-              <div class="project-media">
-                <img src="assets/img/heroes/anubis.webp" alt="Anubis Agentic Research" width="800" height="500" decoding="async">
-              </div>
-              <div class="project-body">
-                <div class="project-meta-row">
-                  <span>Applied Intelligence Lab</span>
-                  <span class="project-meta-status">In Development</span>
-                </div>
-                <h3 class="project-name">Anubis Agentic Research</h3>
-                <p class="project-summary">
-                  Agentic research framework where autonomous agents powered by frontier neural networks, modeled on the greatest scientific minds of the 20th and 21st centuries and each with its own knowledge archive, collaborate to solve complex cross-domain problems.
-                </p>
-                <div class="project-foot">
-                  <span class="project-foot-cta">Explore &rarr;</span>
-                </div>
-              </div>
-            </a>
-
-            <a href="orbitarium.html" class="card-3d card-3d--spatial reveal">
-              <div class="project-media">
-                <img src="assets/img/heroes/orbitarium.webp" alt="Orbitarium" width="800" height="500" decoding="async">
-              </div>
-              <div class="project-body">
-                <div class="project-meta-row">
-                  <span>Spatial Intelligence</span>
-                  <span class="project-meta-status">In Development</span>
-                </div>
-                <h3 class="project-name">Orbitarium</h3>
-                <p class="project-summary">
-                  Real-time interactive world model of our solar system, from the Sun out to the Kuiper Belt.
-                </p>
-                <div class="project-foot">
-                  <span class="project-foot-cta">Explore &rarr;</span>
-                </div>
-              </div>
-            </a>
-
-            <a href="satalytics.html" class="card-3d card-3d--spatial reveal">
-              <div class="project-media">
-                <img src="assets/img/heroes/satalytics.webp" alt="Satalytics" width="800" height="500" decoding="async">
-              </div>
-              <div class="project-body">
-                <div class="project-meta-row">
-                  <span>Spatial Intelligence</span>
-                  <span class="project-meta-status">In Development</span>
-                </div>
-                <h3 class="project-name">Satalytics</h3>
-                <p class="project-summary">
-                  Transforms raw orbital satellite data into actionable intelligence signals using frontier neural networks.
-                </p>
-                <div class="project-foot">
-                  <span class="project-foot-cta">Explore &rarr;</span>
-                </div>
-              </div>
-            </a>
-
-            <a href="https://tekbeacon.org" target="_blank" rel="noopener" class="card-3d card-3d--media reveal">
-              <div class="project-media">
-                <img src="assets/img/heroes/tekbeacon.webp" alt="TekBeacon.org" width="800" height="500" decoding="async">
-              </div>
-              <div class="project-body">
-                <div class="project-meta-row">
-                  <span>Media Lab</span>
-                  <span class="project-meta-status">Live</span>
-                </div>
-                <h3 class="project-name">TekBeacon</h3>
-                <p class="project-summary">
-                  Media intelligence platform that maps the technologies, companies, and breakthroughs shaping the Fourth Industrial Revolution.
-                </p>
-                <div class="project-foot">
-                  <span class="project-foot-cta">Explore &rarr;</span>
-                </div>
-              </div>
-            </a>
-
-            <a href="vectorscope.html" class="card-3d card-3d--applied reveal">
-              <div class="project-media">
-                <img src="assets/img/heroes/vectorscope.webp" alt="VectorScope Cyber" width="800" height="500" decoding="async">
-              </div>
-              <div class="project-body">
-                <div class="project-meta-row">
-                  <span>Applied Intelligence Lab</span>
-                  <span class="project-meta-status">In Development</span>
-                </div>
-                <h3 class="project-name">VectorScope Cyber</h3>
-                <p class="project-summary">
-                  Agentic cyber platform that uses frontier neural networks to monitor AI, surfacing emerging attacks worldwide and recommended responses in real time.
-                </p>
-                <div class="project-foot">
-                  <span class="project-foot-cta">Explore &rarr;</span>
-                </div>
-              </div>
-            </a>
-
-            <a href="https://probablesounds.com" target="_blank" rel="noopener" class="card-3d card-3d--media reveal">
-              <div class="project-media">
-                <img src="assets/img/outward/ep06.webp" alt="Probable Sounds VFX Studio — Outward" width="800" height="500" decoding="async">
-              </div>
-              <div class="project-body">
-                <div class="project-meta-row">
-                  <span>Media Lab</span>
-                  <span class="project-meta-status">Live</span>
-                </div>
-                <h3 class="project-name">Probable Sounds VFX Studio</h3>
-                <p class="project-summary">
-                  Space is silent. We give it a score &mdash; pairing original music with real planetary archives and interactive 3D worlds.
-                </p>
-                <div class="project-foot">
-                  <span class="project-foot-cta">Explore &rarr;</span>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         ATLAS World Models Showcase
-         ==================================================================== -->
-    <section class="arch-section" id="atlas">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="section-index">Spatial Engine</div>
-          <div class="section-heading-group">
-            <h2 class="section-title">ATLAS <span class="accent">World Models</span></h2>
-            <p class="section-lead">
-              From orbital systems to deep-space phenomena, N2L is building interactive world models for exploration and spatial understanding.
+            <h1 class="obs-hero-title">Mission control for scientific discovery.</h1>
+            <p class="obs-hero-lead">
+              We run focused missions on hard industrial problems, searching expired patents and research from every field for practical solutions that already exist but were missed.
             </p>
+            <div class="obs-hero-actions">
+              <a href="#missions" class="btn-obs-primary">Explore Mission 01 &rarr;</a>
+              <a href="#pipeline" class="btn-obs-ghost">How it works</a>
+            </div>
+            <a href="#missions" class="obs-status-ledger">
+              <span class="obs-status-dot" aria-hidden="true"></span>
+              <span class="obs-status-tag">Mission 01 Active</span>
+              <span class="obs-status-text">Server Cooling Without Forever Chemicals</span>
+              <span class="obs-status-arrow" aria-hidden="true">&rarr;</span>
+            </a>
           </div>
         </div>
-      </div>
 
-      <div class="atlas-rail-outer">
-        <div class="atlas-rail-track">
-          <!-- Set 1 -->
-          <a href="atlas.html" class="atlas-tile"><div class="atlas-tile-media"><img src="assets/img/atlas/asteroid-belts.webp" alt="Asteroid Belts" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Asteroid Belts</span><span class="atlas-tile-idx">01</span></div></a>
-          <a href="atlas.html" class="atlas-tile"><div class="atlas-tile-media"><img src="assets/img/atlas/cosmic-phenomena.webp" alt="Cosmic Phenomena" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Cosmic Phenomena</span><span class="atlas-tile-idx">02</span></div></a>
-          <a href="atlas.html" class="atlas-tile"><div class="atlas-tile-media"><img src="assets/img/atlas/fast-radio-bursts.webp" alt="Fast Radio Bursts" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Fast Radio Bursts</span><span class="atlas-tile-idx">03</span></div></a>
-          <a href="atlas.html" class="atlas-tile"><div class="atlas-tile-media"><img src="assets/img/atlas/galaxies.webp" alt="Galaxies" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Galaxies</span><span class="atlas-tile-idx">04</span></div></a>
-          <a href="atlas.html" class="atlas-tile"><div class="atlas-tile-media"><img src="assets/img/atlas/gamma-ray-bursts.webp" alt="Gamma-Ray Bursts" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Gamma-Ray Bursts</span><span class="atlas-tile-idx">05</span></div></a>
-          <a href="atlas.html" class="atlas-tile"><div class="atlas-tile-media"><img src="assets/img/atlas/kilonovae.webp" alt="Kilonovae" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Kilonovae</span><span class="atlas-tile-idx">06</span></div></a>
-          <a href="atlas.html" class="atlas-tile"><div class="atlas-tile-media"><img src="assets/img/atlas/moons.webp" alt="Moons" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Moons</span><span class="atlas-tile-idx">07</span></div></a>
-          <a href="atlas.html" class="atlas-tile"><div class="atlas-tile-media"><img src="assets/img/atlas/nebulae.webp" alt="Nebulae" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Nebulae</span><span class="atlas-tile-idx">08</span></div></a>
-          <a href="atlas.html" class="atlas-tile"><div class="atlas-tile-media"><img src="assets/img/atlas/star-systems.webp" alt="Star Systems" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Star Systems</span><span class="atlas-tile-idx">09</span></div></a>
-          <a href="atlas.html" class="atlas-tile"><div class="atlas-tile-media"><img src="assets/img/atlas/supernovae.webp" alt="Supernovae" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Supernovae</span><span class="atlas-tile-idx">10</span></div></a>
-          <a href="atlas.html" class="atlas-tile"><div class="atlas-tile-media"><img src="assets/img/atlas/tidal-disruption-events.webp" alt="Tidal Disruption Events" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Tidal Disruption Events</span><span class="atlas-tile-idx">11</span></div></a>
-          <a href="atlas.html" class="atlas-tile"><div class="atlas-tile-media"><img src="assets/img/atlas/xray-transients.webp" alt="X-Ray Transients" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">X-Ray Transients</span><span class="atlas-tile-idx">12</span></div></a>
-          <!-- Set 2 (Seamless Loop) -->
-          <a href="atlas.html" class="atlas-tile" aria-hidden="true" tabindex="-1"><div class="atlas-tile-media"><img src="assets/img/atlas/asteroid-belts.webp" alt="" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Asteroid Belts</span><span class="atlas-tile-idx">01</span></div></a>
-          <a href="atlas.html" class="atlas-tile" aria-hidden="true" tabindex="-1"><div class="atlas-tile-media"><img src="assets/img/atlas/cosmic-phenomena.webp" alt="" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Cosmic Phenomena</span><span class="atlas-tile-idx">02</span></div></a>
-          <a href="atlas.html" class="atlas-tile" aria-hidden="true" tabindex="-1"><div class="atlas-tile-media"><img src="assets/img/atlas/fast-radio-bursts.webp" alt="" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Fast Radio Bursts</span><span class="atlas-tile-idx">03</span></div></a>
-          <a href="atlas.html" class="atlas-tile" aria-hidden="true" tabindex="-1"><div class="atlas-tile-media"><img src="assets/img/atlas/galaxies.webp" alt="" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Galaxies</span><span class="atlas-tile-idx">04</span></div></a>
-          <a href="atlas.html" class="atlas-tile" aria-hidden="true" tabindex="-1"><div class="atlas-tile-media"><img src="assets/img/atlas/gamma-ray-bursts.webp" alt="" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Gamma-Ray Bursts</span><span class="atlas-tile-idx">05</span></div></a>
-          <a href="atlas.html" class="atlas-tile" aria-hidden="true" tabindex="-1"><div class="atlas-tile-media"><img src="assets/img/atlas/kilonovae.webp" alt="" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Kilonovae</span><span class="atlas-tile-idx">06</span></div></a>
-          <a href="atlas.html" class="atlas-tile" aria-hidden="true" tabindex="-1"><div class="atlas-tile-media"><img src="assets/img/atlas/moons.webp" alt="" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Moons</span><span class="atlas-tile-idx">07</span></div></a>
-          <a href="atlas.html" class="atlas-tile" aria-hidden="true" tabindex="-1"><div class="atlas-tile-media"><img src="assets/img/atlas/nebulae.webp" alt="" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Nebulae</span><span class="atlas-tile-idx">08</span></div></a>
-          <a href="atlas.html" class="atlas-tile" aria-hidden="true" tabindex="-1"><div class="atlas-tile-media"><img src="assets/img/atlas/star-systems.webp" alt="" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Star Systems</span><span class="atlas-tile-idx">09</span></div></a>
-          <a href="atlas.html" class="atlas-tile" aria-hidden="true" tabindex="-1"><div class="atlas-tile-media"><img src="assets/img/atlas/supernovae.webp" alt="" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Supernovae</span><span class="atlas-tile-idx">10</span></div></a>
-          <a href="atlas.html" class="atlas-tile" aria-hidden="true" tabindex="-1"><div class="atlas-tile-media"><img src="assets/img/atlas/tidal-disruption-events.webp" alt="" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">Tidal Disruption Events</span><span class="atlas-tile-idx">11</span></div></a>
-          <a href="atlas.html" class="atlas-tile" aria-hidden="true" tabindex="-1"><div class="atlas-tile-media"><img src="assets/img/atlas/xray-transients.webp" alt="" width="550" height="344" decoding="async"></div><div class="atlas-tile-caption"><span class="atlas-tile-title">X-Ray Transients</span><span class="atlas-tile-idx">12</span></div></a>
+        <div class="obs-hero-bridge" id="obs-hero-bridge" aria-hidden="true">
+          <span class="obs-bridge-kicker">Beyond the silos</span>
+          <p class="obs-bridge-line">Solutions already exist.<br>They&rsquo;re just trapped between fields.</p>
         </div>
-      </div>
 
-      <div class="container atlas-cta-center">
-        <a href="atlas.html" class="text-action">Explore ATLAS World Models &rarr;</a>
+        <div class="obs-scroll-cue" id="obs-scroll-cue" aria-hidden="true">
+          <span>Scroll to explore</span>
+          <span class="obs-scroll-arrow">&darr;</span>
+        </div>
       </div>
     </section>
 
-    <!-- ====================================================================
-         The Founder
-         ==================================================================== -->
-    <section class="arch-section" id="founder">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="section-index">The Founder</div>
-        </div>
-
-        <div class="founder-spotlight reveal">
-          <h2 class="founder-name-lg">Herb Chiposi</h2>
-          <p class="founder-role-mono">Founder &amp; Chief Systems Architect</p>
-
-          <blockquote class="founder-quote-centered">
-            &ldquo;This is the most exciting time in human history to be a builder. N2L is my attempt to prove it.&rdquo;
-          </blockquote>
-
-          <div class="founder-arc-strip">
-            <div class="founder-arc-step">
-              <span class="founder-arc-tag">2020</span>
-              <span class="founder-arc-title">Transformers &amp; Early GANs</span>
-            </div>
-            <div class="founder-arc-step">
-              <span class="founder-arc-tag">Infrastructure</span>
-              <span class="founder-arc-title">CNNs &amp; Generative Systems</span>
-            </div>
-            <div class="founder-arc-step">
-              <span class="founder-arc-tag">Today</span>
-              <span class="founder-arc-title">Deterministic Agentic Infrastructure</span>
-            </div>
-          </div>
-
-          <p class="founder-copy">
-            From building on crude GANs and CNNs in 2020 to engineering deterministic agentic infrastructure incorporating TCP/IP principles today &mdash; N2L is the result of years on the front lines of neural networks.
+    <!-- ======================================================================
+         ACT 01 — SCROLL-LIT MANIFESTO BEAT + LIVE 3D FIELD (Obsidian Dark)
+         ====================================================================== -->
+    <section class="manifesto-band cinema-act" id="manifesto" data-act="1" data-theme="dark" aria-label="The Blind Spot">
+      <div class="manifesto-stage" id="manifesto-stage">
+        <canvas id="manifesto-field-canvas" class="manifesto-field-canvas" aria-hidden="true"></canvas>
+        <div class="container">
+          <div class="band-kicker band-kicker--dark">The Blind Spot</div>
+          <p class="manifesto-text" id="manifesto-text">
+            Big breakthroughs sit unread because scientists work in separate silos and millions of expired patents lie forgotten. Neural Net Labs builds the pipelines to search those blind spots &mdash; and prove what survives.
           </p>
-
-          <a href="about.html" class="btn-solid">Read the Founder&rsquo;s Note &rarr;</a>
+        </div>
+        <div class="manifesto-progress-track" aria-hidden="true">
+          <div class="manifesto-progress-fill" id="manifesto-progress-fill"></div>
         </div>
       </div>
     </section>
 
-    <!-- ====================================================================
-         Contact
-         ==================================================================== -->
-    <section class="arch-section" id="contact">
+    <!-- ======================================================================
+         ACT 02 — PINNED WARM-ALABASTER 4-STEP MORPHING 3D PIPELINE
+         ====================================================================== -->
+    <section class="pipeline-act cinema-act" id="pipeline" data-act="2" data-theme="dark" aria-label="How Every Mission Works">
+      <div class="pipeline-stage" id="pipeline-stage">
+        <canvas class="act-ambient-canvas" data-ambient-mode="obsidian" data-ambient-act="2" aria-hidden="true"></canvas>
+        <div class="container pipeline-stage-inner">
+          <div class="pipeline-topbar">
+            <div class="pipeline-topbar-head">
+              <div class="band-kicker">01 &middot; How Every Mission Works</div>
+              <h2 class="pipeline-act-title" data-kinetic-head>Four steps. Hard physics first.</h2>
+            </div>
+            <div class="pipe-rail" role="tablist" aria-label="Mission pipeline stages">
+              <button type="button" class="pipe-rail-btn pipe-step is-active" id="pipe-tab-0" aria-controls="pipe-panel-0" data-step="0" role="tab" aria-selected="true" tabindex="0">01 Gather</button>
+              <button type="button" class="pipe-rail-btn pipe-step" id="pipe-tab-1" aria-controls="pipe-panel-1" data-step="1" role="tab" aria-selected="false" tabindex="-1">02 Filter</button>
+              <button type="button" class="pipe-rail-btn pipe-step" id="pipe-tab-2" aria-controls="pipe-panel-2" data-step="2" role="tab" aria-selected="false" tabindex="-1">03 Connect</button>
+              <button type="button" class="pipe-rail-btn pipe-step" id="pipe-tab-3" aria-controls="pipe-panel-3" data-step="3" role="tab" aria-selected="false" tabindex="-1">04 Prove</button>
+            </div>
+          </div>
+
+          <div class="pipeline-stage-grid pipeline-spotlight-grid">
+            <div class="pipe-spotlight-stage">
+              <article class="pipe-spotlight-card is-active" id="pipe-panel-0" role="tabpanel" aria-labelledby="pipe-tab-0" data-step-panel="0">
+                <div class="pipe-spotlight-meta">
+                  <span class="pipe-spotlight-idx">Step 01 / 04</span>
+                  <span class="pipe-spotlight-tag">Global Intake</span>
+                </div>
+                <h3 class="pipe-spotlight-title" data-kinetic-head>Gather</h3>
+                <p class="pipe-spotlight-desc" data-kinetic-lead>
+                  Pull in research papers from around the world, expired patents, and live satellite and power grid data.
+                </p>
+                <div class="pipe-spotlight-telemetry">
+                  <span class="pipe-telemetry-dot" aria-hidden="true"></span>
+                  <span data-pipe-roll="420 GLOBAL SOURCES · PAPERS, PATENTS &amp; GRID FEEDS">420 GLOBAL SOURCES &middot; PAPERS, PATENTS &amp; GRID FEEDS</span>
+                </div>
+              </article>
+
+              <article class="pipe-spotlight-card" id="pipe-panel-1" role="tabpanel" aria-labelledby="pipe-tab-1" data-step-panel="1" inert>
+                <div class="pipe-spotlight-meta">
+                  <span class="pipe-spotlight-idx">Step 02 / 04</span>
+                  <span class="pipe-spotlight-tag">Deterministic Gate</span>
+                </div>
+                <h3 class="pipe-spotlight-title" data-kinetic-head>Filter</h3>
+                <p class="pipe-spotlight-desc" data-kinetic-lead>
+                  Python physics, safety, and cost rules cut out almost every candidate immediately &mdash; no guesswork.
+                </p>
+                <div class="pipe-spotlight-telemetry">
+                  <span class="pipe-telemetry-dot pipe-telemetry-dot--amber" aria-hidden="true"></span>
+                  <span data-pipe-roll="HARD PHYSICS GATE · THERMODYNAMICS, SAFETY &amp; COST">HARD PHYSICS GATE &middot; THERMODYNAMICS, SAFETY &amp; COST</span>
+                </div>
+              </article>
+
+              <article class="pipe-spotlight-card" id="pipe-panel-2" role="tabpanel" aria-labelledby="pipe-tab-2" data-step-panel="2" inert>
+                <div class="pipe-spotlight-meta">
+                  <span class="pipe-spotlight-idx">Step 03 / 04</span>
+                  <span class="pipe-spotlight-tag">Cross-Field Synthesis</span>
+                </div>
+                <h3 class="pipe-spotlight-title" data-kinetic-head>Connect</h3>
+                <p class="pipe-spotlight-desc" data-kinetic-lead>
+                  Neural networks link surviving ideas across separate industries. Python math verifies every bridge before it advances.
+                </p>
+                <div class="pipe-spotlight-telemetry">
+                  <span class="pipe-telemetry-dot pipe-telemetry-dot--cyan" aria-hidden="true"></span>
+                  <span data-pipe-roll="32 CROSS-FIELD BRIDGES · PYTHON MATH VERIFIED">32 CROSS-FIELD BRIDGES &middot; PYTHON MATH VERIFIED</span>
+                </div>
+              </article>
+
+              <article class="pipe-spotlight-card" id="pipe-panel-3" role="tabpanel" aria-labelledby="pipe-tab-3" data-step-panel="3" inert>
+                <div class="pipe-spotlight-meta">
+                  <span class="pipe-spotlight-idx">Step 04 / 04</span>
+                  <span class="pipe-spotlight-tag">Human Stress-Testing</span>
+                </div>
+                <h3 class="pipe-spotlight-title" data-kinetic-head>Prove</h3>
+                <p class="pipe-spotlight-desc" data-kinetic-lead>
+                  Blinded human specialists stress-test isolated failure points before anything is published.
+                </p>
+                <div class="pipe-spotlight-telemetry">
+                  <span class="pipe-telemetry-dot pipe-telemetry-dot--emerald" aria-hidden="true"></span>
+                  <span data-pipe-roll="3 ISOLATED BLINDED TRACKS · CORE FORMULAS PROTECTED">3 ISOLATED BLINDED TRACKS &middot; CORE FORMULAS PROTECTED</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="pipeline-visual-col">
+              <canvas id="pipeline-3d-canvas" class="pipeline-3d-canvas" aria-label="Interactive 3D sculpture morphing through Gather, Filter, Connect, and Prove"></canvas>
+              <div class="pipeline-telemetry" aria-hidden="true">
+                <span id="pipeline-telemetry-text">01 / 04 &middot; gather &middot; 420 global sources</span>
+                <span class="pipeline-telemetry-hint">Scroll or select step</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pipeline-progress-bar" aria-hidden="true">
+          <div class="pipeline-progress-fill" id="pipeline-progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ACT 03 — PINNED WARM-ALABASTER 3D MISSIONS REEL (Active + Queued Horizon)
+         ====================================================================== -->
+    <section class="missions-act cinema-act" id="missions" data-act="3" data-theme="dark" aria-label="Active and upcoming missions">
+      <div class="missions-stage" id="missions-stage">
+        <canvas class="act-ambient-canvas" data-ambient-mode="obsidian" data-ambient-act="3" aria-hidden="true"></canvas>
+        <div class="missions-ambient" id="missions-ambient" aria-hidden="true"></div>
+
+        <div class="container missions-stage-inner">
+          <div class="missions-topbar">
+            <div class="missions-topbar-left">
+              <div class="band-kicker">02 &middot; Missions &mdash; Active &amp; Upcoming</div>
+              <span class="missions-counter" id="missions-counter">01 &mdash; 03</span>
+            </div>
+            <div class="missions-jump-pills" role="tablist" aria-label="Select mission">
+              <button type="button" class="mission-jump-btn is-active" id="miss-tab-0" aria-controls="miss-panel-0" data-mission-btn="0" role="tab" aria-selected="true" tabindex="0">01 Server Cooling</button>
+              <button type="button" class="mission-jump-btn" id="miss-tab-1" aria-controls="miss-panel-1" data-mission-btn="1" role="tab" aria-selected="false" tabindex="-1">02 Power Grid</button>
+              <button type="button" class="mission-jump-btn" id="miss-tab-2" aria-controls="miss-panel-2" data-mission-btn="2" role="tab" aria-selected="false" tabindex="-1">03 Scarce Metals</button>
+            </div>
+          </div>
+
+          <div class="missions-reel-grid">
+            <div class="missions-visual-stage" id="missions-visual-stage">
+              <canvas id="missions-3d-canvas" class="missions-3d-canvas" aria-label="Interactive 3D architectural physics sculpture morphing across Server Cooling, Power Grid Durability, and Scarce-Metal Swaps"></canvas>
+              <div class="missions-telemetry" aria-hidden="true">
+                <span id="missions-telemetry-text">01 / 03 &middot; THERMAL &middot; PFAS-FREE IMMERSION TANK</span>
+                <span class="missions-telemetry-hint">Scroll or select mission</span>
+              </div>
+            </div>
+
+            <div class="missions-copy-stage">
+              <article class="mission-copy-panel is-active" id="miss-panel-0" role="tabpanel" aria-labelledby="miss-tab-0" data-mission-copy="0">
+                <div class="mission-meta-row">
+                  <span class="obs-mission-pill obs-mission-pill--active"><span class="pill-live-dot" aria-hidden="true"></span>Mission 01 &middot; Active</span>
+                  <span class="mission-discipline mission-discipline--dark">Thermal Management</span>
+                </div>
+                <h2 class="mission-reel-title" data-kinetic-head>Server Cooling Without Forever Chemicals</h2>
+                <div class="mission-reel-blocks">
+                  <div>
+                    <h3 class="mini-label mini-label--dark">The problem</h3>
+                    <p>
+                      Data centers cool dense chips by submerging boards directly in dielectric fluids. For years the industry relied on 3M&rsquo;s Novec line &mdash; PFAS &ldquo;forever chemicals&rdquo; discontinued at the close of 2025.
+                    </p>
+                  </div>
+                  <div>
+                    <h3 class="mini-label mini-label--dark">The mission</h3>
+                    <p>
+                      Anubis mines expired pre-2006 patents and industrial chemistry outside computing to find safe, PFAS-free immersion fluids that match the cooling and insulation without environmental buildup.
+                    </p>
+                  </div>
+                </div>
+
+                <aside class="mission-physics-strip" aria-label="Mission 01 hard physics screening targets">
+                  <div class="mission-physics-card">
+                    <span class="physics-card-label">Zero PFAS</span>
+                    <strong class="physics-card-val" data-telemetry-roll="0 ppm">0 ppm</strong>
+                    <span class="physics-card-note">No persistent fluorine</span>
+                    <div class="gauge-track" aria-hidden="true"><div class="gauge-fill is-filled" style="--g: 100%;"></div></div>
+                  </div>
+                  <div class="mission-physics-card">
+                    <span class="physics-card-label">Insulation</span>
+                    <strong class="physics-card-val" data-telemetry-roll="≥ 35 kV/mm">&ge; 35 kV/mm</strong>
+                    <span class="physics-card-note">Live submerged boards</span>
+                    <div class="gauge-track" aria-hidden="true"><div class="gauge-fill is-filled" style="--g: 94%;"></div></div>
+                  </div>
+                  <div class="mission-physics-card">
+                    <span class="physics-card-label">Thermal &amp; Seals</span>
+                    <strong class="physics-card-val" data-telemetry-roll="20–95 °C">20&ndash;95 &deg;C</strong>
+                    <span class="physics-card-note">Flash &amp; gasket safe</span>
+                    <div class="gauge-track" aria-hidden="true"><div class="gauge-fill is-filled" style="--g: 88%;"></div></div>
+                  </div>
+                </aside>
+
+                <a href="#findings" class="explore-link explore-link--dark">See the findings format &rarr;</a>
+              </article>
+
+              <article class="mission-copy-panel" id="miss-panel-1" role="tabpanel" aria-labelledby="miss-tab-1" data-mission-copy="1" inert>
+                <div class="mission-meta-row">
+                  <span class="obs-mission-pill obs-mission-pill--queued">Mission 02 &middot; Queued</span>
+                  <span class="mission-discipline mission-discipline--dark">Grid Infrastructure</span>
+                </div>
+                <h2 class="mission-reel-title" data-kinetic-head>Power Grid Durability</h2>
+                <div class="mission-reel-blocks">
+                  <div>
+                    <h3 class="mini-label mini-label--dark">The bottleneck</h3>
+                    <p>
+                      Regional power lines and substations are carrying heavier continuous loads than they were designed for, accelerating insulation fatigue, conductor sag, and transformer wear.
+                    </p>
+                  </div>
+                  <div>
+                    <h3 class="mini-label mini-label--dark">The mission</h3>
+                    <p>
+                      Searching adjacent metallurgy and polymer patents for protective materials and coatings that help aging, overloaded power grids carry higher load without overheating or failing early.
+                    </p>
+                  </div>
+                </div>
+                <div class="mission-horizon-ledger">
+                  <div><span>Search domain</span><strong>Adjacent metallurgy &amp; high-temp polymers</strong></div>
+                  <div><span>Primary gate</span><strong>Thermal cycling &amp; retrofit grid compatibility</strong></div>
+                  <div><span>Queue position</span><strong>Next after Mission 01 blinded review</strong></div>
+                </div>
+                <a href="#contact" class="explore-link explore-link--dark">Partner on Mission 02 &rarr;</a>
+              </article>
+
+              <article class="mission-copy-panel" id="miss-panel-2" role="tabpanel" aria-labelledby="miss-tab-2" data-mission-copy="2" inert>
+                <div class="mission-meta-row">
+                  <span class="obs-mission-pill obs-mission-pill--queued">Mission 03 &middot; Queued</span>
+                  <span class="mission-discipline mission-discipline--dark">Critical Materials</span>
+                </div>
+                <h2 class="mission-reel-title" data-kinetic-head>Scarce-Metal Swaps</h2>
+                <div class="mission-reel-blocks">
+                  <div>
+                    <h3 class="mini-label mini-label--dark">The bottleneck</h3>
+                    <p>
+                      Modern electric motors, high-strength magnets, and industrial batteries rely on concentrated rare-earth supply chains vulnerable to price spikes and export controls.
+                    </p>
+                  </div>
+                  <div>
+                    <h3 class="mini-label mini-label--dark">The mission</h3>
+                    <p>
+                      Finding practical chemistry and alloy substitutes from unrelated manufacturing fields to reduce or replace rare-earth metals inside motors, magnets, and industrial batteries.
+                    </p>
+                  </div>
+                </div>
+                <div class="mission-horizon-ledger">
+                  <div><span>Search domain</span><strong>Cross-field alloy &amp; magnetic chemistry patents</strong></div>
+                  <div><span>Primary gate</span><strong>Flux retention &amp; abundant feedstock supply</strong></div>
+                  <div><span>Queue position</span><strong>Horizon queue &middot; scoping active</strong></div>
+                </div>
+                <a href="#contact" class="explore-link explore-link--dark">Partner on Mission 03 &rarr;</a>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="missions-progress-bar" aria-hidden="true">
+          <div class="missions-progress-fill" id="missions-progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ACT 04 — OPEN ALABASTER FINDINGS + LIVE ARCHITECTURAL INK SCHEMATIC
+         ====================================================================== -->
+    <section class="editorial-band findings-open-band cinema-act" id="findings" data-act="4" data-theme="dark">
+      <canvas class="act-ambient-canvas" data-ambient-mode="obsidian" data-ambient-act="4" aria-hidden="true"></canvas>
       <div class="container">
-        <div class="contact-centered reveal">
-          <div class="section-header" style="margin-bottom: 18px;">
-            <div class="section-index">Contact</div>
-            <div class="section-heading-group">
-              <h2 class="section-title">Let&rsquo;s build the future <span class="accent">together.</span></h2>
-              <p class="section-lead">
-                Interested in partnering, investing, or collaborating? Reach out directly.
+        <div class="band-head reveal">
+          <div class="band-kicker">03 &middot; Plain-Language Findings</div>
+          <h2 class="band-title" data-kinetic-head>One finding. Three ways to read it.</h2>
+          <p class="band-sub" data-kinetic-lead>
+            A chemist, a grid engineer, and a data center operator should all be able to read the same result &mdash; without translating jargon across silos.
+          </p>
+        </div>
+
+        <div class="findings-vellum-sheet">
+          <div class="findings-open-grid">
+          <div class="findings-open-copy reveal">
+            <div class="findings-note-bar">
+              <span class="dossier-badge">Publication Format Preview</span>
+              <span class="dossier-note">Illustrative layout showing how Mission 01 survivors will publish openly on TekBeacon.org once blinded human testing finishes.</span>
+            </div>
+
+            <div class="findings-tabs" role="tablist" aria-label="Finding format tabs">
+              <button type="button" class="findings-tab is-active" id="tab-plain" role="tab" aria-selected="true" aria-controls="tabpanel-plain" data-finding-tab="0">Plain English</button>
+              <button type="button" class="findings-tab" id="tab-specs" role="tab" aria-selected="false" aria-controls="tabpanel-specs" data-finding-tab="1" tabindex="-1">Technical Specs</button>
+              <button type="button" class="findings-tab" id="tab-challenge" role="tab" aria-selected="false" aria-controls="tabpanel-challenge" data-finding-tab="2" tabindex="-1">Peer Challenge</button>
+              <span class="findings-tab-ink" id="findings-tab-ink" aria-hidden="true"></span>
+            </div>
+
+            <div class="findings-tabpanel" id="tabpanel-plain" role="tabpanel" aria-labelledby="tab-plain">
+              <p class="tabpanel-meta">Plain English &mdash; 90-second overview (illustrative Mission 01 example)</p>
+              <dl class="spec-dl" data-stagger-group>
+                <div class="spec-row">
+                  <dt>What it is</dt>
+                  <dd>A fluorine-free synthetic dielectric fluid adapted from high-voltage transformer ester patents rather than banned PFAS refrigerants.</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>How it works</dt>
+                  <dd>Low-viscosity ester chains pull heat cleanly off submerged server boards through single-phase circulation while keeping electronics electrically isolated.</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>How it could fail</dt>
+                  <dd>Swelling specific pump O-rings over 5,000 hot hours or losing insulation if moisture leaks into unsealed tanks &mdash; stated upfront alongside mitigation.</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="findings-tabpanel" id="tabpanel-specs" role="tabpanel" aria-labelledby="tab-specs" hidden>
+              <p class="tabpanel-meta">Technical Specs &mdash; target envelope &amp; patent trail (illustrative example)</p>
+              <dl class="spec-dl" data-stagger-group>
+                <div class="spec-row">
+                  <dt>PFAS / Fluorine</dt>
+                  <dd>
+                    <span><strong class="spec-inline-val" data-telemetry-roll="0 ppm">0 ppm</strong> organofluorine (non-persistent biodegradable ester backbone)</span>
+                    <div class="gauge-track" aria-hidden="true"><div class="gauge-fill" style="--g: 100%;"></div></div>
+                  </dd>
+                </div>
+                <div class="spec-row">
+                  <dt>Dielectric strength</dt>
+                  <dd>
+                    <span><strong class="spec-inline-val" data-telemetry-roll="≥ 38 kV / mm">&ge; 38 kV / mm</strong> target floor (ASTM D877 / IEC 60156 screening gate)</span>
+                    <div class="gauge-track" aria-hidden="true"><div class="gauge-fill" style="--g: 94%;"></div></div>
+                  </dd>
+                </div>
+                <div class="spec-row">
+                  <dt>Flash point</dt>
+                  <dd>
+                    <span><strong class="spec-inline-val" data-telemetry-roll="≥ 165 °C">&ge; 165 &deg;C</strong> closed-cup floor for safer indoor rack operations</span>
+                    <div class="gauge-track" aria-hidden="true"><div class="gauge-fill" style="--g: 90%;"></div></div>
+                  </dd>
+                </div>
+                <div class="spec-row">
+                  <dt>Physics limits</dt>
+                  <dd>
+                    <span>Viscosity rise below 10 &deg;C and thermal oxidation onset above 105 &deg;C continuous load</span>
+                    <div class="gauge-track" aria-hidden="true"><div class="gauge-fill" style="--g: 78%;"></div></div>
+                  </dd>
+                </div>
+                <div class="spec-row">
+                  <dt>Patent trail</dt>
+                  <dd>
+                    <span>Public expired pre-2006 dielectric transformer patents + open tribology literature</span>
+                    <div class="gauge-track" aria-hidden="true"><div class="gauge-fill" style="--g: 100%;"></div></div>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="findings-tabpanel" id="tabpanel-challenge" role="tabpanel" aria-labelledby="tab-challenge" hidden>
+              <p class="tabpanel-meta">Peer Challenge &mdash; blinded specialist stress-testing</p>
+              <div class="challenge-open-tracks" data-stagger-group>
+                <div class="challenge-open-row">
+                  <span class="challenge-idx">Track A &middot; Materials</span>
+                  <div>
+                    <h4>Seal &amp; Elastomer Wear</h4>
+                    <p>One polymer specialist tests swelling and brittle hardening against common nitrile, EPDM, and Viton seals.</p>
+                  </div>
+                </div>
+                <div class="challenge-open-row">
+                  <span class="challenge-idx">Track B &middot; Thermal</span>
+                  <div>
+                    <h4>Heat &amp; Moisture Breakdown</h4>
+                    <p>One thermal chemist stress-tests acid formation and breakdown voltage under repeated thermal cycling.</p>
+                  </div>
+                </div>
+                <div class="challenge-open-row">
+                  <span class="challenge-idx">Track C &middot; Supply</span>
+                  <div>
+                    <h4>Industrial Purity &amp; Cost</h4>
+                    <p>One process engineer audits feedstock purity grades and per-liter scale pricing before any candidate ships.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="findings-policy-bar">
+              <strong>What stays public vs. protected:</strong>
+              We publish the problem, the plain-English result, the physics limits, and what failed with zero paywall. Core formulas and full recipes remain blinded and protected.
+            </div>
+          </div>
+
+          <div class="findings-diagram-col">
+            <div class="findings-diagram-stage">
+              <canvas id="findings-diagram-canvas" class="findings-diagram-canvas" aria-label="Live scientific schematic synced to Plain English, Technical Specs, and Peer Challenge views"></canvas>
+              <div class="findings-diagram-meta">
+                <span class="findings-diagram-dot" aria-hidden="true"></span>
+                <span id="findings-diagram-caption">FIG 01 &middot; Single-phase dielectric immersion flow &middot; 20&ndash;95 &deg;C</span>
+              </div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="findings-progress-bar" aria-hidden="true">
+        <div class="findings-progress-fill" id="findings-progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ACT 05 — PINNED OPEN-ALABASTER UNBOXED 3D LABS SHOWCASE
+         ====================================================================== -->
+    <section class="labs-act cinema-act" id="labs" data-act="5" data-theme="dark" aria-label="The Three Labs">
+      <div class="labs-stage" id="labs-stage">
+        <canvas class="act-ambient-canvas" data-ambient-mode="obsidian" data-ambient-act="5" aria-hidden="true"></canvas>
+        <div class="container labs-stage-inner">
+          <div class="labs-topbar">
+            <div class="labs-topbar-head">
+              <div class="band-kicker">04 &middot; The Three Labs</div>
+              <h2 class="labs-act-title" data-kinetic-head>Three labs keep Mission Control running.</h2>
+              <p class="labs-act-sub" data-kinetic-lead>
+                Each N2L lab owns one part of the agency: spotting physical bottlenecks on Earth, running discovery pipelines, and publishing verified findings.
               </p>
             </div>
+            <div class="labs-rail" role="tablist" aria-label="Select N2L Lab">
+              <button type="button" class="labs-rail-btn labs-rail-btn--spatial is-active" id="lab-tab-0" aria-controls="lab-panel-0" data-lab-btn="0" role="tab" aria-selected="true" tabindex="0">01 Spatial</button>
+              <button type="button" class="labs-rail-btn labs-rail-btn--applied" id="lab-tab-1" aria-controls="lab-panel-1" data-lab-btn="1" role="tab" aria-selected="false" tabindex="-1">02 Applied</button>
+              <button type="button" class="labs-rail-btn labs-rail-btn--media" id="lab-tab-2" aria-controls="lab-panel-2" data-lab-btn="2" role="tab" aria-selected="false" tabindex="-1">03 Media</button>
+            </div>
           </div>
 
-          <form class="arch-form" id="contact-form" data-ajax-form action="https://formspree.io/f/mvzyaagl" method="POST">
-            <div class="field-group">
-              <label class="field-label" for="contact-name">Your Name</label>
-              <input class="arch-input" type="text" id="contact-name" name="name" placeholder="Your Name" required>
+          <div class="labs-stage-grid labs-spotlight-grid">
+            <div class="lab-spotlight-stage">
+              <article class="lab-spotlight-card lab-spotlight-card--spatial is-active" id="lab-panel-0" role="tabpanel" aria-labelledby="lab-tab-0" data-lab-panel="0">
+                <div class="lab-row-head">
+                  <img src="assets/svg/icon-spatial-lab-dark.svg" alt="" width="22" height="22">
+                  <span class="lab-row-role">01 &middot; Watches the physical world</span>
+                </div>
+                <h3 class="lab-spotlight-title" data-kinetic-head>Spatial Intelligence Lab</h3>
+                <p class="lab-spotlight-desc">
+                  <strong>Satalytics</strong> tracks satellite feeds, utility power grids, and data center buildouts so missions start from real bottlenecks on Earth.
+                </p>
+                <div class="lab-spotlight-systems">
+                  <strong>Internal R&amp;D:</strong> Orbitarium &amp; ATLAS World Models (3D space environments for training future space robots)
+                </div>
+                <div class="lab-row-links">
+                  <a href="spatial-lab.html" class="explore-link">Spatial Intelligence Lab &rarr;</a>
+                </div>
+              </article>
+
+              <article class="lab-spotlight-card lab-spotlight-card--applied" id="lab-panel-1" role="tabpanel" aria-labelledby="lab-tab-1" data-lab-panel="1" inert>
+                <div class="lab-row-head">
+                  <img src="assets/svg/icon-applied-lab-dark.svg" alt="" width="22" height="22">
+                  <span class="lab-row-role">02 &middot; Runs the pipelines</span>
+                </div>
+                <h3 class="lab-spotlight-title" data-kinetic-head>Applied Intelligence Lab</h3>
+                <p class="lab-spotlight-desc">
+                  <strong>Anubis</strong> is the automated mission engine &mdash; gathering global literature, applying Python physics filters, and matching cross-field breakthroughs.
+                </p>
+                <div class="lab-spotlight-systems">
+                  <strong>Internal R&amp;D:</strong> VectorScope Cyber uses neural networks to monitor AI attacks.
+                </div>
+                <div class="lab-row-links">
+                  <a href="applied-intelligence-lab.html" class="explore-link">Applied Intelligence Lab &rarr;</a>
+                </div>
+              </article>
+
+              <article class="lab-spotlight-card lab-spotlight-card--media" id="lab-panel-2" role="tabpanel" aria-labelledby="lab-tab-2" data-lab-panel="2" inert>
+                <div class="lab-row-head">
+                  <img src="assets/svg/icon-media-lab-dark.svg" alt="" width="22" height="22">
+                  <span class="lab-row-role">03 &middot; Shares what we find</span>
+                </div>
+                <h3 class="lab-spotlight-title" data-kinetic-head>Media Lab</h3>
+                <p class="lab-spotlight-desc">
+                  <strong>TekBeacon.org</strong> turns verified mission findings into plain-language video broadcasts and open reports &mdash; published with zero paywall.
+                </p>
+                <div class="lab-spotlight-systems">
+                  <strong>Open Broadcast Network:</strong> Video explainers paired with full physics limits, failure modes, and public patent trails.
+                </div>
+                <div class="lab-row-links">
+                  <a href="media-lab.html" class="explore-link">Media Lab &rarr;</a>
+                  <a href="https://tekbeacon.org" target="_blank" rel="noopener" class="explore-link">TekBeacon.org &nearr;</a>
+                </div>
+              </article>
             </div>
-            <div class="field-group">
-              <label class="field-label" for="contact-email">Your Email</label>
-              <input class="arch-input" type="email" id="contact-email" name="email" placeholder="Your Email" required>
+
+            <div class="labs-visual-col" id="labs-visual-col">
+              <canvas id="labs-3d-canvas" class="labs-3d-canvas" aria-label="Interactive 3D animations showcasing Spatial Intelligence Lab orbital Earth scanning, Applied Intelligence Lab multi-layer neural network pipeline, and Media Lab TekBeacon video broadcast player"></canvas>
+
+              <div class="labs-telemetry" aria-hidden="true">
+                <span id="labs-telemetry">01 / 03 &middot; SPATIAL LAB &middot; SATALYTICS &middot; ORBITARIUM &middot; ATLAS</span>
+                <span class="labs-telemetry-hint">Scroll or select lab</span>
+              </div>
             </div>
-            <div class="field-group">
-              <label class="field-label" for="contact-message">Your Message</label>
-              <textarea class="arch-textarea" id="contact-message" name="message" rows="4" placeholder="Your Message" required></textarea>
-            </div>
-            <div class="form-submit-center">
-              <button type="submit" class="btn-solid">Send Message &nearr;</button>
-            </div>
-          </form>
-          <p class="form-feedback form-feedback--ok" data-form-ok hidden>Message sent! We&rsquo;ll be in touch.</p>
-          <p class="form-feedback form-feedback--err" data-form-err hidden>Something went wrong. Please try again.</p>
+          </div>
+        </div>
+
+        <div class="labs-progress-bar" aria-hidden="true">
+          <div class="labs-progress-fill" id="labs-progress-fill"></div>
         </div>
       </div>
     </section>
+
+    <!-- ======================================================================
+         ACT 06 — JUMPABLE 3-STEP OBSIDIAN CREW & CONTACT STAGE + SINGULARITY CREST
+         ====================================================================== -->
+    <section class="crew-act band-obsidian cinema-act cinema-act--crew" id="crew" data-act="6" data-theme="dark" aria-label="Crew and Contact">
+      <div class="crew-sticky-track" id="crew-sticky-track">
+        <div class="crew-stage" id="crew-stage">
+          <canvas class="act-ambient-canvas" data-ambient-mode="obsidian" data-ambient-act="6" aria-hidden="true"></canvas>
+          <div class="container crew-stage-inner">
+            <div class="crew-topbar">
+              <div class="crew-topbar-head">
+                <div class="band-kicker band-kicker--dark">05 &middot; Crew &amp; Contact</div>
+                <h2 class="crew-act-title" data-kinetic-head>Join the specialist crew &mdash; or partner on a mission.</h2>
+              </div>
+              <div class="crew-rail" role="tablist" aria-label="Select Crew and Contact view">
+                <button type="button" class="crew-rail-btn is-active" id="crew-tab-0" aria-controls="crew-panel-0" data-crew-btn="0" role="tab" aria-selected="true" tabindex="0">01 Founder</button>
+                <button type="button" class="crew-rail-btn" id="crew-tab-1" aria-controls="crew-panel-1" data-crew-btn="1" role="tab" aria-selected="false" tabindex="-1">02 Vetting</button>
+                <button type="button" class="crew-rail-btn" id="crew-tab-2" aria-controls="crew-panel-2" data-crew-btn="2" role="tab" aria-selected="false" tabindex="-1">03 Direct Inquiry</button>
+              </div>
+            </div>
+
+            <div class="crew-spotlight-grid">
+              <div class="crew-spotlight-stage">
+                <article class="crew-spotlight-card founder-summary-card is-active" id="crew-panel-0" role="tabpanel" aria-labelledby="crew-tab-0" data-crew-panel="0">
+                  <div class="founder-summary-head">
+                    <div>
+                      <div class="mini-label">Founder &amp; Chief Systems Architect</div>
+                      <h3 class="founder-summary-name" data-kinetic-head>Herb Chiposi</h3>
+                    </div>
+                    <span class="founder-since">Active since 2019</span>
+                  </div>
+                  <blockquote class="founder-summary-quote" id="founder-quote-text">
+                    &ldquo;This is the most exciting time in human history to be a builder. N2L is my attempt to prove it.&rdquo;
+                  </blockquote>
+                  <p class="founder-summary-bio">
+                    Herb has built with neural networks since 2019. He started Neural Net Labs to hunt down real answers that keep getting stranded between separate fields and buried in expired patents.
+                  </p>
+                  <div class="crew-card-actions">
+                    <a href="about.html" class="explore-link">Read the Founder&rsquo;s Note &rarr;</a>
+                    <button type="button" class="crew-jump-link" data-crew-jump="2">Direct Inquiry &rarr;</button>
+                  </div>
+                </article>
+
+                <article class="crew-spotlight-card vetting-rules-card" id="crew-panel-1" role="tabpanel" aria-labelledby="crew-tab-1" data-crew-panel="1" inert>
+                  <div class="crew-panel-meta">
+                    <span class="mini-label">Specialist Protocol</span>
+                    <span class="founder-since">3 Blinded Gates</span>
+                  </div>
+                  <h3 class="vetting-heading" data-kinetic-head>How we work with outside specialists</h3>
+                  <ol class="vetting-list">
+                    <li>
+                      <span class="vetting-num">01</span>
+                      <div>
+                        <strong>Invitation or application only.</strong>
+                        <p>No public job boards or open bounty sheets. Specialists are selected directly for specific mission bottlenecks.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="vetting-num">02</span>
+                      <div>
+                        <strong>Prove it&rsquo;s you (Anti-AI vetting).</strong>
+                        <p>Every applicant solves a short diagnostic containing a subtle physics trap that copy-pasted chatbot answers get wrong.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="vetting-num">03</span>
+                      <div>
+                        <strong>Blinded tasks (IP protection).</strong>
+                        <p>No outside reviewer ever sees a full formula. Each specialist tests one isolated piece &mdash; like seal wear, heat stability, or cost &mdash; so core discoveries stay protected.</p>
+                      </div>
+                    </li>
+                  </ol>
+                  <div class="crew-card-actions">
+                    <button type="button" class="crew-jump-link" data-crew-jump="2">Apply or Partner via Direct Inquiry &rarr;</button>
+                  </div>
+                </article>
+
+                <div class="crew-spotlight-card contact-card" id="crew-panel-2" role="tabpanel" aria-labelledby="crew-tab-2" data-crew-panel="2" inert>
+                  <span id="contact" class="anchor-offset" aria-hidden="true"></span>
+                  <span id="explore-crew" class="anchor-offset" aria-hidden="true"></span>
+                  <div class="crew-panel-meta">
+                    <span class="mini-label">Mission Control Channel</span>
+                    <span class="founder-since">Direct Dispatch</span>
+                  </div>
+                  <h3 class="contact-card-title" data-kinetic-head>Direct Inquiry</h3>
+                  <p class="contact-card-sub">
+                    Reach out to partner on a mission, apply for specialist vetting, or contact Neural Net Labs directly.
+                  </p>
+                  <form class="arch-form" id="contact-form" data-ajax-form action="https://formspree.io/f/mvzyaagl" method="POST">
+                    <div class="field-row-2">
+                      <div class="field-group">
+                        <label class="field-label" for="contact-name">Name</label>
+                        <input class="arch-input" type="text" id="contact-name" name="name" placeholder="Full name" required>
+                      </div>
+                      <div class="field-group">
+                        <label class="field-label" for="contact-email">Email</label>
+                        <input class="arch-input" type="email" id="contact-email" name="email" placeholder="Work or personal email" required>
+                      </div>
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="contact-topic">What&rsquo;s this about?</label>
+                      <select class="arch-select" id="contact-topic" name="inquiry_type" required>
+                        <option value="Mission Partnership">Mission Partnership</option>
+                        <option value="Join the Specialist Crew">Join the Specialist Crew</option>
+                        <option value="Direct Inquiry">Direct Inquiry</option>
+                      </select>
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="contact-message">Message</label>
+                      <textarea class="arch-textarea" id="contact-message" name="message" rows="3" placeholder="Tell us about your work or what you are looking for" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-solid btn-full">Send &rarr;</button>
+                  </form>
+                  <p class="form-feedback form-feedback--ok" data-form-ok hidden>Message sent! We&rsquo;ll be in touch.</p>
+                  <p class="form-feedback form-feedback--err" data-form-err hidden>Something went wrong. Please try again.</p>
+                </div>
+              </div>
+
+              <div class="crew-visual-col" id="crew-visual-col">
+                <div class="finale-crest">
+                  <canvas id="finale-ring-canvas" class="finale-ring-canvas" aria-label="Interactive 3D obsidian singularity crest synced to Founder, Specialist Vetting, and Direct Inquiry"></canvas>
+                </div>
+                <div class="crew-telemetry" aria-hidden="true">
+                  <span id="crew-telemetry-text">01 / 03 &middot; FOUNDER &middot; ACTIVE SINCE 2019</span>
+                  <span class="crew-telemetry-hint">Scroll or select view</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="crew-progress-bar" aria-hidden="true">
+            <div class="crew-progress-fill" id="crew-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="site-footer site-footer--obsidian" data-theme="dark">
+        <div class="container footer-inner">
+          <nav class="footer-nav" aria-label="Footer">
+            <a href="#control" class="footer-link">Mission Control</a>
+            <a href="spatial-lab.html" class="footer-link">Spatial Lab</a>
+            <a href="applied-intelligence-lab.html" class="footer-link">Applied Lab</a>
+            <a href="media-lab.html" class="footer-link">Media Lab</a>
+            <a href="about.html" class="footer-link">About</a>
+            <a href="#contact" class="footer-link">Contact</a>
+          </nav>
+          <p class="footer-copy">&copy; 2026 Neural Net Labs &mdash; N2L.dev</p>
+        </div>
+      </footer>
+    </section>
+
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="#mission" class="footer-link">Mission</a>
-        <a href="#labs" class="footer-link">Our Labs</a>
-        <a href="#projects" class="footer-link">Projects</a>
-        <a href="about.html" class="footer-link">About</a>
-        <a href="#contact" class="footer-link">Contact</a>
-      </nav>
-      <p class="footer-copy">&copy; 2026 Neural Net Labs &mdash; N2L.dev &mdash; Frontier Neural Networks</p>
-    </div>
-  </footer>
-
-  <script src="assets/js/n2l-engine.js"></script>
+  <script defer src="assets/js/n2l-mission-stage.js?v=20261218obs4"></script>
 </body>
 </html>

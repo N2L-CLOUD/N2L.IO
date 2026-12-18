@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050608">
   <title>Spatial Intelligence Lab &mdash; N2L.dev</title>
-  <meta name="description" content="N2L's Spatial Intelligence Lab transforms raw satellite, orbital, and spatial data into models, environments, and actionable intelligence.">
+  <meta name="description" content="N2L's Spatial Intelligence Lab tracks satellite feeds, power grids, and data center buildouts to spot physical bottlenecks on Earth, and builds 3D space environments for training future space robots.">
   <link rel="canonical" href="https://n2l.dev/spatial-lab.html">
   <link rel="icon" type="image/svg+xml" href="assets/svg/favicon.svg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261218obs2">
 </head>
 <body>
 
   <header class="site-header" id="site-header">
-    <a href="index.html" class="brand-lockup" aria-label="Neural Net Labs Home">
-      <img src="assets/svg/n2l-mark.svg" alt="N2L" class="brand-mark" width="88" height="32">
+    <a href="index.html#control" class="brand-lockup" aria-label="Neural Net Labs Home">
+      <img src="assets/svg/n2l-mark-light.svg" alt="N2L" class="brand-mark" width="88" height="32">
       <span class="brand-divider" aria-hidden="true"></span>
       <span class="brand-meta">
         <span class="brand-title">Neural Net Labs</span>
@@ -26,113 +27,89 @@
     </a>
 
     <nav class="nav-links" aria-label="Primary">
-      <a href="index.html#labs" class="nav-link is-active">Our Labs</a>
-      <a href="index.html#projects" class="nav-link">Projects</a>
-      <a href="index.html#mission" class="nav-link">Mission</a>
-      <a href="about.html" class="nav-link">About</a>
+      <a href="index.html#control" class="nav-link">Mission Control</a>
+      <a href="index.html#missions" class="nav-link">Missions</a>
+      <a href="index.html#findings" class="nav-link">Findings</a>
+      <a href="index.html#labs" class="nav-link is-active">Labs</a>
+      <a href="index.html#crew" class="nav-link">Crew</a>
     </nav>
 
     <div class="header-actions">
-      <a href="index.html" class="btn-ghost btn-sm header-cta-desktop">&larr; Back Home</a>
-      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">MENU</button>
+      <a href="index.html#contact" class="btn-ghost btn-sm header-cta-desktop">Contact</a>
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
     </div>
   </header>
 
   <div class="mobile-drawer" id="mobile-drawer" hidden>
     <nav class="mobile-drawer-nav" aria-label="Mobile Primary">
-      <a href="index.html" class="mobile-drawer-link">N2L Home <span>01</span></a>
-      <a href="#projects" class="mobile-drawer-link">Lab Projects <span>02</span></a>
-      <a href="media-lab.html" class="mobile-drawer-link">Media Lab <span>03</span></a>
-      <a href="applied-intelligence-lab.html" class="mobile-drawer-link">Applied Intelligence Lab <span>04</span></a>
-      <a href="about.html" class="mobile-drawer-link">About <span>05</span></a>
+      <a href="index.html#control" class="mobile-drawer-link">Mission Control <span>00</span></a>
+      <a href="index.html#pipeline" class="mobile-drawer-link">How It Works <span>01</span></a>
+      <a href="index.html#missions" class="mobile-drawer-link">Missions <span>02</span></a>
+      <a href="index.html#findings" class="mobile-drawer-link">Findings <span>03</span></a>
+      <a href="index.html#labs" class="mobile-drawer-link">Three Labs <span>04</span></a>
+      <a href="index.html#crew" class="mobile-drawer-link">Crew &amp; Contact <span>05</span></a>
     </nav>
-    <a href="index.html#contact" class="btn-solid">Contact →</a>
+    <a href="index.html#contact" class="btn-solid">Contact &rarr;</a>
   </div>
 
   <main>
-    <section class="subpage-hero-centered">
-      <div class="container subpage-hero-inner">
-        <div class="breadcrumb-mono">
-          <img src="assets/svg/icon-spatial-lab.svg" alt="" width="24" height="24">
-          <span>Spatial Intelligence Lab</span>
+    <section class="subpage-hero-editorial">
+      <div class="container subpage-hero-split">
+        <div class="subpage-hero-inner">
+          <div class="breadcrumb-mono">
+            <span class="breadcrumb-dot" aria-hidden="true"></span>
+            <img src="assets/svg/icon-spatial-lab-dark.svg" alt="" width="20" height="20">
+            <span>Spatial Intelligence Lab</span>
+          </div>
+          <h1 class="subpage-title">Watches the physical world.</h1>
+          <p class="subpage-lead">
+            We track satellite feeds, power grids, and data center buildouts to spot real physical bottlenecks on Earth &mdash; and build 3D space environments for training future space robots.
+          </p>
         </div>
-        <h1 class="subpage-title">Mapping The <br><span class="accent">Universe</span></h1>
-        <p class="subpage-lead">
-          Turning satellite, orbital, and environmental data into models, environments, and actionable signals.
-        </p>
-
-        <div class="hero-frame-centered">
-          <img src="assets/img/heroes/spatial-lab.webp" alt="Spatial Intelligence Lab" width="1280" height="720">
-          <span class="hero-frame-caption">N2L &middot; SPATIAL INTELLIGENCE LAB</span>
+        <div class="subpage-hero-visual subpage-3d-stage">
+          <canvas class="subpage-lab-canvas" data-subpage-lab="spatial" aria-label="Interactive 3D orbital Earth globe tracking live satellite feeds, power grid load corridors, and data center heat spikes"></canvas>
         </div>
       </div>
     </section>
 
-    <section class="arch-section" id="projects">
+    <section class="ed-cards-section" id="projects">
       <div class="container">
-        <div class="section-header reveal">
-          <div class="section-index">Projects</div>
-        </div>
+        <div class="ed-cards-list">
+          <a href="satalytics.html" class="ed-card reveal">
+            <div class="ed-card-meta">
+              <span>Spatial Intelligence Lab</span>
+              <span class="status-pill status-pill--active">Active Engine</span>
+            </div>
+            <h2 class="ed-card-title">Satalytics</h2>
+            <p class="ed-card-desc">
+              Tracks satellite feeds, utility power grid queues, and data center buildouts so every mission starts from real physical bottlenecks on Earth.
+            </p>
+            <span class="ed-card-cta">Explore &rarr;</span>
+          </a>
 
-        <div class="cards-stage-3d">
-          <div class="projects-grid">
-            <a href="satalytics.html" class="card-3d card-3d--spatial reveal">
-              <div class="project-media">
-                <img src="assets/img/heroes/satalytics.webp" alt="Satalytics" width="800" height="500" decoding="async">
-              </div>
-              <div class="project-body">
-                <div class="project-meta-row">
-                  <span>Spatial Intelligence</span>
-                  <span class="project-meta-status">In Development</span>
-                </div>
-                <h3 class="project-name">Satalytics</h3>
-                <p class="project-summary">
-                  Transforms raw orbital satellite data into actionable intelligence signals using frontier neural networks.
-                </p>
-                <div class="project-foot">
-                  <span class="project-foot-cta">Explore &rarr;</span>
-                </div>
-              </div>
-            </a>
+          <a href="orbitarium.html" class="ed-card reveal">
+            <div class="ed-card-meta">
+              <span>Spatial Intelligence Lab</span>
+              <span class="status-pill status-pill--rd">Internal R&amp;D</span>
+            </div>
+            <h2 class="ed-card-title">Orbitarium</h2>
+            <p class="ed-card-desc">
+              Real-time 3D solar system built on live NASA orbital data for human exploration and training future space robots.
+            </p>
+            <span class="ed-card-cta">Explore &rarr;</span>
+          </a>
 
-            <a href="orbitarium.html" class="card-3d card-3d--spatial reveal">
-              <div class="project-media">
-                <img src="assets/img/heroes/orbitarium.webp" alt="Orbitarium" width="800" height="500" decoding="async">
-              </div>
-              <div class="project-body">
-                <div class="project-meta-row">
-                  <span>Spatial Intelligence</span>
-                  <span class="project-meta-status">In Development</span>
-                </div>
-                <h3 class="project-name">Orbitarium</h3>
-                <p class="project-summary">
-                  Real-time interactive world model of our solar system, from the Sun out to the Kuiper Belt.
-                </p>
-                <div class="project-foot">
-                  <span class="project-foot-cta">Explore &rarr;</span>
-                </div>
-              </div>
-            </a>
-
-            <a href="atlas.html" class="card-3d card-3d--spatial reveal">
-              <div class="project-media">
-                <img src="assets/img/heroes/atlas-main.webp" alt="ATLAS World Models" width="800" height="500" decoding="async">
-              </div>
-              <div class="project-body">
-                <div class="project-meta-row">
-                  <span>Spatial Intelligence</span>
-                  <span class="project-meta-status">In Development</span>
-                </div>
-                <h3 class="project-name">ATLAS World Models</h3>
-                <p class="project-summary">
-                  From orbital systems to deep-space phenomena, N2L is building interactive world models for exploration and spatial understanding.
-                </p>
-                <div class="project-foot">
-                  <span class="project-foot-cta">Explore &rarr;</span>
-                </div>
-              </div>
-            </a>
-          </div>
+          <a href="atlas.html" class="ed-card reveal">
+            <div class="ed-card-meta">
+              <span>Spatial Intelligence Lab</span>
+              <span class="status-pill status-pill--rd">Internal R&amp;D</span>
+            </div>
+            <h2 class="ed-card-title">ATLAS World Models</h2>
+            <p class="ed-card-desc">
+              Simulation framework generating physically grounded 3D space environments, from planetary orbits to deep-space events, for training future space robots.
+            </p>
+            <span class="ed-card-cta">Explore &rarr;</span>
+          </a>
         </div>
       </div>
     </section>
@@ -141,16 +118,17 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <nav class="footer-nav" aria-label="Footer">
-        <a href="index.html#labs" class="footer-link">Our Labs</a>
-        <a href="index.html#projects" class="footer-link">Projects</a>
-        <a href="index.html#mission" class="footer-link">Mission</a>
+        <a href="index.html#control" class="footer-link">Mission Control</a>
+        <a href="spatial-lab.html" class="footer-link">Spatial Lab</a>
+        <a href="applied-intelligence-lab.html" class="footer-link">Applied Lab</a>
+        <a href="media-lab.html" class="footer-link">Media Lab</a>
         <a href="about.html" class="footer-link">About</a>
         <a href="index.html#contact" class="footer-link">Contact</a>
       </nav>
-      <p class="footer-copy">&copy; 2026 Neural Net Labs &mdash; N2L.dev &mdash; Frontier Neural Networks</p>
+      <p class="footer-copy">&copy; 2026 Neural Net Labs &mdash; N2L.dev</p>
     </div>
   </footer>
 
-  <script src="assets/js/n2l-engine.js"></script>
+  <script src="assets/js/n2l-engine.js?v=20261218obs2"></script>
 </body>
 </html>

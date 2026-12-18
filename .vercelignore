@@ -1,0 +1,11 @@
+blender/
+Upscaled Website Images/
+*.blend
+*.blend1
+assets/3d/
+assets/js/n2l-chambers.js
+assets/js/vendor/
+assets/video/
+assets/img/labs/
+assets/img/missions/
+DESIGN.md

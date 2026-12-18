@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050608">
   <title>ATLAS World Models &mdash; N2L.dev</title>
-  <meta name="description" content="ATLAS World Models &mdash; N2L's interactive world modeling platform that renders complex environments and systems into navigable spatial simulations powered by frontier neural networks.">
+  <meta name="description" content="Simulation framework generating physically grounded 3D space environments — from planetary orbits to deep-space phenomena — for training future space robots.">
   <link rel="canonical" href="https://n2l.dev/atlas.html">
   <link rel="icon" type="image/svg+xml" href="assets/svg/favicon.svg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261218obs2">
 </head>
 <body>
 
   <header class="site-header" id="site-header">
-    <a href="index.html" class="brand-lockup" aria-label="Neural Net Labs Home">
-      <img src="assets/svg/n2l-mark.svg" alt="N2L" class="brand-mark" width="88" height="32">
+    <a href="index.html#control" class="brand-lockup" aria-label="Neural Net Labs Home">
+      <img src="assets/svg/n2l-mark-light.svg" alt="N2L" class="brand-mark" width="88" height="32">
       <span class="brand-divider" aria-hidden="true"></span>
       <span class="brand-meta">
         <span class="brand-title">Spatial Intelligence Lab</span>
@@ -26,121 +27,68 @@
     </a>
 
     <nav class="nav-links" aria-label="Primary">
-      <a href="index.html#labs" class="nav-link">Our Labs</a>
-      <a href="index.html#projects" class="nav-link">Projects</a>
-      <a href="#launch" class="nav-link">Launch</a>
-      <a href="#models" class="nav-link">World Models</a>
+      <a href="index.html#control" class="nav-link">Mission Control</a>
+      <a href="index.html#missions" class="nav-link">Missions</a>
+      <a href="index.html#findings" class="nav-link">Findings</a>
+      <a href="index.html#labs" class="nav-link is-active">Labs</a>
+      <a href="index.html#crew" class="nav-link">Crew</a>
     </nav>
 
     <div class="header-actions">
-      <a href="spatial-lab.html" class="btn-ghost btn-sm header-cta-desktop">&larr; Back to Lab</a>
-      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">MENU</button>
+      <a href="index.html#contact" class="btn-ghost btn-sm header-cta-desktop">Contact</a>
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
     </div>
   </header>
 
   <div class="mobile-drawer" id="mobile-drawer" hidden>
     <nav class="mobile-drawer-nav" aria-label="Mobile Primary">
-      <a href="index.html" class="mobile-drawer-link">N2L Home <span>01</span></a>
-      <a href="spatial-lab.html" class="mobile-drawer-link">Spatial Intelligence Lab <span>02</span></a>
-      <a href="#launch" class="mobile-drawer-link">Launch Countdown <span>03</span></a>
-      <a href="#models" class="mobile-drawer-link">World Models <span>04</span></a>
-      <a href="#overview" class="mobile-drawer-link">Overview <span>05</span></a>
+      <a href="index.html#control" class="mobile-drawer-link">Mission Control <span>00</span></a>
+      <a href="index.html#pipeline" class="mobile-drawer-link">How It Works <span>01</span></a>
+      <a href="index.html#missions" class="mobile-drawer-link">Missions <span>02</span></a>
+      <a href="index.html#findings" class="mobile-drawer-link">Findings <span>03</span></a>
+      <a href="index.html#labs" class="mobile-drawer-link">Three Labs <span>04</span></a>
+      <a href="index.html#crew" class="mobile-drawer-link">Crew &amp; Contact <span>05</span></a>
     </nav>
-    <a href="#launch" class="btn-solid">Join the Waitlist →</a>
+    <a href="index.html#contact" class="btn-solid">Contact &rarr;</a>
   </div>
 
   <main>
-    <section class="subpage-hero-centered">
+    <section class="subpage-hero-editorial">
       <div class="container subpage-hero-inner">
-        <div class="breadcrumb-mono">Spatial Intelligence Lab</div>
-        <h1 class="subpage-title"><span class="accent">ATLAS World Models</span></h1>
-        <p class="subpage-lead">
-          From orbital systems to deep-space phenomena, N2L is building interactive world models for exploration and spatial understanding.
-        </p>
-
-        <div class="subpage-actions">
-          <a href="#launch" class="btn-solid">Join the Waitlist &darr;</a>
-          <a href="#models" class="btn-ghost">Explore Models &rarr;</a>
+        <div class="breadcrumb-mono">
+          <span class="breadcrumb-dot" aria-hidden="true"></span>
+          <span>Spatial Intelligence Lab &middot; Internal R&amp;D</span>
         </div>
-
-        <div class="hero-frame-centered">
-          <img src="assets/img/heroes/atlas-main.webp" alt="ATLAS World Models" width="1280" height="720">
-          <span class="hero-frame-caption">ATLAS WORLD MODELS</span>
+        <h1 class="subpage-title">ATLAS World Models</h1>
+        <p class="subpage-lead">
+          Simulation framework generating physically grounded 3D space environments &mdash; from planetary orbits to deep-space phenomena &mdash; for training future space robots.
+        </p>
+        <div class="subpage-actions">
+          <a href="spatial-lab.html" class="btn-ghost btn-sm">&larr; Spatial Intelligence Lab</a>
         </div>
       </div>
     </section>
 
-    <section class="telemetry-launch-band" id="launch">
-      <div class="container telemetry-launch-centered">
-        <div style="width: 100%;">
-          <div class="countdown-label-row">Launching In</div>
-          <div class="countdown-ledger" data-countdown-target="2026-12-27T16:05:00-05:00" data-countdown-hours="720">
-            <div class="countdown-cell"><span class="countdown-num" id="cd-days">30</span><span class="countdown-unit-label">Days</span></div>
-            <div class="countdown-cell"><span class="countdown-num" id="cd-hours">00</span><span class="countdown-unit-label">Hrs</span></div>
-            <div class="countdown-cell"><span class="countdown-num" id="cd-mins">00</span><span class="countdown-unit-label">Mins</span></div>
-            <div class="countdown-cell"><span class="countdown-num" id="cd-secs">00</span><span class="countdown-unit-label">Secs</span></div>
+    <section class="engine-status-band" id="status">
+      <div class="container engine-status-centered">
+        <div class="engine-status-card">
+          <div class="engine-status-head">
+            <span class="status-pill status-pill--rd">Internal R&amp;D</span>
+            <span class="engine-status-route">Simulation Framework &middot; Spatial Intelligence Lab</span>
           </div>
         </div>
 
         <div class="waitlist-panel">
           <p class="waitlist-copy">
-            Be among the first to explore N2L&rsquo;s interactive world modeling platform when it opens.
+            ATLAS World Models is in internal R&amp;D inside the Spatial Intelligence Lab. Leave your email for release updates.
           </p>
           <form class="waitlist-inline-form" data-ajax-form action="https://formspree.io/f/mdajggao" method="POST">
             <input type="hidden" name="project" value="ATLAS World Models">
             <input class="arch-input" type="email" name="email" placeholder="Enter your email" required>
-            <button type="submit" class="btn-solid">Join the Waitlist &nearr;</button>
+            <button type="submit" class="btn-solid">Request Updates &nearr;</button>
           </form>
           <p class="form-feedback form-feedback--ok" data-form-ok hidden>You&rsquo;re on the list! We&rsquo;ll be in touch.</p>
           <p class="form-feedback form-feedback--err" data-form-err hidden>Something went wrong. Please try again.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="arch-section" id="models" style="padding-bottom: 48px;">
-      <div class="container">
-        <div class="section-header reveal" style="margin-bottom: 36px;">
-          <div class="section-index">World Models</div>
-          <div class="section-heading-group">
-            <h2 class="section-title">Interactive Environments Across Scale</h2>
-          </div>
-        </div>
-
-        <div class="atlas-drift-stage">
-          <div class="atlas-drift-grid">
-            <div class="drift-col drift-col--fast">
-              <div class="drift-item"><img src="assets/img/atlas/asteroid-belts.webp" alt="Asteroid Belts" width="440" height="190" decoding="async"><div class="drift-item-bar"><strong>Asteroid Belts</strong><span>01</span></div></div>
-              <div class="drift-item"><img src="assets/img/atlas/gamma-ray-bursts.webp" alt="Gamma-Ray Bursts" width="440" height="190" decoding="async"><div class="drift-item-bar"><strong>Gamma-Ray Bursts</strong><span>05</span></div></div>
-              <div class="drift-item"><img src="assets/img/atlas/moons.webp" alt="Moons" width="440" height="190" decoding="async"><div class="drift-item-bar"><strong>Moons</strong><span>07</span></div></div>
-              <div class="drift-item"><img src="assets/img/atlas/star-systems.webp" alt="Star Systems" width="440" height="190" decoding="async"><div class="drift-item-bar"><strong>Star Systems</strong><span>09</span></div></div>
-              <div class="drift-item" aria-hidden="true"><img src="assets/img/atlas/asteroid-belts.webp" alt="" width="440" height="190" decoding="async"><div class="drift-item-bar"><strong>Asteroid Belts</strong><span>01</span></div></div>
-              <div class="drift-item" aria-hidden="true"><img src="assets/img/atlas/gamma-ray-bursts.webp" alt="" width="440" height="190" decoding="async"><div class="drift-item-bar"><strong>Gamma-Ray Bursts</strong><span>05</span></div></div>
-              <div class="drift-item" aria-hidden="true"><img src="assets/img/atlas/moons.webp" alt="" width="440" height="190" decoding="async"><div class="drift-item-bar"><strong>Moons</strong><span>07</span></div></div>
-              <div class="drift-item" aria-hidden="true"><img src="assets/img/atlas/star-systems.webp" alt="" width="440" height="190" decoding="async"><div class="drift-item-bar"><strong>Star Systems</strong><span>09</span></div></div>
-            </div>
-
-            <div class="drift-col drift-col--med">
-              <div class="drift-item"><img src="assets/img/atlas/cosmic-phenomena.webp" alt="Cosmic Phenomena" width="440" height="190" decoding="async"><div class="drift-item-bar"><strong>Cosmic Phenomena</strong><span>02</span></div></div>
-              <div class="drift-item"><img src="assets/img/atlas/kilonovae.webp" alt="Kilonovae" width="440" height="190" decoding="async"><div class="drift-item-bar"><strong>Kilonovae</strong><span>06</span></div></div>
-              <div class="drift-item"><img src="assets/img/atlas/nebulae.webp" alt="Nebulae" width="440" height="190" decoding="async"><div class="drift-item-bar"><strong>Nebulae</strong><span>08</span></div></div>
-              <div class="drift-item"><img src="assets/img/atlas/supernovae.webp" alt="Supernovae" width="440" height="190" decoding="async"><div class="drift-item-bar"><strong>Supernovae</strong><span>10</span></div></div>
-              <div class="drift-item" aria-hidden="true"><img src="assets/img/atlas/cosmic-phenomena.webp" alt="" width="440" height="190" decoding="async"><div class="drift-item-bar"><strong>Cosmic Phenomena</strong><span>02</span></div></div>
-              <div class="drift-item" aria-hidden="true"><img src="assets/img/atlas/kilonovae.webp" alt="" width="440" height="190" decoding="async"><div class="drift-item-bar"><strong>Kilonovae</strong><span>06</span></div></div>
-              <div class="drift-item" aria-hidden="true"><img src="assets/img/atlas/nebulae.webp" alt="" width="440" height="190" decoding="async"><div class="drift-item-bar"><strong>Nebulae</strong><span>08</span></div></div>
-              <div class="drift-item" aria-hidden="true"><img src="assets/img/atlas/supernovae.webp" alt="" width="440" height="190" decoding="async"><div class="drift-item-bar"><strong>Supernovae</strong><span>10</span></div></div>
-            </div>
-
-            <div class="drift-col drift-col--slow">
-              <div class="drift-item"><img src="assets/img/atlas/fast-radio-bursts.webp" alt="Fast Radio Bursts" width="440" height="190" decoding="async"><div class="drift-item-bar"><strong>Fast Radio Bursts</strong><span>03</span></div></div>
-              <div class="drift-item"><img src="assets/img/atlas/galaxies.webp" alt="Galaxies" width="440" height="190" decoding="async"><div class="drift-item-bar"><strong>Galaxies</strong><span>04</span></div></div>
-              <div class="drift-item"><img src="assets/img/atlas/tidal-disruption-events.webp" alt="Tidal Disruption Events" width="440" height="190" decoding="async"><div class="drift-item-bar"><strong>Tidal Disruption Events</strong><span>11</span></div></div>
-              <div class="drift-item"><img src="assets/img/atlas/xray-transients.webp" alt="X-Ray Transients" width="440" height="190" decoding="async"><div class="drift-item-bar"><strong>X-Ray Transients</strong><span>12</span></div></div>
-              <div class="drift-item" aria-hidden="true"><img src="assets/img/atlas/fast-radio-bursts.webp" alt="" width="440" height="190" decoding="async"><div class="drift-item-bar"><strong>Fast Radio Bursts</strong><span>03</span></div></div>
-              <div class="drift-item" aria-hidden="true"><img src="assets/img/atlas/galaxies.webp" alt="" width="440" height="190" decoding="async"><div class="drift-item-bar"><strong>Galaxies</strong><span>04</span></div></div>
-              <div class="drift-item" aria-hidden="true"><img src="assets/img/atlas/tidal-disruption-events.webp" alt="" width="440" height="190" decoding="async"><div class="drift-item-bar"><strong>Tidal Disruption Events</strong><span>11</span></div></div>
-              <div class="drift-item" aria-hidden="true"><img src="assets/img/atlas/xray-transients.webp" alt="" width="440" height="190" decoding="async"><div class="drift-item-bar"><strong>X-Ray Transients</strong><span>12</span></div></div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -150,16 +98,16 @@
         <div class="section-header reveal">
           <div class="section-index">Project Overview</div>
           <div class="section-heading-group">
-            <h2 class="section-title">A Growing Atlas of the Observable Universe</h2>
+            <h2 class="section-title">Physical World Models Across Cosmic Scale</h2>
           </div>
         </div>
 
-        <div class="prose-centered reveal">
+        <div class="prose-editorial reveal">
           <p>
-            ATLAS is the spatial engine behind N2L&rsquo;s interactive world models &mdash; a unified framework for building data-driven physical environments from planetary surfaces to deep-space phenomena. Because the future of space travel is robotics, autonomous systems need accurate world models to train on long before deployment.
+            ATLAS is the simulation engine behind N2L&rsquo;s interactive world models &mdash; a unified framework for rendering data-driven physical environments from planetary surfaces to deep-space phenomena. Because the future of space travel belongs to robotics, autonomous systems require physically accurate world models to train on long before deployment.
           </p>
           <p>
-            <a href="orbitarium.html" style="color: var(--cyan); border-bottom: 1px solid rgba(79,209,255,0.4);">Orbitarium</a> is the first world model built on ATLAS. Upcoming models expand across orbital mechanics, atmospheric dynamics, and deep-space structures &mdash; creating the simulation infrastructure required for both spatial understanding and autonomous space robotics.
+            <a href="orbitarium.html">Orbitarium</a> is the first world model built on ATLAS. Subsequent environments extend across orbital mechanics, planetary atmospheres, and extreme astrophysical events &mdash; building the simulation infrastructure needed for both spatial understanding and autonomous robotics.
           </p>
         </div>
       </div>
@@ -169,16 +117,17 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <nav class="footer-nav" aria-label="Footer">
-        <a href="index.html#labs" class="footer-link">Our Labs</a>
-        <a href="index.html#projects" class="footer-link">Projects</a>
-        <a href="index.html#mission" class="footer-link">Mission</a>
+        <a href="index.html#control" class="footer-link">Mission Control</a>
+        <a href="spatial-lab.html" class="footer-link">Spatial Lab</a>
+        <a href="applied-intelligence-lab.html" class="footer-link">Applied Lab</a>
+        <a href="media-lab.html" class="footer-link">Media Lab</a>
         <a href="about.html" class="footer-link">About</a>
         <a href="index.html#contact" class="footer-link">Contact</a>
       </nav>
-      <p class="footer-copy">&copy; 2026 Neural Net Labs &mdash; N2L.dev &mdash; Frontier Neural Networks</p>
+      <p class="footer-copy">&copy; 2026 Neural Net Labs &mdash; N2L.dev</p>
     </div>
   </footer>
 
-  <script src="assets/js/n2l-engine.js"></script>
+  <script src="assets/js/n2l-engine.js?v=20261218obs2"></script>
 </body>
 </html>

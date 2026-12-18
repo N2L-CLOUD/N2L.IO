@@ -1,0 +1,21 @@
+# Local / Vercel CLI state
+.vercel/
+
+# Blender scratch & GLB room experiments (not used in production)
+blender/
+*.blend
+*.blend1
+
+# Unreferenced draft assets
+assets/3d/
+assets/js/n2l-chambers.js
+assets/js/vendor/
+assets/video/
+assets/img/labs/
+assets/img/missions/
+
+# Python / OS artifacts
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
