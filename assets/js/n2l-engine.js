@@ -2199,19 +2199,64 @@
     /* =====================================================================
        APPLIED 02 — VECTORSCOPE CYBER: 3D Threat-Vector Radar & Neural Shield
        ===================================================================== */
+    // Deterministic 12-vertex Geodesic Icosahedron for VectorScope AI Defense Perimeter
+    var vectorScopeMesh = (function () {
+      var phi = (1 + Math.sqrt(5)) / 2;
+      var rawV = [
+        [-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0],
+        [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi],
+        [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1]
+      ];
+      var verts = rawV.map(function (v) {
+        var len = Math.hypot(v[0], v[1], v[2]) || 1;
+        return { x: v[0] / len, y: v[1] / len, z: v[2] / len };
+      });
+      var edges = [];
+      for (var i = 0; i < verts.length; i += 1) {
+        for (var j = i + 1; j < verts.length; j += 1) {
+          var d = Math.hypot(verts[i].x - verts[j].x, verts[i].y - verts[j].y, verts[i].z - verts[j].z);
+          if (d < 1.15) edges.push([i, j]);
+        }
+      }
+      var faces = [
+        [0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11],
+        [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8],
+        [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9],
+        [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]
+      ];
+      return { verts: verts, edges: edges, faces: faces };
+    })();
+
+    // Deterministic curved adversarial attack vectors + verified clean telemetry streams
+    var vectorScopeAttacks = [
+      { az: 2.68, el: 0.28, curve: 0.34, speed: 0.36, phase: 0.05, tag: 'PROMPT INJECTION' },
+      { az: 3.45, el: -0.18, curve: -0.30, speed: 0.31, phase: 0.38, tag: 'MODEL EXTRACTION' },
+      { az: 0.42, el: 0.32, curve: 0.28, speed: 0.34, phase: 0.64, tag: 'DRIFT ANOMALY' },
+      { az: 5.55, el: 0.22, curve: -0.32, speed: 0.29, phase: 0.22, tag: 'TOOL HIJACK' },
+      { az: 1.92, el: -0.26, curve: 0.26, speed: 0.33, phase: 0.80, tag: 'BOUNDARY PROBE' },
+      { az: 4.55, el: 0.34, curve: -0.28, speed: 0.38, phase: 0.50, tag: 'WEIGHT EXFIL' }
+    ];
+    var vectorScopeClean = [
+      { az: 0.95, el: 0.14, curve: 0.18, speed: 0.34, phase: 0.12 },
+      { az: 2.25, el: -0.10, curve: -0.16, speed: 0.29, phase: 0.48 },
+      { az: 4.10, el: 0.16, curve: 0.15, speed: 0.32, phase: 0.74 },
+      { az: 5.15, el: -0.14, curve: -0.18, speed: 0.36, phase: 0.91 }
+    ];
+
     var renderVectorScope = function (w, baseScale, cx, cy) {
       var compact = cw < 480 || ch < 210;
-      var sc = baseScale * (compact ? 1.06 : 1.0) * lerp(0.90, 1.0, w);
-      var yaw = 0.32 + simT * 0.12 + mouseX * 0.18;
-      var pitch = 0.38 - mouseY * 0.10;
-      var rShield = 0.56;
+      var sc = baseScale * (compact ? 1.00 : 1.06) * lerp(0.90, 1.0, w);
+      var yaw = 0.26 + Math.sin(simT * 0.14) * 0.16 + mouseX * 0.20;
+      var pitch = 0.44 - mouseY * 0.10;
+      var rShield = 0.66;
+      var pOrig = project(0, 0, 0, yaw, pitch, sc, cx, cy);
 
-      // Outer 3D embedding-space telemetry rings (r = 0.92, 1.20) + rotating radar sweep cone
-      [0.92, 1.20].forEach(function (rad, rIdx) {
-        ctx.save();
-        ctx.globalAlpha = w * (rIdx === 0 ? 0.38 : 0.24);
-        ctx.strokeStyle = rIdx === 0 ? '#FFB547' : '#94A3B8';
-        ctx.lineWidth = rIdx === 0 ? 1.1 : 0.85;
+      // 1. Calibrated 3D Polar Attack-Surface Scope Grid (3 range rings + 36 ticks + crosshairs)
+      ctx.save();
+      [0.68, 1.04, 1.40].forEach(function (rad, rIdx) {
+        ctx.globalAlpha = w * (rIdx === 1 ? 0.46 : rIdx === 2 ? 0.34 : 0.26);
+        ctx.strokeStyle = rIdx === 1 ? '#FFB547' : rIdx === 2 ? '#4FD1FF' : '#94A3B8';
+        ctx.lineWidth = rIdx === 1 ? 1.2 : 0.9;
         ctx.beginPath();
         for (var s = 0; s <= 64; s += 1) {
           var a = (s / 64) * Math.PI * 2;
@@ -2220,173 +2265,471 @@
           else ctx.lineTo(pt.sx, pt.sy);
         }
         ctx.stroke();
-        ctx.restore();
+      });
+      // Outer degree ticks & polar crosshairs
+      ctx.strokeStyle = '#FFB547';
+      for (var tk = 0; tk < 36; tk += 1) {
+        var ta = (tk / 36) * Math.PI * 2;
+        var isMaj = tk % 9 === 0;
+        var pIn = project(Math.cos(ta) * (isMaj ? 1.30 : 1.35), 0, Math.sin(ta) * (isMaj ? 1.30 : 1.35), yaw, pitch, sc, cx, cy);
+        var pOut = project(Math.cos(ta) * 1.40, 0, Math.sin(ta) * 1.40, yaw, pitch, sc, cx, cy);
+        ctx.globalAlpha = w * (isMaj ? 0.52 : 0.20);
+        ctx.lineWidth = isMaj ? 1.1 : 0.7;
+        ctx.beginPath();
+        ctx.moveTo(pIn.sx, pIn.sy);
+        ctx.lineTo(pOut.sx, pOut.sy);
+        ctx.stroke();
+      }
+      [0, Math.PI * 0.5].forEach(function (axA) {
+        var pA = project(Math.cos(axA) * 1.42, 0, Math.sin(axA) * 1.42, yaw, pitch, sc, cx, cy);
+        var pB = project(-Math.cos(axA) * 1.42, 0, -Math.sin(axA) * 1.42, yaw, pitch, sc, cx, cy);
+        ctx.globalAlpha = w * 0.14;
+        ctx.strokeStyle = '#94A3B8';
+        ctx.lineWidth = 0.75;
+        ctx.beginPath();
+        ctx.moveTo(pA.sx, pA.sy);
+        ctx.lineTo(pB.sx, pB.sy);
+        ctx.stroke();
       });
 
-      // Rotating 3D volumetric threat-detection radar sweep sector
-      var sweepAng = simT * 0.85;
-      var pOrig = project(0, 0, 0, yaw, pitch, sc, cx, cy);
-      var pSwA = project(Math.cos(sweepAng) * 1.20, 0, Math.sin(sweepAng) * 1.20, yaw, pitch, sc, cx, cy);
-      var pSwB = project(Math.cos(sweepAng - 0.42) * 1.20, 0, Math.sin(sweepAng - 0.42) * 1.20, yaw, pitch, sc, cx, cy);
-      ctx.save();
-      ctx.globalAlpha = w * 0.22;
-      ctx.fillStyle = '#FFB547';
+      // 2. Smooth 14-Slice Curved Volumetric Radar Sweep Fan (zero flat Dorito triangle!)
+      var sweepAng = simT * 0.92;
+      var sweepSpan = 0.68;
+      var slices = 14;
+      for (var sl = 0; sl < slices; sl += 1) {
+        var f0 = sl / slices;
+        var f1 = (sl + 1) / slices;
+        var ang0 = sweepAng - f0 * sweepSpan;
+        var ang1 = sweepAng - f1 * sweepSpan;
+        var qA = project(Math.cos(ang0) * 1.40, 0, Math.sin(ang0) * 1.40, yaw, pitch, sc, cx, cy);
+        var qB = project(Math.cos(ang1) * 1.40, 0, Math.sin(ang1) * 1.40, yaw, pitch, sc, cx, cy);
+        var sliceAlpha = Math.pow(1 - f0, 1.85) * 0.24;
+        ctx.globalAlpha = w * sliceAlpha;
+        ctx.fillStyle = '#FFB547';
+        ctx.beginPath();
+        ctx.moveTo(pOrig.sx, pOrig.sy);
+        ctx.lineTo(qA.sx, qA.sy);
+        ctx.lineTo(qB.sx, qB.sy);
+        ctx.closePath();
+        ctx.fill();
+      }
+      var pLead = project(Math.cos(sweepAng) * 1.40, 0, Math.sin(sweepAng) * 1.40, yaw, pitch, sc, cx, cy);
+      ctx.globalAlpha = w * 0.85;
+      ctx.strokeStyle = '#FDE68A';
+      ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(pOrig.sx, pOrig.sy);
-      ctx.lineTo(pSwA.sx, pSwA.sy);
-      ctx.lineTo(pSwB.sx, pSwB.sy);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.globalAlpha = w * 0.78;
-      ctx.strokeStyle = '#FFB547';
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(pOrig.sx, pOrig.sy);
-      ctx.lineTo(pSwA.sx, pSwA.sy);
+      ctx.lineTo(pLead.sx, pLead.sy);
       ctx.stroke();
       ctx.restore();
 
-      // Back half of 3D Geodesic Neural Shield Sphere
-      var drawShieldHalf = function (frontHalf) {
-        ctx.save();
-        // 6 Longitude ribs + 3 Latitude rings
-        for (var m = 0; m < 6; m += 1) {
-          var mLon = (m / 6) * Math.PI * 2;
-          ctx.strokeStyle = frontHalf ? 'rgba(79, 209, 255, 0.38)' : 'rgba(79, 209, 255, 0.10)';
-          ctx.lineWidth = frontHalf ? 1.0 : 0.7;
-          ctx.globalAlpha = w;
-          ctx.beginPath();
-          var pen = false;
-          for (var s = 0; s <= 36; s += 1) {
-            var lat = -Math.PI * 0.5 + (s / 36) * Math.PI;
-            var cl = Math.cos(lat), sl = Math.sin(lat);
-            var pt = project(rShield * cl * Math.cos(mLon), rShield * sl, rShield * cl * Math.sin(mLon), yaw, pitch, sc, cx, cy);
-            var ok = frontHalf ? pt.z >= 0 : pt.z < 0;
-            if (ok) {
-              if (!pen) { ctx.moveTo(pt.sx, pt.sy); pen = true; }
-              else ctx.lineTo(pt.sx, pt.sy);
-            } else pen = false;
-          }
-          ctx.stroke();
+      // 3. Compute Active Adversarial Attack Impact Energy per Geodesic Vertex
+      var spinMesh = simT * 0.16;
+      var cosS = Math.cos(spinMesh), sinS = Math.sin(spinMesh);
+      var shieldVerts = vectorScopeMesh.verts.map(function (v) {
+        var rx = v.x * cosS - v.z * sinS;
+        var rz = v.x * sinS + v.z * cosS;
+        var p3 = { x: rx * rShield, y: v.y * rShield, z: rz * rShield };
+        return { p3: p3, pr: project(p3.x, p3.y, p3.z, yaw, pitch, sc, cx, cy), alert: 0 };
+      });
+
+      var activeImpacts = [];
+      var maxSpike = 0;
+      var strongestImpact = null;
+      vectorScopeAttacks.forEach(function (av, aIdx) {
+        var u = (simT * av.speed + av.phase) % 1;
+        var ce = Math.cos(av.el), se = Math.sin(av.el);
+        var dx = ce * Math.cos(av.az), dy = se, dz = ce * Math.sin(av.az);
+        var impact3 = { x: dx * rShield, y: dy * rShield, z: dz * rShield };
+        var isImpacting = u >= 0.56;
+        var kImp = isImpacting ? (u - 0.56) / 0.44 : 0;
+        var impEnergy = isImpacting ? Math.pow(1 - kImp, 1.25) : 0;
+        var item = { av: av, idx: aIdx, u: u, dx: dx, dy: dy, dz: dz, impact3: impact3, isImpacting: isImpacting, kImp: kImp, impEnergy: impEnergy };
+        if (impEnergy > maxSpike) {
+          maxSpike = impEnergy;
+          strongestImpact = item;
         }
-        [-0.32, 0, 0.32].forEach(function (lat, lIdx) {
-          var cl = Math.cos(lat), sl = Math.sin(lat);
-          ctx.strokeStyle = frontHalf ? (lIdx === 1 ? 'rgba(52, 211, 153, 0.54)' : 'rgba(79, 209, 255, 0.34)') : 'rgba(79, 209, 255, 0.10)';
-          ctx.lineWidth = frontHalf && lIdx === 1 ? 1.25 : 0.8;
-          ctx.globalAlpha = w;
-          ctx.beginPath();
-          var pen = false;
-          for (var s = 0; s <= 48; s += 1) {
-            var lon = (s / 48) * Math.PI * 2;
-            var pt = project(rShield * cl * Math.cos(lon), rShield * sl, rShield * cl * Math.sin(lon), yaw, pitch, sc, cx, cy);
-            var ok = frontHalf ? pt.z >= 0 : pt.z < 0;
-            if (ok) {
-              if (!pen) { ctx.moveTo(pt.sx, pt.sy); pen = true; }
-              else ctx.lineTo(pt.sx, pt.sy);
-            } else pen = false;
+        if (impEnergy > 0.05) {
+          shieldVerts.forEach(function (sv) {
+            var dist = Math.hypot(sv.p3.x - impact3.x, sv.p3.y - impact3.y, sv.p3.z - impact3.z);
+            if (dist < 0.60) {
+              sv.alert = Math.max(sv.alert, impEnergy * (1 - dist / 0.60));
+            }
+          });
+        }
+        activeImpacts.push(item);
+      });
+
+      // Helper to draw back or front half of Geodesic AI Defense Perimeter (nodes + edges + impact facets)
+      var drawPerimeterHalf = function (frontHalf) {
+        ctx.save();
+        // Highlighted impact triangular facets
+        vectorScopeMesh.faces.forEach(function (fc) {
+          var v0 = shieldVerts[fc[0]], v1 = shieldVerts[fc[1]], v2 = shieldVerts[fc[2]];
+          var avgZ = (v0.pr.z + v1.pr.z + v2.pr.z) / 3;
+          if ((frontHalf && avgZ < 0) || (!frontHalf && avgZ >= 0)) return;
+          var fAlert = Math.max(v0.alert, v1.alert, v2.alert);
+          if (fAlert > 0.10) {
+            ctx.globalAlpha = w * fAlert * (frontHalf ? 0.48 : 0.16);
+            ctx.fillStyle = fAlert > 0.42 ? '#F43F5E' : '#FFB547';
+            ctx.beginPath();
+            ctx.moveTo(v0.pr.sx, v0.pr.sy);
+            ctx.lineTo(v1.pr.sx, v1.pr.sy);
+            ctx.lineTo(v2.pr.sx, v2.pr.sy);
+            ctx.closePath();
+            ctx.fill();
           }
+        });
+
+        // Geodesic lattice edges
+        vectorScopeMesh.edges.forEach(function (ed) {
+          var vA = shieldVerts[ed[0]], vB = shieldVerts[ed[1]];
+          var avgZ = (vA.pr.z + vB.pr.z) * 0.5;
+          if ((frontHalf && avgZ < 0) || (!frontHalf && avgZ >= 0)) return;
+          var eAlert = Math.max(vA.alert, vB.alert);
+          ctx.globalAlpha = w * (frontHalf ? (0.44 + eAlert * 0.54) : (0.13 + eAlert * 0.24));
+          ctx.strokeStyle = eAlert > 0.26 ? '#FB7185' : eAlert > 0.10 ? '#FFB547' : '#34D399';
+          ctx.lineWidth = frontHalf ? (1.1 + eAlert * 1.3) : 0.7;
+          ctx.beginPath();
+          ctx.moveTo(vA.pr.sx, vA.pr.sy);
+          ctx.lineTo(vB.pr.sx, vB.pr.sy);
           ctx.stroke();
+        });
+
+        // Protected AI Surface Nodes (12 geodesic nodes)
+        shieldVerts.forEach(function (sv) {
+          if ((frontHalf && sv.pr.z < 0) || (!frontHalf && sv.pr.z >= 0)) return;
+          var rN = (compact ? 2.0 : 2.5) * sv.pr.persp * (1 + sv.alert * 0.55);
+          ctx.globalAlpha = w * (frontHalf ? 0.92 : 0.32);
+          ctx.fillStyle = sv.alert > 0.26 ? '#FB7185' : sv.alert > 0.10 ? '#FFB547' : '#6EE7B7';
+          ctx.beginPath();
+          ctx.arc(sv.pr.sx, sv.pr.sy, rN, 0, Math.PI * 2);
+          ctx.fill();
         });
         ctx.restore();
       };
 
-      drawShieldHalf(false);
+      drawPerimeterHalf(false);
 
-      // Central Protected Sovereign Neural Core Monolith
-      drawIsoCube3D(0, Math.sin(simT * 1.6) * 0.02, 0, 0.16, yaw + simT * 0.25, pitch, sc, cx, cy, {
-        top: '#CCFBF1', left: '#2DD4BF', front: '#0D9488', right: '#115E59', stroke: '#ECFEFF'
-      }, w);
-
-      drawShieldHalf(true);
-
-      // Crisp luminous outer shield Fresnel ring
-      var shieldRpx = rShield * sc * pOrig.persp;
+      // 4. Inner Protected Neural Model Core (Radiant Layered Sphere + 2 Counter-Tilted Gimbal Rings — ZERO CUBE!)
       ctx.save();
+      var coreR = (compact ? 14 : 19) * pOrig.persp;
+      var coreHalo = ctx.createRadialGradient(pOrig.sx, pOrig.sy, coreR * 0.2, pOrig.sx, pOrig.sy, coreR * 2.4);
+      coreHalo.addColorStop(0, 'rgba(204, 251, 241, 0.92)');
+      coreHalo.addColorStop(0.32, 'rgba(45, 212, 191, 0.42)');
+      coreHalo.addColorStop(0.72, 'rgba(79, 209, 255, 0.12)');
+      coreHalo.addColorStop(1, 'rgba(5, 6, 8, 0)');
       ctx.globalAlpha = w;
-      var shGlow = ctx.createRadialGradient(pOrig.sx, pOrig.sy, shieldRpx * 0.65, pOrig.sx, pOrig.sy, shieldRpx * 1.08);
-      shGlow.addColorStop(0, 'rgba(52, 211, 153, 0)');
-      shGlow.addColorStop(0.85, 'rgba(79, 209, 255, 0.14)');
-      shGlow.addColorStop(1, 'rgba(79, 209, 255, 0)');
-      ctx.fillStyle = shGlow;
+      ctx.fillStyle = coreHalo;
       ctx.beginPath();
-      ctx.arc(pOrig.sx, pOrig.sy, shieldRpx * 1.08, 0, Math.PI * 2);
+      ctx.arc(pOrig.sx, pOrig.sy, coreR * 2.4, 0, Math.PI * 2);
       ctx.fill();
+
+      // Solid luminous neural core nucleus
+      var nucG = ctx.createRadialGradient(pOrig.sx - coreR * 0.22, pOrig.sy - coreR * 0.22, coreR * 0.08, pOrig.sx, pOrig.sy, coreR * 0.72);
+      nucG.addColorStop(0, '#FFFFFF');
+      nucG.addColorStop(0.45, '#5EEAD4');
+      nucG.addColorStop(1, '#0F766E');
+      ctx.fillStyle = nucG;
+      ctx.beginPath();
+      ctx.arc(pOrig.sx, pOrig.sy, coreR * 0.72, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 2 Counter-tilted precision gimbal defense rings around the neural core
+      [
+        { r: 0.34, tiltX: 0.58, tiltZ: 0.32, spd: 0.72, col: '#4FD1FF' },
+        { r: 0.44, tiltX: -0.52, tiltZ: 0.65, spd: -0.54, col: '#34D399' }
+      ].forEach(function (gm) {
+        var cT = Math.cos(gm.tiltX), sT = Math.sin(gm.tiltX);
+        var phase = simT * gm.spd;
+        ctx.globalAlpha = w * 0.72;
+        ctx.strokeStyle = gm.col;
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        for (var s = 0; s <= 40; s += 1) {
+          var a = phase + (s / 40) * Math.PI * 1.55;
+          var lx = Math.cos(a) * gm.r;
+          var lz = Math.sin(a) * gm.r;
+          var ly = -lz * sT;
+          var pt = project(lx, ly, lz * cT, yaw, pitch, sc, cx, cy);
+          if (s === 0) ctx.moveTo(pt.sx, pt.sy);
+          else ctx.lineTo(pt.sx, pt.sy);
+        }
+        ctx.stroke();
+      });
       ctx.restore();
 
-      // Incoming Adversarial Attack Vectors (intercepted & deflected at rShield!) vs Safe Streams
-      var blockedCalloutPt = null;
-      var safeCalloutPt = null;
-      cyberVectors.forEach(function (cv, idx) {
-        var rStart = 1.32;
-        var pOuter = project(cv.dx * rStart, cv.dy * rStart, cv.dz * rStart, yaw, pitch, sc, cx, cy);
-        var pImpact = project(cv.dx * rShield, cv.dy * rShield, cv.dz * rShield, yaw, pitch, sc, cx, cy);
+      drawPerimeterHalf(true);
+
+      // 5. Verified Clean Telemetry Streams (smooth emerald arcs entering the protected neural core)
+      vectorScopeClean.forEach(function (cs) {
+        var ce = Math.cos(cs.el), se = Math.sin(cs.el);
+        var dx = ce * Math.cos(cs.az), dy = se, dz = ce * Math.sin(cs.az);
+        var tx = -Math.sin(cs.az), tz = Math.cos(cs.az);
+        var p0 = { x: dx * 1.42, y: dy * 1.42, z: dz * 1.42 };
+        var pC = { x: dx * 0.72 + tx * cs.curve, y: dy * 0.72 + 0.08, z: dz * 0.72 + tz * cs.curve };
+        var evalClean = function (t) {
+          var mt = 1 - t;
+          return {
+            x: mt * mt * p0.x + 2 * mt * t * pC.x,
+            y: mt * mt * p0.y + 2 * mt * t * pC.y,
+            z: mt * mt * p0.z + 2 * mt * t * pC.z
+          };
+        };
+        ctx.save();
+        ctx.globalAlpha = w * 0.34;
+        ctx.strokeStyle = '#34D399';
+        ctx.lineWidth = 1.0;
+        ctx.beginPath();
+        for (var s = 0; s <= 20; s += 1) {
+          var q = evalClean(s / 20);
+          var pr = project(q.x, q.y, q.z, yaw, pitch, sc, cx, cy);
+          if (s === 0) ctx.moveTo(pr.sx, pr.sy);
+          else ctx.lineTo(pr.sx, pr.sy);
+        }
+        ctx.stroke();
+
+        var us = (simT * cs.speed + cs.phase) % 1;
+        var qHead = evalClean(us * 0.88);
+        var prH = project(qHead.x, qHead.y, qHead.z, yaw, pitch, sc, cx, cy);
+        ctx.globalAlpha = w * 0.92;
+        ctx.fillStyle = '#34D399';
+        ctx.beginPath();
+        ctx.arc(prH.sx, prH.sy, 2.3 * prH.persp, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      // 6. Curved Adversarial Attack Vectors -> Real-Time Lock-On & Tangent Quarantine Deflection!
+      activeImpacts.forEach(function (ai) {
+        var av = ai.av;
+        var tx = -Math.sin(av.az), tz = Math.cos(av.az);
+        var pOuter = { x: ai.dx * 1.46, y: ai.dy * 1.46, z: ai.dz * 1.46 };
+        var pCtrl = { x: ai.dx * 1.06 + tx * av.curve, y: ai.dy * 1.06 + 0.12, z: ai.dz * 1.06 + tz * av.curve };
+        var pImp = ai.impact3;
+        var evalIn = function (t) {
+          var mt = 1 - t;
+          return {
+            x: mt * mt * pOuter.x + 2 * mt * t * pCtrl.x + t * t * pImp.x,
+            y: mt * mt * pOuter.y + 2 * mt * t * pCtrl.y + t * t * pImp.y,
+            z: mt * mt * pOuter.z + 2 * mt * t * pCtrl.z + t * t * pImp.z
+          };
+        };
 
         ctx.save();
-        if (cv.isAttack) {
-          // Dashed crimson-amber attack vector ray stopping strictly at shield boundary
-          ctx.globalAlpha = w * 0.42;
-          ctx.strokeStyle = '#F43F5E';
-          ctx.setLineDash([3, 3]);
-          ctx.lineWidth = 1.05;
-          ctx.beginPath();
-          ctx.moveTo(pOuter.sx, pOuter.sy);
-          ctx.lineTo(pImpact.sx, pImpact.sy);
-          ctx.stroke();
-          ctx.setLineDash([]);
+        // Dashed inbound threat trajectory curve
+        ctx.globalAlpha = w * 0.34;
+        ctx.strokeStyle = '#F43F5E';
+        ctx.setLineDash([3, 3]);
+        ctx.lineWidth = 1.0;
+        ctx.beginPath();
+        for (var s = 0; s <= 18; s += 1) {
+          var q = evalIn(s / 18);
+          var pr = project(q.x, q.y, q.z, yaw, pitch, sc, cx, cy);
+          if (s === 0) ctx.moveTo(pr.sx, pr.sy);
+          else ctx.lineTo(pr.sx, pr.sy);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
 
-          var u = (simT * cv.speed + cv.phase) % 1;
-          if (u < 0.62) {
-            var k = u / 0.62;
-            var curR = lerp(rStart, rShield, k);
-            var pCur = project(cv.dx * curR, cv.dy * curR, cv.dz * curR, yaw, pitch, sc, cx, cy);
-            ctx.globalAlpha = w * 0.95;
-            ctx.fillStyle = '#FB7185';
-            ctx.beginPath();
-            ctx.arc(pCur.sx, pCur.sy, 2.7 * pCur.persp, 0, Math.PI * 2);
-            ctx.fill();
-          } else {
-            // Intercepted on shield dome! Expanding amber/red containment reticle + deflected neutralization
-            var kImp = (u - 0.62) / 0.38;
-            ctx.globalAlpha = w * (1 - kImp) * 0.92;
-            ctx.strokeStyle = '#FFB547';
-            ctx.lineWidth = 1.4;
-            ctx.beginPath();
-            ctx.arc(pImpact.sx, pImpact.sy, (3.5 + kImp * 13) * pImpact.persp, 0, Math.PI * 2);
-            ctx.stroke();
+        if (!ai.isImpacting) {
+          // Inbound crimson comet head + glowing multi-segment tail
+          var kIn = ai.u / 0.56;
+          ctx.globalAlpha = w * 0.96;
+          ctx.strokeStyle = '#FB7185';
+          ctx.lineWidth = compact ? 2.2 : 2.5;
+          ctx.beginPath();
+          for (var ts = 0; ts <= 10; ts += 1) {
+            var kt = Math.max(0, kIn - (10 - ts) * 0.030);
+            var qt = evalIn(kt);
+            var prt = project(qt.x, qt.y, qt.z, yaw, pitch, sc, cx, cy);
+            if (ts === 0) ctx.moveTo(prt.sx, prt.sy);
+            else ctx.lineTo(prt.sx, prt.sy);
           }
-          if (idx === 0 || (!blockedCalloutPt && pImpact.sx < cx)) blockedCalloutPt = pImpact;
-        } else {
-          // Verified clean request flowing smoothly into Sovereign Core
-          ctx.globalAlpha = w * 0.45;
-          ctx.strokeStyle = '#34D399';
-          ctx.lineWidth = 1.15;
-          ctx.beginPath();
-          ctx.moveTo(pOuter.sx, pOuter.sy);
-          ctx.lineTo(pOrig.sx, pOrig.sy);
           ctx.stroke();
 
-          var us = (simT * cv.speed + cv.phase) % 1;
-          var rSafe = lerp(rStart, 0.18, us);
-          var pSafe = project(cv.dx * rSafe, cv.dy * rSafe, cv.dz * rSafe, yaw, pitch, sc, cx, cy);
-          ctx.globalAlpha = w * 0.92;
-          ctx.fillStyle = '#34D399';
+          var qHead = evalIn(kIn);
+          var prH = project(qHead.x, qHead.y, qHead.z, yaw, pitch, sc, cx, cy);
+          var hRad = (compact ? 3.2 : 3.6) * prH.persp;
+          var hGlow = ctx.createRadialGradient(prH.sx, prH.sy, hRad * 0.2, prH.sx, prH.sy, hRad * 2.8);
+          hGlow.addColorStop(0, 'rgba(255, 228, 230, 0.98)');
+          hGlow.addColorStop(0.4, 'rgba(244, 63, 94, 0.65)');
+          hGlow.addColorStop(1, 'rgba(244, 63, 94, 0)');
+          ctx.fillStyle = hGlow;
           ctx.beginPath();
-          ctx.arc(pSafe.sx, pSafe.sy, 2.4 * pSafe.persp, 0, Math.PI * 2);
+          ctx.arc(prH.sx, prH.sy, hRad * 2.8, 0, Math.PI * 2);
           ctx.fill();
-          if (!safeCalloutPt) safeCalloutPt = pOuter;
+          ctx.fillStyle = '#FFF1F2';
+          ctx.beginPath();
+          ctx.arc(prH.sx, prH.sy, hRad * 0.72, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Intercepted! Tactical lock-on diamond + expanding ripple + curved tangent quarantine deflection arc
+          var prImp = project(pImp.x, pImp.y, pImp.z, yaw, pitch, sc, cx, cy);
+          var fade = 1 - ai.kImp;
+
+          // Expanding containment ring
+          ctx.globalAlpha = w * fade * 0.94;
+          ctx.strokeStyle = '#FFB547';
+          ctx.lineWidth = 1.7;
+          ctx.beginPath();
+          ctx.arc(prImp.sx, prImp.sy, (4.5 + ai.kImp * 16) * prImp.persp, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Tactical diamond lock-on reticle
+          var br = (6.5 + ai.kImp * 2.5) * prImp.persp;
+          ctx.strokeStyle = '#F43F5E';
+          ctx.lineWidth = 1.45;
+          ctx.beginPath();
+          ctx.moveTo(prImp.sx, prImp.sy - br);
+          ctx.lineTo(prImp.sx + br, prImp.sy);
+          ctx.lineTo(prImp.sx, prImp.sy + br);
+          ctx.lineTo(prImp.sx - br, prImp.sy);
+          ctx.closePath();
+          ctx.stroke();
+
+          // Curved tangent quarantine deflection arc bending visibly OUTWARD past the outer polar ring
+          var qCtrl = {
+            x: pImp.x + tx * 0.34 + ai.dx * 0.16,
+            y: pImp.y + 0.22,
+            z: pImp.z + tz * 0.34 + ai.dz * 0.16
+          };
+          var qEnd = {
+            x: pImp.x + tx * 0.62 + ai.dx * 0.56,
+            y: pImp.y + 0.32,
+            z: pImp.z + tz * 0.62 + ai.dz * 0.56
+          };
+          var evalDef = function (t) {
+            var mt = 1 - t;
+            return {
+              x: mt * mt * pImp.x + 2 * mt * t * qCtrl.x + t * t * qEnd.x,
+              y: mt * mt * pImp.y + 2 * mt * t * qCtrl.y + t * t * qEnd.y,
+              z: mt * mt * pImp.z + 2 * mt * t * qCtrl.z + t * t * qEnd.z
+            };
+          };
+          ctx.globalAlpha = w * fade * 0.92;
+          ctx.strokeStyle = '#FFB547';
+          ctx.lineWidth = compact ? 1.9 : 2.2;
+          ctx.beginPath();
+          for (var ds = 0; ds <= 12; ds += 1) {
+            var dt = (ds / 12) * ai.kImp;
+            var qd = evalDef(dt);
+            var prd = project(qd.x, qd.y, qd.z, yaw, pitch, sc, cx, cy);
+            if (ds === 0) ctx.moveTo(prd.sx, prd.sy);
+            else ctx.lineTo(prd.sx, prd.sy);
+          }
+          ctx.stroke();
+          var qTip = evalDef(ai.kImp);
+          var prTip = project(qTip.x, qTip.y, qTip.z, yaw, pitch, sc, cx, cy);
+          ctx.fillStyle = '#FEF3C7';
+          ctx.beginPath();
+          ctx.arc(prTip.sx, prTip.sy, 2.7 * prTip.persp, 0, Math.PI * 2);
+          ctx.fill();
         }
         ctx.restore();
       });
 
+      // 7. Tactical VectorScope Live Dual-Channel Oscilloscope Monitor (Desktop bottom-left)
+      if (!compact && w > 0.35) {
+        var scopeW = 196, scopeH = 42;
+        var sx0 = 16, sy0 = ch - 74;
+        ctx.save();
+        ctx.globalAlpha = smoothstep(0.35, 0.8, w) * 0.92;
+        ctx.fillStyle = 'rgba(7, 10, 15, 0.86)';
+        ctx.strokeStyle = maxSpike > 0.32 ? 'rgba(244, 63, 94, 0.50)' : 'rgba(245, 245, 243, 0.18)';
+        ctx.lineWidth = 0.95;
+        ctx.fillRect(sx0, sy0, scopeW, scopeH);
+        ctx.strokeRect(sx0, sy0, scopeW, scopeH);
+
+        // Micro-header inside VectorScope monitor
+        ctx.font = '500 7.5px "Geist Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#FFB547';
+        ctx.fillText('VECTORSCOPE', sx0 + 7, sy0 + 11);
+        ctx.textAlign = 'right';
+        var activeTag = strongestImpact && maxSpike > 0.18 ? (strongestImpact.av.tag + ' \u00B7 BLOCKED') : 'SURFACE NOMINAL';
+        ctx.fillStyle = strongestImpact && maxSpike > 0.18 ? '#FDA4AF' : '#34D399';
+        ctx.fillText(activeTag, sx0 + scopeW - 7, sy0 + 11);
+
+        // Subtle baseline rule
+        ctx.strokeStyle = 'rgba(245, 245, 243, 0.08)';
+        ctx.lineWidth = 0.7;
+        ctx.beginPath();
+        ctx.moveTo(sx0 + 6, sy0 + 28);
+        ctx.lineTo(sx0 + scopeW - 6, sy0 + 28);
+        ctx.stroke();
+
+        // Channel A: Calm emerald clean-traffic wave
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.58)';
+        ctx.lineWidth = 1.05;
+        ctx.beginPath();
+        for (var c = 0; c <= 32; c += 1) {
+          var cxp = c / 32;
+          var wy = Math.sin(cxp * 16 + simT * 4.2) * 1.6;
+          var px = sx0 + 6 + cxp * (scopeW - 12);
+          var py = sy0 + 29 - wy;
+          if (c === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // Channel B: Real-time crimson/amber adversarial anomaly spike trace
+        ctx.strokeStyle = maxSpike > 0.34 ? '#FB7185' : '#FFB547';
+        ctx.lineWidth = 1.45;
+        ctx.beginPath();
+        for (var i = 0; i <= 36; i += 1) {
+          var fx = i / 36;
+          var wave = Math.sin(fx * 20 + simT * 7.8) * 1.8
+            + Math.sin(fx * 42 - simT * 12) * (1.4 + maxSpike * 7.8) * Math.exp(-Math.pow((fx - 0.58) / 0.20, 2));
+          var px2 = sx0 + 6 + fx * (scopeW - 12);
+          var py2 = sy0 + 28 - wave;
+          if (i === 0) ctx.moveTo(px2, py2);
+          else ctx.lineTo(px2, py2);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 8. Guaranteed Zero-Overlap Fixed-Quadrant Tactical HUD Callouts
       if (w > 0.25) {
         var hudA = smoothstep(0.25, 0.75, w);
-        var shieldTopPr = project(0, rShield + 0.04, 0, yaw, pitch, sc, cx, cy);
-        drawHudCallout(shieldTopPr.sx, shieldTopPr.sy, 26, -24, compact ? 'NEURAL SHIELD' : 'NEURAL BOUNDARY SHIELD', '#34D399', hudA);
-        if (blockedCalloutPt) {
-          drawHudCallout(blockedCalloutPt.sx, blockedCalloutPt.sy, -26, -16, compact ? 'VECTOR BLOCKED' : 'ADVERSARIAL PROBE BLOCKED', '#F43F5E', hudA);
+        var impAnchor = compact
+          ? project(-1.12, 0.26, 0.14, yaw, pitch, sc, cx, cy)
+          : project(-0.68, 0.36, 0.18, yaw, pitch, sc, cx, cy);
+        var perimAnchor = compact
+          ? project(1.06, -0.14, 0.22, yaw, pitch, sc, cx, cy)
+          : project(0.58, 0.44, -0.10, yaw, pitch, sc, cx, cy);
+        var scopeAnchor = project(1.18, 0, 0.62, yaw, pitch, sc, cx, cy);
+
+        drawHudCallout(
+          impAnchor.sx,
+          impAnchor.sy,
+          compact ? -8 : -24,
+          compact ? -22 : -24,
+          compact ? 'VECTOR INTERCEPTED' : 'ADVERSARIAL VECTOR INTERCEPTED',
+          '#F43F5E',
+          hudA
+        );
+        drawHudCallout(
+          perimAnchor.sx,
+          perimAnchor.sy,
+          compact ? 8 : 24,
+          compact ? 22 : -22,
+          compact ? 'NEURAL PERIMETER' : 'NEURAL DEFENSE PERIMETER',
+          '#34D399',
+          hudA
+        );
+        if (!compact) {
+          drawHudCallout(
+            scopeAnchor.sx,
+            scopeAnchor.sy,
+            22,
+            24,
+            'AI ATTACK-SURFACE SCOPE',
+            '#FFB547',
+            hudA
+          );
         }
-        drawHudCallout(pSwA.sx, pSwA.sy, pSwA.sx >= cx ? 18 : -18, 22, compact ? 'THREAT RADAR' : 'LIVE ATTACK-SURFACE RADAR', '#FFB547', hudA);
       }
     };
 
