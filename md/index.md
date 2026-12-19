@@ -16,9 +16,9 @@
 
 ## Active Science Missions
 
-- **Mission 01 (Active): Server Cooling Without Forever Chemicals** — Screening expired pre-2006 dielectric transformer patents and open tribology literature for PFAS-free server immersion cooling fluids, stress-tested across three blinded tracks: *Seal & Elastomer Wear*, *Heat & Moisture Breakdown*, and *Industrial Purity & Cost*.
-- **Mission 02: Power Grid Durability** — Addressing real physical grid and transformer failure bottlenecks driven by hyperscale data center load growth.
-- **Mission 03: Scarce-Metal Swaps** — Discovering practical industrial material alternatives to supply-constrained scarce metals.
+- **[Mission 01 (Active): Server Cooling Without Forever Chemicals](https://n2l.dev/mission-pfas-cooling.html)** — Screening expired pre-2006 dielectric transformer patents and open tribology literature for PFAS-free server immersion cooling fluids (`0 ppm` PFAS, `≥ 35 kV/mm`, `20–95 °C`), stress-tested across three blinded tracks: *Seal & Elastomer Wear*, *Heat & Moisture Breakdown*, and *Industrial Purity & Cost*.
+- **[Mission 02 (Queued): Power Grid Durability](https://n2l.dev/mission-grid-durability.html)** — Addressing real physical grid and transformer failure bottlenecks driven by hyperscale data center load growth.
+- **[Mission 03 (Queued): Scarce-Metal Swaps](https://n2l.dev/mission-scarce-metals.html)** — Discovering practical industrial material alternatives to supply-constrained scarce metals.
 
 ## One Finding. Three Ways to Read It.
 

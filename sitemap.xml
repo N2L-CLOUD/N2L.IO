@@ -9,6 +9,26 @@
     <priority>1.0</priority>
   </url>
 
+  <!-- Active & Queued Missions -->
+  <url>
+    <loc>https://n2l.dev/mission-pfas-cooling.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://n2l.dev/mission-grid-durability.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://n2l.dev/mission-scarce-metals.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
   <!-- Labs -->
   <url>
     <loc>https://n2l.dev/media-lab.html</loc>

@@ -15,5 +15,10 @@ Building with Transformers, GANs, and CNNs since 2019, Herb Chiposi architected 
 - [Applied Intelligence Lab](https://n2l.dev/applied-intelligence-lab.html): Anubis, VectorScope Cyber
 - [Media Lab](https://n2l.dev/media-lab.html): TekBeacon.org plain-language science video broadcasts and zero-paywall open reports
 
+## Active & Queued Missions
+- [Mission 01 (Active): Server Cooling Without Forever Chemicals](https://n2l.dev/mission-pfas-cooling.html)
+- [Mission 02 (Queued): Power Grid Durability](https://n2l.dev/mission-grid-durability.html)
+- [Mission 03 (Queued): Scarce-Metal Swaps](https://n2l.dev/mission-scarce-metals.html)
+
 ## Links
 - [Mission Control](https://n2l.dev/) | [Privacy Policy](https://n2l.dev/privacy.html) | [llms.txt](https://n2l.dev/llms.txt)

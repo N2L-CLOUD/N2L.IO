@@ -30,21 +30,21 @@ Most industrial R&D stalls inside narrow domain silos: a thermal engineer rarely
 
 ## 3. Active Science Missions
 
-### Mission 01 (Active) — Server Cooling Without Forever Chemicals
-- **The problem:** High-density server immersion cooling often relies on fluorinated PFAS fluids ("forever chemicals") facing severe regulatory and environmental phase-outs.
-- **The mission:** Screen public expired pre-2006 dielectric transformer patents and open tribology literature through Anubis to identify PFAS-free dielectric immersion candidates that survive thermal, viscosity, breakdown-voltage, elastomer-seal, and per-liter cost limits.
+### Mission 01 (Active) — Server Cooling Without Forever Chemicals (`https://n2l.dev/mission-pfas-cooling.html`)
+- **The problem:** Data centers cool dense chips by submerging boards directly in dielectric fluids. For years the industry relied on 3M's Novec line — PFAS "forever chemicals" discontinued at the close of 2025.
+- **The mission:** Screen public expired pre-2006 dielectric transformer patents and open tribology literature through Anubis to identify PFAS-free dielectric immersion candidates meeting `0 ppm` PFAS, `≥ 35 kV/mm` insulation, and `20–95 °C` thermal/gasket stability.
 - **Blinded Peer Challenge Tracks:**
   - *Track A (Materials — Seal & Elastomer Wear):* Testing swelling and brittle hardening against common nitrile, EPDM, and Viton seals.
   - *Track B (Thermal — Heat & Moisture Breakdown):* Stress-testing acid formation and breakdown voltage under repeated thermal cycling.
   - *Track C (Supply — Industrial Purity & Cost):* Auditing feedstock purity grades and per-liter scale pricing before any candidate ships.
 
-### Mission 02 — Power Grid Durability
-- **The bottleneck:** Rapid hyperscale data center buildouts and electrification are straining utility interconnection queues, transformers, and grid hardware worldwide.
-- **The mission:** Ground materials and thermal R&D in physical power-grid failure points tracked by Satalytics across major utility corridors.
+### Mission 02 (Queued) — Power Grid Durability (`https://n2l.dev/mission-grid-durability.html`)
+- **The bottleneck:** Regional power lines and substations are carrying heavier continuous loads than they were designed for, accelerating insulation fatigue, conductor sag, and transformer wear.
+- **The mission:** Searching adjacent metallurgy and high-temp polymer patents for protective materials and coatings grounded by Satalytics utility telemetry.
 
-### Mission 03 — Scarce-Metal Swaps
-- **The bottleneck:** Critical industrial processes depend on geopolitically concentrated or supply-constrained scarce metals.
-- **The mission:** Mine cross-field patent and materials archives for lower-cost, physically validated industrial substitutes.
+### Mission 03 (Queued) — Scarce-Metal Swaps (`https://n2l.dev/mission-scarce-metals.html`)
+- **The bottleneck:** Modern electric motors, high-strength magnets, and industrial batteries rely on concentrated rare-earth supply chains vulnerable to price spikes and export controls.
+- **The mission:** Mine cross-field alloy and magnetic chemistry patents for abundant, lower-cost industrial substitutes passing flux retention gates.
 
 ---
 
