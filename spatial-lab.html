@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-lab="spatial">
+<html lang="en" data-lab="spatial" class="lab-stage-html">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,9 +12,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261218obs6">
+  <link rel="stylesheet" href="styles.css?v=20261219obs8">
 </head>
-<body>
+<body class="lab-stage-body">
 
   <header class="site-header" id="site-header">
     <a href="index.html#control" class="brand-lockup" aria-label="Neural Net Labs Home">
@@ -52,83 +52,126 @@
     <a href="index.html#contact" class="btn-solid">Contact &rarr;</a>
   </div>
 
-  <main>
-    <section class="subpage-hero-editorial">
-      <div class="container subpage-hero-split">
-        <div class="subpage-hero-inner">
-          <div class="breadcrumb-mono">
-            <span class="breadcrumb-dot" aria-hidden="true"></span>
-            <img src="assets/svg/icon-spatial-lab-dark.svg" alt="" width="20" height="20">
-            <span>Spatial Intelligence Lab</span>
+  <main class="labpage-viewport" id="labpage-viewport" data-labpage="spatial">
+    <div class="labpage-stage">
+      <div class="container labpage-stage-inner">
+        <div class="labpage-topbar">
+          <div class="labpage-topbar-head">
+            <div class="labpage-kicker-row">
+              <a href="index.html#labs" class="labpage-back-pill">&larr; All Labs</a>
+              <span class="labpage-kicker-sep" aria-hidden="true">&middot;</span>
+              <img src="assets/svg/icon-spatial-lab-dark.svg" alt="" width="18" height="18">
+              <span class="labpage-kicker-text">01 &middot; Spatial Intelligence Lab</span>
+            </div>
+            <h1 class="labpage-title">Watches the physical world.</h1>
+            <p class="labpage-sub">
+              We track satellite feeds, power grids, and data center buildouts to spot real physical bottlenecks on Earth &mdash; and build 3D space environments for training future space robots.
+            </p>
           </div>
-          <h1 class="subpage-title">Watches the physical world.</h1>
-          <p class="subpage-lead">
-            We track satellite feeds, power grids, and data center buildouts to spot real physical bottlenecks on Earth &mdash; and build 3D space environments for training future space robots.
-          </p>
+
+          <div class="labpage-rail" role="tablist" aria-label="Spatial Intelligence Lab Systems">
+            <button type="button" class="labpage-rail-btn is-active" id="lp-tab-0" role="tab" aria-selected="true" aria-controls="lp-panel-0" data-lp-btn="0" data-lp-hash="satalytics" tabindex="0">01 Satalytics</button>
+            <button type="button" class="labpage-rail-btn" id="lp-tab-1" role="tab" aria-selected="false" aria-controls="lp-panel-1" data-lp-btn="1" data-lp-hash="orbitarium" tabindex="-1">02 Orbitarium</button>
+            <button type="button" class="labpage-rail-btn" id="lp-tab-2" role="tab" aria-selected="false" aria-controls="lp-panel-2" data-lp-btn="2" data-lp-hash="atlas" tabindex="-1">03 ATLAS Models</button>
+          </div>
         </div>
-        <div class="subpage-hero-visual subpage-3d-stage">
-          <canvas class="subpage-lab-canvas" data-subpage-lab="spatial" aria-label="Interactive 3D orbital Earth globe tracking live satellite feeds, power grid load corridors, and data center heat spikes"></canvas>
+
+        <div class="labpage-spotlight-grid">
+          <div class="labpage-card-stage">
+            <article class="labpage-card is-active" id="lp-panel-0" role="tabpanel" aria-labelledby="lp-tab-0" data-lp-panel="0">
+              <div class="labpage-card-meta">
+                <span class="status-pill status-pill--active">Active Engine</span>
+                <span class="labpage-card-index">01 / 03 &middot; Earth Telemetry</span>
+              </div>
+              <h2 class="labpage-card-title">Satalytics</h2>
+              <p class="labpage-card-desc">
+                Tracks satellite feeds, utility power grid queues, and hyperscale data center buildouts so every N2L mission starts from real physical bottlenecks on Earth rather than press-release hype.
+              </p>
+              <div class="labpage-card-extra">
+                <div class="labpage-spec-grid">
+                  <div><span>Primary Feeds</span><strong>Orbital SAR imagery, utility interconnection queues &amp; substation load</strong></div>
+                  <div><span>Mission Role</span><strong>Grounds Mission 01 &amp; Mission 02 targets directly in physical capacity limits</strong></div>
+                </div>
+              </div>
+              <div class="labpage-card-actions">
+                <button type="button" class="mob-details-btn" data-lp-details-toggle aria-expanded="false">Details +</button>
+                <a href="satalytics.html" class="explore-link">Explore Satalytics &rarr;</a>
+              </div>
+            </article>
+
+            <article class="labpage-card" id="lp-panel-1" role="tabpanel" aria-labelledby="lp-tab-1" data-lp-panel="1" inert>
+              <div class="labpage-card-meta">
+                <span class="status-pill status-pill--rd">Internal R&amp;D</span>
+                <span class="labpage-card-index">02 / 03 &middot; Orbital Mechanics</span>
+              </div>
+              <h2 class="labpage-card-title">Orbitarium</h2>
+              <p class="labpage-card-desc">
+                Real-time 3D solar system built on live NASA JPL ephemeris data &mdash; mapping multi-body orbital mechanics for human exploration and autonomous space-robotics navigation.
+              </p>
+              <div class="labpage-card-extra">
+                <div class="labpage-spec-grid">
+                  <div><span>Physics Backbone</span><strong>Real-time J2000 planetary ephemeris, transfer trajectories &amp; gravity assists</strong></div>
+                  <div><span>Robotics Goal</span><strong>Trains future autonomous spacecraft &amp; probes inside true orbital geometry</strong></div>
+                </div>
+              </div>
+              <div class="labpage-card-actions">
+                <button type="button" class="mob-details-btn" data-lp-details-toggle aria-expanded="false">Details +</button>
+                <a href="orbitarium.html" class="explore-link">Explore Orbitarium &rarr;</a>
+              </div>
+            </article>
+
+            <article class="labpage-card" id="lp-panel-2" role="tabpanel" aria-labelledby="lp-tab-2" data-lp-panel="2" inert>
+              <div class="labpage-card-meta">
+                <span class="status-pill status-pill--rd">Internal R&amp;D</span>
+                <span class="labpage-card-index">03 / 03 &middot; Space World Models</span>
+              </div>
+              <h2 class="labpage-card-title">ATLAS World Models</h2>
+              <p class="labpage-card-desc">
+                Simulation framework generating physically grounded 3D extraterrestrial terrains and deep-space environments so future space robots can train across thousands of failure scenarios before launch.
+              </p>
+              <div class="labpage-card-extra">
+                <div class="labpage-spec-grid">
+                  <div><span>Simulation Scope</span><strong>3D crater topography, regolith contact physics, radiation &amp; sensor occlusion</strong></div>
+                  <div><span>Why It Exists</span><strong>Deep space belongs to robotics that must master harsh physics before deployment</strong></div>
+                </div>
+              </div>
+              <div class="labpage-card-actions">
+                <button type="button" class="mob-details-btn" data-lp-details-toggle aria-expanded="false">Details +</button>
+                <a href="atlas.html" class="explore-link">Explore ATLAS World Models &rarr;</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="labpage-visual-col" id="labpage-visual-col">
+            <canvas class="labpage-3d-canvas" id="labpage-3d-canvas" data-subpage-lab="spatial" aria-label="Interactive 3D Spatial Intelligence Lab stage morphing across Satalytics global grid monitoring, Orbitarium solar-system ephemeris, and ATLAS 3D space-robotics terrain world models"></canvas>
+            <div class="labpage-telemetry" aria-hidden="true">
+              <span id="labpage-telemetry-text">01 / 03 &middot; SATALYTICS &middot; SATELLITE SAR &amp; GLOBAL GRID QUEUES</span>
+              <span class="labpage-telemetry-hint">Scroll or select system</span>
+            </div>
+          </div>
         </div>
       </div>
-    </section>
 
-    <section class="ed-cards-section" id="projects">
-      <div class="container">
-        <div class="ed-cards-list">
-          <a href="satalytics.html" class="ed-card reveal">
-            <div class="ed-card-meta">
-              <span>Spatial Intelligence Lab</span>
-              <span class="status-pill status-pill--active">Active Engine</span>
-            </div>
-            <h2 class="ed-card-title">Satalytics</h2>
-            <p class="ed-card-desc">
-              Tracks satellite feeds, utility power grid queues, and data center buildouts so every mission starts from real physical bottlenecks on Earth.
-            </p>
-            <span class="ed-card-cta">Explore &rarr;</span>
-          </a>
-
-          <a href="orbitarium.html" class="ed-card reveal">
-            <div class="ed-card-meta">
-              <span>Spatial Intelligence Lab</span>
-              <span class="status-pill status-pill--rd">Internal R&amp;D</span>
-            </div>
-            <h2 class="ed-card-title">Orbitarium</h2>
-            <p class="ed-card-desc">
-              Real-time 3D solar system built on live NASA orbital data for human exploration and training future space robots.
-            </p>
-            <span class="ed-card-cta">Explore &rarr;</span>
-          </a>
-
-          <a href="atlas.html" class="ed-card reveal">
-            <div class="ed-card-meta">
-              <span>Spatial Intelligence Lab</span>
-              <span class="status-pill status-pill--rd">Internal R&amp;D</span>
-            </div>
-            <h2 class="ed-card-title">ATLAS World Models</h2>
-            <p class="ed-card-desc">
-              Simulation framework generating physically grounded 3D space environments, from planetary orbits to deep-space events, for training future space robots.
-            </p>
-            <span class="ed-card-cta">Explore &rarr;</span>
-          </a>
-        </div>
+      <div class="labpage-progress-bar" aria-hidden="true">
+        <div class="labpage-progress-fill" id="labpage-progress-fill"></div>
       </div>
-    </section>
+    </div>
+
+    <footer class="site-footer site-footer--obsidian">
+      <div class="container footer-inner">
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="index.html#control" class="footer-link">Mission Control</a>
+          <a href="spatial-lab.html" class="footer-link">Spatial Lab</a>
+          <a href="applied-intelligence-lab.html" class="footer-link">Applied Lab</a>
+          <a href="media-lab.html" class="footer-link">Media Lab</a>
+          <a href="about.html" class="footer-link">About</a>
+          <a href="index.html#contact" class="footer-link">Contact</a>
+        </nav>
+        <p class="footer-copy">&copy; 2026 Neural Net Labs &mdash; N2L.dev</p>
+      </div>
+    </footer>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="index.html#control" class="footer-link">Mission Control</a>
-        <a href="spatial-lab.html" class="footer-link">Spatial Lab</a>
-        <a href="applied-intelligence-lab.html" class="footer-link">Applied Lab</a>
-        <a href="media-lab.html" class="footer-link">Media Lab</a>
-        <a href="about.html" class="footer-link">About</a>
-        <a href="index.html#contact" class="footer-link">Contact</a>
-      </nav>
-      <p class="footer-copy">&copy; 2026 Neural Net Labs &mdash; N2L.dev</p>
-    </div>
-  </footer>
-
-  <script src="assets/js/n2l-engine.js?v=20261219obs7"></script>
+  <script src="assets/js/n2l-engine.js?v=20261219obs8"></script>
 </body>
 </html>

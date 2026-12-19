@@ -9531,3 +9531,594 @@ body.home-body {
     display: contents;
   }
 }
+
+/* ============================================================================
+   INDIVIDUAL LAB SUBPAGE FULL-VIEWPORT 1-SCROLL / 1-SWIPE 3D STAGES
+   (spatial-lab.html, applied-intelligence-lab.html, media-lab.html)
+   Matches Homepage Obsidian Mission Control Aesthetic & Choreography 100%
+   ============================================================================ */
+html.lab-stage-html {
+  scroll-behavior: auto !important;
+  height: 100%;
+  overflow: hidden;
+  background: #050608;
+}
+
+body.lab-stage-body {
+  height: 100%;
+  overflow: hidden;
+  margin: 0;
+  background: transparent;
+  color: #F5F5F3;
+}
+
+.labpage-viewport {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100svh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 72px;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.labpage-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 10px 18px;
+}
+
+.labpage-stage-inner {
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.labpage-topbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: clamp(18px, 2.4vh, 30px);
+}
+
+.labpage-topbar-head {
+  max-width: 640px;
+}
+
+.labpage-kicker-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 243, 0.66);
+}
+
+.labpage-back-pill {
+  color: #F5F5F3;
+  text-decoration: none;
+  padding: 2px 8px;
+  border: 1px solid rgba(245, 245, 243, 0.24);
+  border-radius: 2px;
+  background: rgba(245, 245, 243, 0.04);
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.labpage-back-pill:hover {
+  border-color: var(--lab-rule, #F5F5F3);
+  background: rgba(245, 245, 243, 0.10);
+}
+
+.labpage-kicker-sep {
+  color: rgba(245, 245, 243, 0.36);
+}
+
+.labpage-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 3.8vw, 3.15rem);
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+  color: #F5F5F3;
+  margin: 0 0 8px;
+  text-wrap: balance;
+}
+
+.labpage-sub {
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  line-height: 1.52;
+  color: rgba(245, 245, 243, 0.68);
+  margin: 0;
+  max-width: 58ch;
+}
+
+.labpage-rail {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  border-bottom: 1px solid rgba(245, 245, 243, 0.14);
+  flex-shrink: 0;
+}
+
+.labpage-rail-btn {
+  appearance: none;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: 8px 2px 11px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 243, 0.44);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.labpage-rail-btn:hover {
+  color: rgba(245, 245, 243, 0.82);
+}
+
+.labpage-rail-btn.is-active {
+  color: #F5F5F3;
+  border-bottom-color: var(--lab-rule, #F5F5F3);
+}
+
+.labpage-spotlight-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: clamp(26px, 4vw, 54px);
+  align-items: center;
+}
+
+.labpage-card-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+
+.labpage-card {
+  grid-area: 1 / 1;
+  background: rgba(10, 13, 19, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(245, 245, 243, 0.15);
+  border-top: 2px solid var(--lab-rule, #F5F5F3);
+  border-radius: 2px;
+  padding: clamp(20px, 2.4vw, 30px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 12px, 0);
+  transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.40s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.34s;
+}
+
+.labpage-card.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+}
+
+.labpage-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.labpage-card-index {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 243, 0.52);
+}
+
+.labpage-card-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 2.7vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: #F5F5F3;
+  margin: 0 0 12px;
+}
+
+.labpage-card-desc {
+  font-size: 15.5px;
+  line-height: 1.58;
+  color: rgba(245, 245, 243, 0.78);
+  margin: 0 0 16px;
+}
+
+.labpage-card-desc strong {
+  color: #F5F5F3;
+  font-weight: 600;
+}
+
+.labpage-spec-grid {
+  display: grid;
+  gap: 9px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  background: rgba(245, 245, 243, 0.03);
+  border-left: 2px solid var(--lab-rule, #F5F5F3);
+}
+
+.labpage-spec-grid > div {
+  display: grid;
+  gap: 2px;
+}
+
+.labpage-spec-grid span {
+  font-family: var(--font-mono);
+  font-size: 9.8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 243, 0.50);
+}
+
+.labpage-spec-grid strong {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.38;
+  color: rgba(245, 245, 243, 0.92);
+}
+
+.labpage-card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(245, 245, 243, 0.10);
+}
+
+.labpage-visual-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: min(54vh, 450px);
+  min-height: 310px;
+  min-width: 0;
+  width: 100%;
+  position: relative;
+}
+
+.labpage-3d-canvas {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: block;
+}
+
+.labpage-telemetry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(245, 245, 243, 0.11);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 243, 0.58);
+}
+
+.labpage-telemetry-hint {
+  color: rgba(245, 245, 243, 0.36);
+}
+
+.labpage-progress-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(245, 245, 243, 0.10);
+  overflow: hidden;
+}
+
+.labpage-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--lab-rule, #F5F5F3);
+  transform-origin: left center;
+  transform: scaleX(0.3333);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.labpage-viewport .site-footer--obsidian {
+  position: relative;
+  z-index: 3;
+  flex-shrink: 0;
+  padding-block: 11px;
+  background: rgba(5, 6, 8, 0.88);
+  border-top: 1px solid rgba(245, 245, 243, 0.10);
+}
+
+/* Short Laptop Screen Guard (e.g. 1280x740 / 1440x780) */
+@media (min-width: 961px) and (max-height: 810px) {
+  .labpage-topbar {
+    margin-bottom: 12px;
+  }
+
+  .labpage-title {
+    font-size: clamp(1.85rem, 3.1vw, 2.5rem);
+    margin-bottom: 4px;
+  }
+
+  .labpage-sub {
+    font-size: 13.5px;
+    line-height: 1.42;
+  }
+
+  .labpage-visual-col {
+    height: min(49vh, 380px);
+    min-height: 270px;
+  }
+
+  .labpage-card {
+    padding: 16px 22px;
+  }
+
+  .labpage-card-desc {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  .labpage-spec-grid {
+    padding: 9px 12px;
+    margin-bottom: 10px;
+  }
+}
+
+/* Mobile Visual-First Lab Subpage Stage (<= 960px, fitting 390x664 iPhone Safari cleanly!) */
+@media (max-width: 960px) {
+  .labpage-viewport {
+    padding-top: 70px;
+  }
+
+  .labpage-stage {
+    justify-content: flex-start;
+    padding-block: 3px 6px;
+  }
+
+  .labpage-topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .labpage-kicker-row {
+    margin-bottom: 3px;
+    font-size: 9.5px;
+    letter-spacing: 0.11em;
+    gap: 7px;
+  }
+
+  .labpage-back-pill {
+    padding: 2px 7px;
+  }
+
+  .labpage-title {
+    font-size: clamp(1.42rem, 5.8vw, 1.75rem);
+    margin-bottom: 0;
+  }
+
+  .labpage-sub {
+    display: none;
+  }
+
+  .labpage-rail {
+    gap: 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .labpage-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .labpage-rail-btn {
+    padding: 5px 1px 7px;
+    font-size: 10.2px;
+    letter-spacing: 0.10em;
+  }
+
+  .labpage-spotlight-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .labpage-visual-col {
+    order: -1;
+    height: clamp(178px, 27dvh, 226px);
+    min-height: 0;
+    overflow: hidden;
+    transition: height 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .labpage-viewport:has(.labpage-card.is-mob-expanded) .labpage-visual-col {
+    height: clamp(138px, 21dvh, 184px);
+  }
+
+  .labpage-telemetry {
+    padding-top: 4px;
+    font-size: 8.5px;
+    letter-spacing: 0.075em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .labpage-telemetry > span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .labpage-telemetry-hint {
+    display: none;
+  }
+
+  .labpage-card-stage {
+    position: relative;
+    display: block;
+  }
+
+  .labpage-card {
+    padding: 11px 14px;
+  }
+
+  .labpage-card:not(.is-active) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+
+  .labpage-card-meta {
+    margin-bottom: 6px;
+  }
+
+  .labpage-card-index {
+    font-size: 9.5px;
+  }
+
+  .labpage-card-title {
+    font-size: clamp(1.32rem, 5.4vw, 1.58rem);
+    margin-bottom: 6px;
+  }
+
+  .labpage-card-desc {
+    font-size: 12.4px;
+    line-height: 1.42;
+    margin-bottom: 10px;
+  }
+
+  .labpage-card:not(.is-mob-expanded) .labpage-card-extra {
+    display: none;
+  }
+
+  .labpage-card.is-mob-expanded {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 362px);
+    padding: 10px 13px;
+  }
+
+  .labpage-card.is-mob-expanded .labpage-card-desc {
+    margin-bottom: 7px;
+  }
+
+  .labpage-card.is-mob-expanded .labpage-card-extra {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: 92px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    margin-bottom: 6px;
+  }
+
+  .labpage-card.is-mob-expanded .labpage-spec-grid {
+    margin-bottom: 0;
+  }
+
+  .explore-link--mob-hide {
+    display: none;
+  }
+
+  .labpage-spec-grid {
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    gap: 6px;
+  }
+
+  .labpage-spec-grid strong {
+    font-size: 11.6px;
+  }
+
+  .labpage-card-actions {
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 8px;
+  }
+
+  .labpage-card-actions .mob-details-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    border-radius: 2px;
+    border: 1px solid rgba(245, 245, 243, 0.26);
+    background: rgba(245, 245, 243, 0.05);
+    color: #F5F5F3;
+    font-family: "Geist Mono", monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .labpage-card-actions .mob-details-btn[aria-expanded="true"] {
+    background: rgba(245, 245, 243, 0.14);
+    border-color: rgba(245, 245, 243, 0.55);
+  }
+
+  .labpage-viewport .site-footer--obsidian {
+    padding-block: 5px;
+  }
+
+  .labpage-viewport .footer-inner {
+    gap: 2px;
+  }
+
+  .labpage-viewport .footer-nav {
+    gap: 3px 8px;
+  }
+
+  .labpage-viewport .footer-link,
+  .labpage-viewport .footer-copy {
+    font-size: 8.5px;
+    letter-spacing: 0.075em;
+  }
+}
+
+/* Landscape / Ultra-Short Mobile Screen Safety Valve (< 520px height) */
+@media (max-width: 960px) and (max-height: 519px) {
+  html.lab-stage-html,
+  body.lab-stage-body {
+    overflow-y: auto !important;
+    height: auto !important;
+  }
+
+  .labpage-viewport {
+    position: relative;
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+}
