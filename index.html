@@ -48,7 +48,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261218obs4">
+  <link rel="stylesheet" href="styles.css?v=20261218obs6">
 </head>
 <body class="home-body">
 
@@ -311,13 +311,13 @@
                 </div>
                 <h2 class="mission-reel-title" data-kinetic-head>Server Cooling Without Forever Chemicals</h2>
                 <div class="mission-reel-blocks">
-                  <div>
+                  <div class="mission-block-problem">
                     <h3 class="mini-label mini-label--dark">The problem</h3>
                     <p>
                       Data centers cool dense chips by submerging boards directly in dielectric fluids. For years the industry relied on 3M&rsquo;s Novec line &mdash; PFAS &ldquo;forever chemicals&rdquo; discontinued at the close of 2025.
                     </p>
                   </div>
-                  <div>
+                  <div class="mission-block-core">
                     <h3 class="mini-label mini-label--dark">The mission</h3>
                     <p>
                       Anubis mines expired pre-2006 patents and industrial chemistry outside computing to find safe, PFAS-free immersion fluids that match the cooling and insulation without environmental buildup.
@@ -346,7 +346,10 @@
                   </div>
                 </aside>
 
-                <a href="#findings" class="explore-link explore-link--dark">See the findings format &rarr;</a>
+                <div class="mission-card-actions">
+                  <button type="button" class="mob-details-btn" data-mob-details-toggle aria-expanded="false">Details +</button>
+                  <a href="#findings" class="explore-link explore-link--dark">See the findings format &rarr;</a>
+                </div>
               </article>
 
               <article class="mission-copy-panel" id="miss-panel-1" role="tabpanel" aria-labelledby="miss-tab-1" data-mission-copy="1" inert>
@@ -356,13 +359,13 @@
                 </div>
                 <h2 class="mission-reel-title" data-kinetic-head>Power Grid Durability</h2>
                 <div class="mission-reel-blocks">
-                  <div>
+                  <div class="mission-block-problem">
                     <h3 class="mini-label mini-label--dark">The bottleneck</h3>
                     <p>
                       Regional power lines and substations are carrying heavier continuous loads than they were designed for, accelerating insulation fatigue, conductor sag, and transformer wear.
                     </p>
                   </div>
-                  <div>
+                  <div class="mission-block-core">
                     <h3 class="mini-label mini-label--dark">The mission</h3>
                     <p>
                       Searching adjacent metallurgy and polymer patents for protective materials and coatings that help aging, overloaded power grids carry higher load without overheating or failing early.
@@ -374,7 +377,10 @@
                   <div><span>Primary gate</span><strong>Thermal cycling &amp; retrofit grid compatibility</strong></div>
                   <div><span>Queue position</span><strong>Next after Mission 01 blinded review</strong></div>
                 </div>
-                <a href="#contact" class="explore-link explore-link--dark">Partner on Mission 02 &rarr;</a>
+                <div class="mission-card-actions">
+                  <button type="button" class="mob-details-btn" data-mob-details-toggle aria-expanded="false">Details +</button>
+                  <a href="#contact" class="explore-link explore-link--dark">Partner on Mission 02 &rarr;</a>
+                </div>
               </article>
 
               <article class="mission-copy-panel" id="miss-panel-2" role="tabpanel" aria-labelledby="miss-tab-2" data-mission-copy="2" inert>
@@ -384,13 +390,13 @@
                 </div>
                 <h2 class="mission-reel-title" data-kinetic-head>Scarce-Metal Swaps</h2>
                 <div class="mission-reel-blocks">
-                  <div>
+                  <div class="mission-block-problem">
                     <h3 class="mini-label mini-label--dark">The bottleneck</h3>
                     <p>
                       Modern electric motors, high-strength magnets, and industrial batteries rely on concentrated rare-earth supply chains vulnerable to price spikes and export controls.
                     </p>
                   </div>
-                  <div>
+                  <div class="mission-block-core">
                     <h3 class="mini-label mini-label--dark">The mission</h3>
                     <p>
                       Finding practical chemistry and alloy substitutes from unrelated manufacturing fields to reduce or replace rare-earth metals inside motors, magnets, and industrial batteries.
@@ -402,7 +408,10 @@
                   <div><span>Primary gate</span><strong>Flux retention &amp; abundant feedstock supply</strong></div>
                   <div><span>Queue position</span><strong>Horizon queue &middot; scoping active</strong></div>
                 </div>
-                <a href="#contact" class="explore-link explore-link--dark">Partner on Mission 03 &rarr;</a>
+                <div class="mission-card-actions">
+                  <button type="button" class="mob-details-btn" data-mob-details-toggle aria-expanded="false">Details +</button>
+                  <a href="#contact" class="explore-link explore-link--dark">Partner on Mission 03 &rarr;</a>
+                </div>
               </article>
             </div>
           </div>
@@ -533,6 +542,10 @@
               <strong>What stays public vs. protected:</strong>
               We publish the problem, the plain-English result, the physics limits, and what failed with zero paywall. Core formulas and full recipes remain blinded and protected.
             </div>
+
+            <div class="findings-mob-actions">
+              <button type="button" class="mob-details-btn" data-mob-details-toggle aria-expanded="false">Details +</button>
+            </div>
           </div>
 
           <div class="findings-diagram-col">
@@ -590,6 +603,7 @@
                   <strong>Internal R&amp;D:</strong> Orbitarium &amp; ATLAS World Models (3D space environments for training future space robots)
                 </div>
                 <div class="lab-row-links">
+                  <button type="button" class="mob-details-btn" data-mob-details-toggle aria-expanded="false">Details +</button>
                   <a href="spatial-lab.html" class="explore-link">Spatial Intelligence Lab &rarr;</a>
                 </div>
               </article>
@@ -607,6 +621,7 @@
                   <strong>Internal R&amp;D:</strong> VectorScope Cyber uses neural networks to monitor AI attacks.
                 </div>
                 <div class="lab-row-links">
+                  <button type="button" class="mob-details-btn" data-mob-details-toggle aria-expanded="false">Details +</button>
                   <a href="applied-intelligence-lab.html" class="explore-link">Applied Intelligence Lab &rarr;</a>
                 </div>
               </article>
@@ -624,6 +639,7 @@
                   <strong>Open Broadcast Network:</strong> Video explainers paired with full physics limits, failure modes, and public patent trails.
                 </div>
                 <div class="lab-row-links">
+                  <button type="button" class="mob-details-btn" data-mob-details-toggle aria-expanded="false">Details +</button>
                   <a href="media-lab.html" class="explore-link">Media Lab &rarr;</a>
                   <a href="https://tekbeacon.org" target="_blank" rel="noopener" class="explore-link">TekBeacon.org &nearr;</a>
                 </div>
@@ -684,6 +700,7 @@
                     Herb has built with neural networks since 2019. He started Neural Net Labs to hunt down real answers that keep getting stranded between separate fields and buried in expired patents.
                   </p>
                   <div class="crew-card-actions">
+                    <button type="button" class="mob-details-btn" data-mob-details-toggle aria-expanded="false">Details +</button>
                     <a href="about.html" class="explore-link">Read the Founder&rsquo;s Note &rarr;</a>
                     <button type="button" class="crew-jump-link" data-crew-jump="2">Direct Inquiry &rarr;</button>
                   </div>
@@ -719,6 +736,7 @@
                     </li>
                   </ol>
                   <div class="crew-card-actions">
+                    <button type="button" class="mob-details-btn" data-mob-details-toggle aria-expanded="false">Details +</button>
                     <button type="button" class="crew-jump-link" data-crew-jump="2">Apply or Partner via Direct Inquiry &rarr;</button>
                   </div>
                 </article>
@@ -799,6 +817,6 @@
 
   </main>
 
-  <script defer src="assets/js/n2l-mission-stage.js?v=20261218obs5"></script>
+  <script defer src="assets/js/n2l-mission-stage.js?v=20261218obs6"></script>
 </body>
 </html>

@@ -383,13 +383,15 @@
         const drawer = document.getElementById('mobile-drawer');
         const inOpenDrawer = drawer && !drawer.hidden && drawer.contains(t);
         const inScrollableTextarea = t && t.tagName === 'TEXTAREA' && t.scrollHeight > t.clientHeight + 2;
+        const expCard = t && t.closest ? t.closest('.findings-open-copy, .is-mob-expanded') : null;
+        const inScrollableDetails = expCard && expCard.scrollHeight > expCard.clientHeight + 2;
         const activeTag = document.activeElement && document.activeElement.tagName ? document.activeElement.tagName : '';
         const keyboardCompact =
           window.innerWidth <= 960 &&
           window.innerHeight < 520 &&
           (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT');
 
-        touchAllowNative = Boolean(inOpenDrawer || inScrollableTextarea || keyboardCompact);
+        touchAllowNative = Boolean(inOpenDrawer || inScrollableTextarea || inScrollableDetails || keyboardCompact);
         touchLatched = false;
         touchStartX = e.touches[0].clientX;
         touchStartY = e.touches[0].clientY;
@@ -3669,7 +3671,7 @@
 
       const cx = cw * 0.50;
       const cy = ch * 0.49;
-      const scale = Math.min(cw, ch) * 0.305;
+      const scale = Math.min(cw, ch) * (cw > ch * 1.35 ? 0.342 : 0.305);
       const baseYaw = lerp(lerp(0.54, 0.38, t01), 0.30, t12);
       const yaw = baseYaw + Math.sin(simT * 0.28) * 0.16 + mouseX * 0.22;
       const pitch = lerp(lerp(0.42, 0.32, t01), 0.68, t12) - mouseY * 0.12;
@@ -4057,8 +4059,8 @@
     const drawTab1Specs = () => {
       const narrowCv = cw < 430;
       const cx = cw * 0.50;
-      const cy = ch * 0.57;
-      const scale = Math.min(cw, ch) * (narrowCv ? 0.245 : 0.285);
+      const cy = ch * 0.56;
+      const scale = Math.min(cw, ch) * (narrowCv ? 0.282 : 0.285);
       const yaw = simT * 0.14 + mouseX * 0.18;
       const pitch = 0.54 - mouseY * 0.10;
 
@@ -6182,7 +6184,7 @@
       const isCompact = cw < 480 || ch < 340;
       const cx = cw * 0.50;
       const cy = ch * (isCompact ? 0.50 : 0.48);
-      const scale = isCompact ? Math.min(cw * 0.275, ch * 0.305) : Math.min(cw, ch) * 0.325;
+      const scale = isCompact ? Math.min(cw * 0.265, ch * 0.348) : Math.min(cw, ch) * 0.325;
       const yaw = 0.34 + Math.sin(simT * 0.22) * 0.14 + mouseX * 0.22;
       const pitch = 0.32 - mouseY * 0.12;
 
@@ -6365,6 +6367,7 @@
       if (clamped === activeIdx) return;
       activeIdx = clamped;
       runtimeState.crewIdx = clamped;
+      act.setAttribute('data-crew-step', String(clamped));
 
       railBtns.forEach((tb) => {
         const on = Number(tb.getAttribute('data-crew-btn')) === clamped;
@@ -7252,6 +7255,38 @@
     cinemaState.listeners.push(syncHandoffs);
   }
 
+  function initMobileDetailsToggles() {
+    const btns = Array.from(document.querySelectorAll('[data-mob-details-toggle]'));
+    if (!btns.length) return;
+
+    const collapseAll = () => {
+      document.querySelectorAll('.is-mob-expanded').forEach((card) => {
+        card.classList.remove('is-mob-expanded');
+        card.scrollTop = 0;
+      });
+      btns.forEach((b) => {
+        b.setAttribute('aria-expanded', 'false');
+        b.textContent = 'Details +';
+      });
+    };
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const host = btn.closest('.mission-copy-panel, .findings-vellum-sheet, .lab-spotlight-card, .crew-spotlight-card');
+        if (!host) return;
+        const willOpen = !host.classList.contains('is-mob-expanded');
+        if (willOpen) collapseAll();
+        host.classList.toggle('is-mob-expanded', willOpen);
+        if (!willOpen) host.scrollTop = 0;
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        btn.textContent = willOpen ? 'Less \u2212' : 'Details +';
+      });
+    });
+
+    cinemaState.listeners.push(collapseAll);
+  }
+
   function boot() {
     kineticApi = initKineticTypography();
     const director = initCinemaDirector();
@@ -7264,6 +7299,7 @@
     });
     initPhysicsGauges();
     initForms();
+    initMobileDetailsToggles();
     const hero = initHeroHorizon();
     initManifestoReveal();
     initManifestoField();

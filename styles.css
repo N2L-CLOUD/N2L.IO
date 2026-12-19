@@ -9046,7 +9046,10 @@ body.home-body {
     display: block !important;
   }
 
-  /* Compact Act 02 & Act 03 & Act 05 to leave clean 54px+ top header strip on 390x664 */
+  /* =========================================================================
+     MOBILE VISUAL-FIRST HIERARCHY (Option A — Hero-Sized 175–230px 3D Stages
+     Across ALL Sections + Clean 2-Line Cards + 1-Tap "Details +" Expanders)
+     ========================================================================= */
   .home-body .pipeline-stage-inner,
   .home-body .missions-stage-inner,
   .home-body .labs-stage-inner {
@@ -9055,56 +9058,167 @@ body.home-body {
   }
 
   .home-body .pipeline-spotlight-grid .pipeline-visual-col {
-    height: clamp(148px, 23dvh, 218px);
+    height: clamp(174px, 26.8dvh, 224px);
   }
 
   .home-body .missions-topbar {
     margin-bottom: 4px;
-    gap: 1px;
+    gap: 2px;
   }
 
-  .home-body .missions-reel-grid {
-    gap: 4px;
+  .home-body .missions-reel-grid,
+  .home-body .labs-spotlight-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .home-body .missions-visual-stage,
+  .home-body .missions-copy-stage,
+  .home-body .labs-visual-col,
+  .home-body .lab-spotlight-stage {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
   }
 
   .home-body .missions-visual-stage {
-    height: clamp(92px, 14.4dvh, 148px);
+    height: clamp(182px, 28dvh, 232px);
+  }
+
+  .home-body .missions-telemetry,
+  .home-body .labs-telemetry {
+    font-size: 8.5px;
+    letter-spacing: 0.075em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .home-body .missions-telemetry > span:first-child,
+  .home-body .labs-telemetry > span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .home-body .mission-copy-panel {
-    padding: 8px 12px;
+    padding: 12px 14px;
   }
 
   .home-body .mission-reel-title {
-    font-size: clamp(1.22rem, 5.0vw, 1.50rem);
-    margin: 1px 0 4px;
+    font-size: clamp(1.26rem, 5.2vw, 1.52rem);
+    margin: 2px 0 6px;
   }
 
   .home-body .mission-reel-blocks {
-    gap: 3px;
-    margin-bottom: 5px;
+    gap: 8px;
+    margin-bottom: 8px;
   }
 
   .home-body .mission-reel-blocks p {
-    font-size: 11.1px;
-    line-height: 1.27;
+    font-size: 12.4px;
+    line-height: 1.42;
+  }
+
+  /* Collapsed Mission Card: Show crisp Mission summary + Details + CTA (Zero wall of text!) */
+  .home-body .mission-copy-panel:not(.is-mob-expanded) .mission-block-problem,
+  .home-body .mission-copy-panel:not(.is-mob-expanded) .mission-block-core .mini-label,
+  .home-body .mission-copy-panel:not(.is-mob-expanded) .mission-physics-strip,
+  .home-body .mission-copy-panel:not(.is-mob-expanded) .mission-horizon-ledger {
+    display: none;
+  }
+
+  .home-body .mission-copy-panel.is-mob-expanded,
+  .home-body .lab-spotlight-card.is-mob-expanded {
+    max-height: min(37dvh, 260px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  .home-body #findings .findings-vellum-sheet.is-mob-expanded .findings-open-copy {
+    max-height: min(30dvh, 215px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding-right: 4px;
+  }
+
+  .home-body #crew .crew-spotlight-card.is-mob-expanded {
+    max-height: min(35dvh, 236px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
   }
 
   .home-body .mission-physics-strip {
-    margin-bottom: 5px;
+    margin-bottom: 8px;
   }
 
   .home-body .mission-horizon-ledger {
-    padding: 5px 0;
-    margin-bottom: 6px;
-    gap: 3px;
+    padding: 6px 0;
+    margin-bottom: 8px;
+    gap: 4px;
+  }
+
+  .home-body .mission-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(245, 245, 243, 0.10);
+  }
+
+  /* Shared Architectural "Details +" Pill Button (Mobile Only) */
+  .home-body .mob-details-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    border-radius: 2px;
+    border: 1px solid rgba(245, 245, 243, 0.26);
+    background: rgba(245, 245, 243, 0.05);
+    color: #F5F5F3;
+    font-family: "Geist Mono", monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease;
+  }
+
+  .home-body .mob-details-btn[aria-expanded="true"] {
+    background: rgba(245, 245, 243, 0.14);
+    border-color: rgba(245, 245, 243, 0.55);
+  }
+
+  /* Act 05 — 04 · The Three Labs: Big 190–238px 3D Stage + Clean 2-Line Card */
+  .home-body .labs-act-sub {
+    display: none;
   }
 
   .home-body .labs-spotlight-grid .labs-visual-col {
-    height: clamp(134px, 20.4dvh, 196px);
+    height: clamp(198px, 30.2dvh, 242px);
   }
 
-  /* Act 04 — 03 · Plain-Language Findings (Full 3-Step Mobile Cinema Stage fitting 390x664 with zero clipping!) */
+  .home-body .lab-spotlight-card:not(.is-mob-expanded) .lab-spotlight-systems {
+    display: none;
+  }
+
+  .home-body .lab-spotlight-card .lab-row-links {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(245, 245, 243, 0.10);
+  }
+
+  /* Act 04 — 03 · Plain-Language Findings: Big 172–218px 3D Blueprint + Clean Summary Card */
   .home-body #findings.findings-open-band.cinema-act {
     display: flex;
     flex-direction: column;
@@ -9113,56 +9227,63 @@ body.home-body {
   }
 
   .home-body #findings .band-head {
-    margin-bottom: 5px;
+    margin-bottom: 6px;
   }
 
   .home-body #findings .band-kicker {
     font-size: 10px;
-    margin-bottom: 1px;
-  }
-
-  .home-body #findings .band-title {
-    font-size: clamp(1.32rem, 5.4vw, 1.62rem);
-    line-height: 1.04;
     margin-bottom: 2px;
   }
 
+  .home-body #findings .band-title {
+    font-size: clamp(1.36rem, 5.5vw, 1.66rem);
+    line-height: 1.06;
+    margin-bottom: 0;
+  }
+
   .home-body #findings .band-sub {
-    font-size: 10.8px;
-    line-height: 1.24;
+    display: none;
   }
 
   .home-body #findings .findings-vellum-sheet {
-    padding: 8px 11px;
+    padding: 10px 13px;
   }
 
   .home-body #findings .findings-open-grid {
-    gap: 5px;
+    gap: 8px;
   }
 
   .home-body #findings .findings-diagram-col {
     order: -1;
-    padding-bottom: 4px;
+    padding-bottom: 6px;
     border-bottom: 1px solid rgba(245, 245, 243, 0.12);
   }
 
   .home-body #findings .findings-diagram-stage {
-    gap: 3px;
+    gap: 4px;
   }
 
   .home-body #findings .findings-diagram-canvas {
-    height: clamp(82px, 12.8dvh, 134px);
+    height: clamp(172px, 26.5dvh, 218px);
   }
 
   .home-body #findings .findings-diagram-meta {
     padding-top: 3px;
-    font-size: 8.6px;
+    font-size: 9px;
+  }
+
+  .home-body #findings .findings-vellum-sheet:not(.is-mob-expanded) .findings-note-bar,
+  .home-body #findings .findings-vellum-sheet:not(.is-mob-expanded) .findings-policy-bar,
+  .home-body #findings .findings-vellum-sheet:not(.is-mob-expanded) #tabpanel-plain .spec-row:nth-child(n+3),
+  .home-body #findings .findings-vellum-sheet:not(.is-mob-expanded) #tabpanel-specs .spec-row:nth-child(n+4),
+  .home-body #findings .findings-vellum-sheet:not(.is-mob-expanded) #tabpanel-challenge .challenge-open-row p {
+    display: none;
   }
 
   .home-body #findings .findings-note-bar {
-    padding-bottom: 4px;
-    margin-bottom: 2px;
-    gap: 1px;
+    padding-bottom: 5px;
+    margin-bottom: 4px;
+    gap: 2px;
   }
 
   .home-body #findings .dossier-badge {
@@ -9170,17 +9291,17 @@ body.home-body {
   }
 
   .home-body #findings .dossier-note {
-    font-size: 9.8px;
-    line-height: 1.22;
+    font-size: 10px;
+    line-height: 1.26;
   }
 
   .home-body #findings .findings-tabs {
-    margin-bottom: 4px;
+    margin-bottom: 6px;
   }
 
   .home-body #findings .findings-tab {
-    padding: 4px 2px 5px;
-    font-size: 11px;
+    padding: 5px 2px 6px;
+    font-size: 11.2px;
   }
 
   .home-body #findings .tabpanel-meta {
@@ -9188,66 +9309,75 @@ body.home-body {
   }
 
   .home-body #findings .spec-row {
-    padding: 3.5px 0;
-    gap: 1px;
+    padding: 5px 0;
+    gap: 2px;
   }
 
   .home-body #findings .spec-row dt {
-    font-size: 10.8px;
+    font-size: 11px;
   }
 
   .home-body #findings .spec-row dd {
-    font-size: 10.9px;
-    line-height: 1.25;
-    gap: 2px;
+    font-size: 11.8px;
+    line-height: 1.35;
+    gap: 3px;
   }
 
   .home-body #findings #tabpanel-specs .spec-row {
     display: grid;
-    grid-template-columns: 96px 1fr;
+    grid-template-columns: 98px 1fr;
     gap: 8px;
     align-items: center;
-    padding: 3px 0;
+    padding: 4.5px 0;
   }
 
   .home-body #findings #tabpanel-specs .spec-row dd {
-    font-size: 10.3px;
-    line-height: 1.20;
+    font-size: 11px;
+    line-height: 1.28;
   }
 
   .home-body #findings .challenge-open-row {
-    padding: 3.5px 0;
-    gap: 1px;
+    padding: 5px 0;
+    gap: 2px;
   }
 
   .home-body #findings .challenge-idx {
-    font-size: 8.8px;
+    font-size: 9px;
     margin-bottom: 0;
   }
 
   .home-body #findings .challenge-open-row h4 {
-    font-size: 11.8px;
+    font-size: 12.4px;
     margin-bottom: 1px;
   }
 
   .home-body #findings .challenge-open-row p {
-    font-size: 10.5px;
-    line-height: 1.22;
+    font-size: 11px;
+    line-height: 1.30;
   }
 
   .home-body #findings .findings-policy-bar {
-    margin-top: 4px;
-    padding-top: 4px;
-    font-size: 9.8px;
-    line-height: 1.22;
+    margin-top: 6px;
+    padding-top: 6px;
+    font-size: 10.2px;
+    line-height: 1.28;
   }
 
-  /* Act 06 — 05 · Crew & Contact + Compact Docked Footer on Mobile */
+  .home-body #findings .findings-mob-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(245, 245, 243, 0.10);
+  }
+
+  /* Act 06 — 05 · Crew & Contact: Big 134–174px Singularity Crest on Founder/Vetting; Compact on Form */
   .home-body #crew.cinema-act--crew {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 54px 0 0 !important;
+    padding: 58px 0 0 !important;
   }
 
   .home-body #crew .crew-sticky-track {
@@ -9282,26 +9412,43 @@ body.home-body {
   }
 
   .home-body #crew .crew-visual-col {
-    height: clamp(54px, 8.8dvh, 88px);
-    gap: 1px;
+    height: clamp(82px, 13.4dvh, 134px);
+    gap: 2px;
+    transition: height 0.24s ease;
   }
 
   .home-body #crew .crew-visual-col .finale-crest {
-    width: clamp(44px, 7.2dvh, 72px);
-    height: clamp(44px, 7.2dvh, 72px);
+    width: clamp(70px, 11.4dvh, 116px);
+    height: clamp(70px, 11.4dvh, 116px);
+    transition: width 0.24s ease, height 0.24s ease;
+  }
+
+  .home-body #crew[data-crew-step="2"] .crew-visual-col {
+    height: clamp(54px, 8.8dvh, 84px);
+  }
+
+  .home-body #crew[data-crew-step="2"] .crew-visual-col .finale-crest {
+    width: clamp(44px, 7.2dvh, 68px);
+    height: clamp(44px, 7.2dvh, 68px);
   }
 
   .home-body #crew .crew-spotlight-card {
-    padding: 9px 12px !important;
+    padding: 11px 13px !important;
+  }
+
+  .home-body #crew .founder-summary-card:not(.is-mob-expanded) .founder-summary-bio,
+  .home-body #crew .vetting-rules-card:not(.is-mob-expanded) .vetting-list p {
+    display: none;
   }
 
   .home-body #crew .crew-spotlight-card .vetting-list li {
-    padding: 5px 0;
+    padding: 6px 0;
   }
 
   .home-body #crew .crew-spotlight-card .vetting-list p {
-    font-size: 11.3px;
-    line-height: 1.28;
+    font-size: 11.4px;
+    line-height: 1.32;
+    margin-top: 2px;
   }
 
   .home-body #crew .crew-spotlight-card .contact-card-sub {
@@ -9370,5 +9517,17 @@ body.home-body {
     min-height: 100%;
     padding-top: 56px;
     padding-bottom: 18px;
+  }
+}
+
+/* Desktop Guard (>= 961px): Keep 100% of full inline copy visible & hide mobile Details buttons */
+@media (min-width: 961px) {
+  .mob-details-btn,
+  .findings-mob-actions {
+    display: none !important;
+  }
+
+  .mission-card-actions {
+    display: contents;
   }
 }
