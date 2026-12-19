@@ -1,0 +1,84 @@
+# Neural Net Labs (N2L.dev) — Complete Plain-English Digest
+
+- **Organization:** Neural Net Labs (`N2L.dev`)
+- **Type:** Independent American scientific research firm based in the United States
+- **Founder & Chief Systems Architect:** Herb Chiposi (building with neural networks since 2019)
+- **Contact Email:** admin@tekbeacon.org
+- **Canonical URL:** https://n2l.dev/
+- **Media Broadcasts & Open Reports:** https://tekbeacon.org
+- **Sitemap:** https://n2l.dev/sitemap.xml
+- **Agent Guide:** https://n2l.dev/llms.txt
+
+---
+
+## 1. Mission Control Overview
+
+Neural Net Labs runs focused science missions on hard industrial problems, searching expired patents and scientific research across every field for practical solutions others missed.
+
+Most industrial R&D stalls inside narrow domain silos: a thermal engineer rarely reads 1990s electrical transformer patents, and a polymer chemist rarely reads aerospace tribology archives. Neural Net Labs bridges those blind spots by pairing frontier neural networks with strict, deterministic Python physics filters.
+
+---
+
+## 2. How Every Mission Works (4-Step Pipeline)
+
+1. **01 Gather:** Ingests global scientific literature and pre-2006 expired patents across unrelated disciplines, plus real-world physical bottleneck signals from Satalytics.
+2. **02 Filter:** Enforces hard Python physics, chemistry, thermal, and industrial cost limits — immediately discarding candidates that violate physical reality or unit economics.
+3. **03 Connect:** Maps surviving mechanisms across separate industries to uncover practical combinations that single-field teams overlooked.
+4. **04 Prove:** Routes shortlisted candidates into blinded outside specialist stress-testing (materials, thermal, and industrial supply tracks) before publishing plain-English results.
+
+---
+
+## 3. Active Science Missions
+
+### Mission 01 (Active) — Server Cooling Without Forever Chemicals
+- **The problem:** High-density server immersion cooling often relies on fluorinated PFAS fluids ("forever chemicals") facing severe regulatory and environmental phase-outs.
+- **The mission:** Screen public expired pre-2006 dielectric transformer patents and open tribology literature through Anubis to identify PFAS-free dielectric immersion candidates that survive thermal, viscosity, breakdown-voltage, elastomer-seal, and per-liter cost limits.
+- **Blinded Peer Challenge Tracks:**
+  - *Track A (Materials — Seal & Elastomer Wear):* Testing swelling and brittle hardening against common nitrile, EPDM, and Viton seals.
+  - *Track B (Thermal — Heat & Moisture Breakdown):* Stress-testing acid formation and breakdown voltage under repeated thermal cycling.
+  - *Track C (Supply — Industrial Purity & Cost):* Auditing feedstock purity grades and per-liter scale pricing before any candidate ships.
+
+### Mission 02 — Power Grid Durability
+- **The bottleneck:** Rapid hyperscale data center buildouts and electrification are straining utility interconnection queues, transformers, and grid hardware worldwide.
+- **The mission:** Ground materials and thermal R&D in physical power-grid failure points tracked by Satalytics across major utility corridors.
+
+### Mission 03 — Scarce-Metal Swaps
+- **The bottleneck:** Critical industrial processes depend on geopolitically concentrated or supply-constrained scarce metals.
+- **The mission:** Mine cross-field patent and materials archives for lower-cost, physically validated industrial substitutes.
+
+---
+
+## 4. Findings & Open Science Policy
+
+One finding is presented in three ways: **Plain English**, **Technical Specs**, and **Peer Challenge**.
+
+- **What stays public (zero paywall):** The industrial problem, the plain-English result, the physics limits, and what failed — published openly via TekBeacon.org video broadcasts and open technical reports.
+- **What stays protected:** Core formulas and full industrial recipes remain blinded and protected.
+
+---
+
+## 5. Three Labs & Five Systems
+
+### 01 · Spatial Intelligence Lab (`https://n2l.dev/spatial-lab.html`)
+Watches the physical world: tracks satellite feeds, power grids, and hyperscale data center buildouts on Earth, and builds 3D space environments for training future space robots.
+- **Satalytics (`https://n2l.dev/satalytics.html`):** Tracks satellite SAR imagery, utility power grid interconnection queues, and hyperscale data center buildout hubs (including Northern Virginia, Texas ERCOT, Phoenix, Ohio PJM, Sao Paulo, Dublin EirGrid, Frankfurt FLAP-D, Mumbai, Johor/Singapore, and Tokyo TEPCO) so every N2L mission starts from physical reality rather than hype.
+- **Orbitarium (`https://n2l.dev/orbitarium.html`):** Real-time 3D world model of our solar system — from the Sun to the Kuiper Belt — built on live orbital telemetry for human exploration and training future space robots.
+- **ATLAS World Models (`https://n2l.dev/atlas.html`):** Simulation framework generating physically grounded 3D planetary, crater, and deep-space environments for training future space robots.
+
+### 02 · Applied Intelligence Lab (`https://n2l.dev/applied-intelligence-lab.html`)
+Runs the mission pipelines: engineers deterministic frontier neural-network systems and monitors adversarial attack surfaces.
+- **Anubis (`https://n2l.dev/anubis.html`):** The discovery engine behind every N2L mission — deterministic agentic infrastructure incorporating TCP/IP principles that mines global research and pre-2006 expired patents, cuts candidates violating hard Python physics or cost limits, and pairs survivors across industries.
+- **VectorScope Cyber (`https://n2l.dev/vectorscope.html`):** Internal R&D platform using neural networks to monitor AI attack surfaces and flag emerging threats in real time.
+
+### 03 · Media Lab (`https://n2l.dev/media-lab.html`)
+Shares what we find: turns verified mission findings into accessible public science media at **TekBeacon.org** (`https://tekbeacon.org`).
+- **Science Video Broadcasts:** Plain-language science video broadcasts and visual explainers built for chemists, grid engineers, operators, and curious readers alike — 100% open with zero paywalls.
+- **Zero-Paywall Open Technical Reports:** Structured technical dossiers pairing visible physics limits, failed-candidate records, and expired-patent trails while keeping core formulas sealed.
+
+---
+
+## 6. Founder & Contact
+
+- **Founder:** Herb Chiposi (`https://n2l.dev/about.html`) — Founder & Chief Systems Architect of Neural Net Labs (`N2L.dev`), building with Transformers, GANs, CNNs, and frontier neural networks since 2019, evolving into deterministic, scalable agentic infrastructure incorporating TCP/IP principles.
+- **Inquiries:** Mission partnerships, blinded specialist crew vetting, or direct research inquiries via `admin@tekbeacon.org` or `https://n2l.dev/#contact`.
+- **Privacy Policy:** `https://n2l.dev/privacy.html` — No ad trackers, no behavioral cookies, confidential handling of partner and specialist inquiries.

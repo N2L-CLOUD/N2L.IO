@@ -1,7 +1,38 @@
+# Neural Net Labs (N2L.dev) — Crawler & AI Search Policy
+# Explicitly welcome standard search engines and AI search/citation bots.
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 User-agent: *
 Allow: /
 Disallow: /n2l-design-test.html
 Disallow: /login.html
 Disallow: /join.html
+Disallow: /probable-sounds.html
 
 Sitemap: https://n2l.dev/sitemap.xml

@@ -9,37 +9,137 @@
   <link rel="canonical" href="https://n2l.dev/">
   <link rel="icon" type="image/svg+xml" href="assets/svg/favicon.svg">
 
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Neural Net Labs (N2L.dev)">
+  <meta property="og:title" content="N2L.dev — Mission control for scientific discovery">
+  <meta property="og:description" content="Neural Net Labs runs focused science missions on hard industrial problems, searching expired patents and research across every field for practical solutions others missed.">
+  <meta property="og:url" content="https://n2l.dev/">
+  <meta property="og:image" content="https://n2l.dev/assets/og-n2l-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="N2L.dev — Mission control for scientific discovery">
+  <meta name="twitter:description" content="Neural Net Labs runs focused science missions on hard industrial problems, searching expired patents and research across every field for practical solutions others missed.">
+  <meta name="twitter:image" content="https://n2l.dev/assets/og-n2l-card.png">
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebSite",
+        "@id": "https://n2l.dev/#website",
+        "url": "https://n2l.dev/",
+        "name": "Neural Net Labs — N2L.dev",
+        "description": "Independent American scientific research firm based in the United States running focused science missions on hard industrial bottlenecks.",
+        "publisher": {
+          "@id": "https://n2l.dev/#organization"
+        }
+      },
+      {
         "@type": "Person",
         "@id": "https://n2l.dev/#herb-chiposi",
         "name": "Herb Chiposi",
+        "url": "https://n2l.dev/about.html",
+        "email": "mailto:admin@tekbeacon.org",
         "jobTitle": "Founder & Chief Systems Architect",
         "worksFor": {
-          "@type": "Organization",
-          "name": "Neural Net Labs",
-          "alternateName": "N2L",
-          "url": "https://n2l.dev"
+          "@id": "https://n2l.dev/#organization"
         },
         "sameAs": [
           "https://tekbeacon.org",
           "https://n2l.dev/about.html"
         ],
-        "description": "Founder and Chief Systems Architect of Neural Net Labs (N2L.dev) — building with neural networks since 2019."
+        "description": "Founder and Chief Systems Architect of Neural Net Labs (N2L.dev) — an independent American research firm building with frontier neural networks since 2019."
       },
       {
         "@type": "Organization",
         "@id": "https://n2l.dev/#organization",
         "name": "Neural Net Labs",
-        "alternateName": "N2L.dev",
+        "alternateName": [
+          "N2L",
+          "N2L.dev"
+        ],
         "url": "https://n2l.dev",
+        "logo": "https://n2l.dev/assets/svg/n2l-mark-light.svg",
+        "email": "admin@tekbeacon.org",
         "founder": {
           "@id": "https://n2l.dev/#herb-chiposi"
         },
-        "description": "Neural Net Labs runs focused science missions, searching expired patents and research across fields for practical solutions others missed."
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "US"
+        },
+        "location": {
+          "@type": "Place",
+          "name": "United States"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "research inquiries",
+          "email": "admin@tekbeacon.org",
+          "url": "https://n2l.dev/#contact"
+        },
+        "sameAs": [
+          "https://tekbeacon.org"
+        ],
+        "knowsAbout": [
+          "PFAS-free server immersion cooling",
+          "expired patent scientific discovery",
+          "satellite power grid and data center telemetry",
+          "3D space robotics world models",
+          "deterministic neural network discovery pipelines",
+          "Anubis",
+          "Satalytics",
+          "Orbitarium",
+          "ATLAS World Models",
+          "VectorScope Cyber",
+          "TekBeacon open science broadcasts"
+        ],
+        "description": "Neural Net Labs (N2L.dev) is an independent American scientific research firm based in the United States running focused science missions across expired patents, hard physics, and frontier neural networks.",
+        "owns": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "Anubis",
+            "url": "https://n2l.dev/anubis.html",
+            "applicationCategory": "Scientific Discovery Engine",
+            "description": "Deterministic neural-network and Python physics discovery engine mining global research and pre-2006 expired patents."
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Satalytics",
+            "url": "https://n2l.dev/satalytics.html",
+            "applicationCategory": "Earth Telemetry & Grid Intelligence",
+            "description": "Tracks satellite imagery, utility power grid queues, and hyperscale data center buildouts."
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Orbitarium",
+            "url": "https://n2l.dev/orbitarium.html",
+            "applicationCategory": "3D Orbital World Model",
+            "description": "Real-time 3D solar system world model built on orbital data for exploration and training future space robots."
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "ATLAS World Models",
+            "url": "https://n2l.dev/atlas.html",
+            "applicationCategory": "Space Robotics Simulation",
+            "description": "Physically grounded 3D planetary and deep-space simulation environments for training future space robots."
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "VectorScope Cyber",
+            "url": "https://n2l.dev/vectorscope.html",
+            "applicationCategory": "AI Attack-Surface Monitoring",
+            "description": "Internal R&D platform using neural networks to monitor AI attack surfaces and flag emerging threats in real time."
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "TekBeacon.org",
+            "url": "https://tekbeacon.org",
+            "description": "Plain-language science video broadcasts and zero-paywall open technical reports from N2L Media Lab."
+          }
+        ]
       }
     ]
   }
@@ -48,7 +148,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261219obs8">
+  <link rel="stylesheet" href="styles.css?v=20261219obs9">
 </head>
 <body class="home-body">
 
@@ -517,21 +617,21 @@
                 <div class="challenge-open-row">
                   <span class="challenge-idx">Track A &middot; Materials</span>
                   <div>
-                    <h4>Seal &amp; Elastomer Wear</h4>
+                    <h3>Seal &amp; Elastomer Wear</h3>
                     <p>One polymer specialist tests swelling and brittle hardening against common nitrile, EPDM, and Viton seals.</p>
                   </div>
                 </div>
                 <div class="challenge-open-row">
                   <span class="challenge-idx">Track B &middot; Thermal</span>
                   <div>
-                    <h4>Heat &amp; Moisture Breakdown</h4>
+                    <h3>Heat &amp; Moisture Breakdown</h3>
                     <p>One thermal chemist stress-tests acid formation and breakdown voltage under repeated thermal cycling.</p>
                   </div>
                 </div>
                 <div class="challenge-open-row">
                   <span class="challenge-idx">Track C &middot; Supply</span>
                   <div>
-                    <h4>Industrial Purity &amp; Cost</h4>
+                    <h3>Industrial Purity &amp; Cost</h3>
                     <p>One process engineer audits feedstock purity grades and per-liter scale pricing before any candidate ships.</p>
                   </div>
                 </div>
@@ -808,6 +908,7 @@
             <a href="applied-intelligence-lab.html" class="footer-link">Applied Lab</a>
             <a href="media-lab.html" class="footer-link">Media Lab</a>
             <a href="about.html" class="footer-link">About</a>
+            <a href="privacy.html" class="footer-link">Privacy</a>
             <a href="#contact" class="footer-link">Contact</a>
           </nav>
           <p class="footer-copy">&copy; 2026 Neural Net Labs &mdash; N2L.dev</p>
@@ -817,6 +918,6 @@
 
   </main>
 
-  <script defer src="assets/js/n2l-mission-stage.js?v=20261219obs8"></script>
+  <script defer src="assets/js/n2l-mission-stage.js?v=20261219obs9"></script>
 </body>
 </html>

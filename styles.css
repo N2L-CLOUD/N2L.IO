@@ -5759,6 +5759,7 @@ body.home-body {
   align-items: baseline;
 }
 
+.challenge-open-row h3,
 .challenge-open-row h4 {
   font-family: var(--font-display);
   font-size: 1.24rem;
@@ -9346,6 +9347,7 @@ body.home-body {
     margin-bottom: 0;
   }
 
+  .home-body #findings .challenge-open-row h3,
   .home-body #findings .challenge-open-row h4 {
     font-size: 12.4px;
     margin-bottom: 1px;
