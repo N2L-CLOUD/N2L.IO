@@ -4682,20 +4682,22 @@
       });
     };
 
-    // Real-World Continental Power-Grid & Data-Center Bottleneck Hubs (lat_deg, lon_deg)
+    // Real-World 2025–2026 Global Hyperscale Data-Center Buildout Clusters (#4FD1FF) & Utility Grid Queue Bottlenecks (#FFB547)
     const deg2rad = Math.PI / 180;
     const earthHotspots = [
-      { lat: 39.0 * deg2rad, lon: -77.5 * deg2rad, label: 'DATA CENTERS · HEAT SPIKE', short: 'DC HEAT SPIKE', col: '#EA580C', isDC: true, prio: 3 },
-      { lat: -15.8 * deg2rad, lon: -47.9 * deg2rad, label: 'POWER GRID · 94% LOAD', short: 'GRID 94% LOAD', col: '#D97706', isDC: false, prio: 3 },
-      { lat: 31.0 * deg2rad, lon: -99.5 * deg2rad, label: 'POWER GRID · 94% LOAD', short: 'GRID 94% LOAD', col: '#D97706', isDC: false, prio: 2 },
-      { lat: 50.1 * deg2rad, lon: 8.7 * deg2rad, label: 'EU POWER GRID · 92% LOAD', short: 'EU GRID 92%', col: '#D97706', isDC: false, prio: 3 },
-      { lat: 6.5 * deg2rad, lon: 3.4 * deg2rad, label: 'POWER GRID · PEAK LOAD', short: 'GRID PEAK LOAD', col: '#D97706', isDC: false, prio: 2 },
-      { lat: 19.1 * deg2rad, lon: 72.8 * deg2rad, label: 'POWER GRID · 95% LOAD', short: 'GRID 95% LOAD', col: '#D97706', isDC: false, prio: 3 },
-      { lat: 35.7 * deg2rad, lon: 139.7 * deg2rad, label: 'DATA CENTERS · HEAT SPIKE', short: 'DC HEAT SPIKE', col: '#EA580C', isDC: true, prio: 3 },
-      { lat: -33.8 * deg2rad, lon: 151.2 * deg2rad, label: 'POWER GRID · PEAK LOAD', short: 'GRID PEAK LOAD', col: '#0284C7', isDC: false, prio: 2 },
+      { lat: 39.04 * deg2rad, lon: -77.49 * deg2rad, label: 'N. VIRGINIA · 4.5+ GW DC CLUSTER', short: 'N. VIRGINIA · 4.5GW', col: '#4FD1FF', isDC: true, prio: 5 },
+      { lat: 32.78 * deg2rad, lon: -96.80 * deg2rad, label: 'TEXAS ERCOT · GW GRID QUEUE', short: 'TEXAS · ERCOT QUEUE', col: '#FFB547', isDC: false, prio: 4 },
+      { lat: 33.45 * deg2rad, lon: -112.07 * deg2rad, label: 'PHOENIX · 300+ MW GRID QUEUE', short: 'PHOENIX · GRID QUEUE', col: '#FFB547', isDC: false, prio: 3 },
+      { lat: 39.96 * deg2rad, lon: -82.99 * deg2rad, label: 'OHIO PJM · HYPERSCALE BUILDOUT', short: 'OHIO · DC BUILDOUT', col: '#4FD1FF', isDC: true, prio: 3 },
+      { lat: -23.55 * deg2rad, lon: -46.63 * deg2rad, label: 'S\u00C3O PAULO · LATAM DC CORRIDOR', short: 'S\u00C3O PAULO · DC HUB', col: '#4FD1FF', isDC: true, prio: 4 },
+      { lat: 53.35 * deg2rad, lon: -6.26 * deg2rad, label: 'DUBLIN · EIRGRID CONNECTION CAP', short: 'DUBLIN · GRID CAP', col: '#FFB547', isDC: false, prio: 4 },
+      { lat: 50.11 * deg2rad, lon: 8.68 * deg2rad, label: 'FRANKFURT · FLAP-D POWER LIMIT', short: 'FRANKFURT · FLAP-D', col: '#FFB547', isDC: false, prio: 4 },
+      { lat: 19.08 * deg2rad, lon: 72.88 * deg2rad, label: 'MUMBAI · 1+ GW DC EXPANSION', short: 'MUMBAI · 1+ GW DC', col: '#4FD1FF', isDC: true, prio: 4 },
+      { lat: 1.49 * deg2rad, lon: 103.74 * deg2rad, label: 'JOHOR / SG · APAC DC SPILLOVER', short: 'JOHOR · APAC DC HUB', col: '#4FD1FF', isDC: true, prio: 4 },
+      { lat: 35.68 * deg2rad, lon: 139.77 * deg2rad, label: 'TOKYO · TEPCO GRID BOTTLENECK', short: 'TOKYO · TEPCO QUEUE', col: '#FFB547', isDC: false, prio: 4 },
     ];
     const earthGridLinks = [
-      [1, 0], [0, 2], [0, 3], [3, 4], [4, 5], [5, 6], [6, 7],
+      [0, 3], [3, 1], [1, 2], [0, 4], [0, 5], [5, 6], [6, 7], [7, 8], [8, 9],
     ];
 
     // Precompute Applied Lab 3D Neural Lattice (7 -> 9 -> 6 -> Twin Physics Gate -> 3 Verified Monoliths)
@@ -4889,9 +4891,10 @@
 
       // Pre-project all Earth bottleneck hubs so satellites can lock onto nearest front-hemisphere hub!
       const projHubs = earthHotspots.map((hs, idx) => {
+        const p3Top = geo3D(Math.cos(hs.lat), Math.sin(hs.lat), hs.lon, 1.095);
         const pt = spherePt(hs.lat, hs.lon, 1.012);
-        const pinTop = spherePt(hs.lat, hs.lon, 1.11);
-        return { hs, idx, pt, pinTop };
+        const pinTop = project(p3Top.x, p3Top.y, p3Top.z, yaw, pitch, sc, cx, cy);
+        return { hs, idx, pt, pinTop, p3Top };
       });
 
       let frontSatScreen = null;
@@ -4961,7 +4964,7 @@
 
           ctx.save();
           ctx.globalAlpha = w;
-          const beamCol = lockedHub ? '234, 88, 12' : '79, 209, 255';
+          const beamCol = lockedHub && !lockedHub.h.hs.isDC ? '255, 181, 71' : '79, 209, 255';
 
           // Translucent 3D pyramid side faces
           for (let f = 0; f < 4; f += 1) {
@@ -5009,7 +5012,7 @@
 
           // Glowing 3D ground swath footprint quad on Earth's surface
           ctx.fillStyle = `rgba(${beamCol}, 0.22)`;
-          ctx.strokeStyle = lockedHub ? '#FB923C' : '#4FD1FF';
+          ctx.strokeStyle = lockedHub && !lockedHub.h.hs.isDC ? '#FFB547' : '#4FD1FF';
           ctx.lineWidth = 1.3;
           ctx.beginPath();
           ctx.moveTo(cProj[0].sx, cProj[0].sy);
@@ -5292,31 +5295,43 @@
         }
       });
 
-      // Raised 3D Continental Infrastructure Bottleneck Pins & Thermal Pulsing Rings
-      projHubs.forEach(({ hs, idx, pt, pinTop }) => {
-        if (pt.z < 0.06) return;
+      // Raised 3D Continental Hyperscale Campus Prisms (#4FD1FF) & Utility Grid Queue Beacons (#FFB547)
+      projHubs.forEach(({ hs, idx, pt, pinTop, p3Top }) => {
+        if (pt.z < 0.05) return;
         const pulse = 0.5 + 0.5 * Math.sin(simT * 3.1 + idx * 1.3);
 
         ctx.strokeStyle = hs.col;
-        ctx.lineWidth = 1.3;
+        ctx.lineWidth = 1.25;
         ctx.beginPath();
         ctx.moveTo(pt.sx, pt.sy);
         ctx.lineTo(pinTop.sx, pinTop.sy);
         ctx.stroke();
 
-        ctx.fillStyle = hs.col;
-        ctx.strokeStyle = '#FFFFFF';
-        ctx.lineWidth = 1.0;
-        ctx.beginPath();
-        ctx.arc(pinTop.sx, pinTop.sy, (compact ? 2.6 : hs.isDC ? 3.8 : 3.2) * pinTop.persp, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
+        if (hs.isDC) {
+          // 3D miniature hyperscale campus monolith on raised telemetry spire
+          drawIsoCube3D(p3Top.x, p3Top.y, p3Top.z, compact ? 0.025 : 0.030, yaw, pitch, sc, cx, cy, {
+            top: '#E0F7FF',
+            left: '#4FD1FF',
+            front: '#0EA5E9',
+            right: '#0369A1',
+            stroke: '#082F49',
+          }, w);
+        } else {
+          // High-load utility grid bottleneck node
+          ctx.fillStyle = hs.col;
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 1.0;
+          ctx.beginPath();
+          ctx.arc(pinTop.sx, pinTop.sy, (compact ? 2.5 : 3.3) * pinTop.persp, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
 
         ctx.strokeStyle = hs.col;
-        ctx.lineWidth = 1.05;
-        ctx.globalAlpha = w * (0.38 + 0.45 * pulse);
+        ctx.lineWidth = 1.0;
+        ctx.globalAlpha = w * (0.34 + 0.44 * pulse);
         ctx.beginPath();
-        ctx.arc(pt.sx, pt.sy, (compact ? 4.0 + pulse * 3.6 : 5.5 + pulse * 5.0) * pt.persp, 0, Math.PI * 2);
+        ctx.arc(pt.sx, pt.sy, (compact ? 3.8 + pulse * 3.4 : 5.2 + pulse * 4.8) * pt.persp, 0, Math.PI * 2);
         ctx.stroke();
         ctx.globalAlpha = w;
       });
@@ -5342,63 +5357,99 @@
         if (pr.z >= 0) drawSatellite(oIdx);
       });
 
-      // 4. Self-Explanatory Architectural 3D HUD Callouts (Zero Reading of Left Copy Required!)
+      // 4. 4-Quadrant Collision-Free Real-World Regional Telemetry Callouts (Up to 4 Live Named Hubs Simultaneously!)
       if (w > 0.25) {
         const hudA = smoothstep(0.25, 0.75, w);
         const visibleHubs = projHubs
-          .filter((h) => h.pt.z > 0.20)
-          .sort((a, b) => (b.hs.prio * 0.4 + b.pt.z) - (a.hs.prio * 0.4 + a.pt.z));
+          .filter((h) => h.pt.z > 0.14)
+          .sort((a, b) => (b.hs.prio * 0.32 + b.pt.z) - (a.hs.prio * 0.32 + a.pt.z));
 
-        const minSepY = compact ? 24 : 44;
-        const picked = [];
-        visibleHubs.forEach((h) => {
-          if (picked.length < 2 && picked.every((p) => Math.abs(p.pinTop.sy - h.pinTop.sy) > minSepY && p.hs.isDC !== h.hs.isDC)) {
-            picked.push(h);
-          }
-        });
-        visibleHubs.forEach((h) => {
-          if (picked.length < 2 && !picked.includes(h) && picked.every((p) => Math.abs(p.pinTop.sy - h.pinTop.sy) > minSepY)) {
-            picked.push(h);
-          }
-        });
+        const leftPool = visibleHubs.filter((h) => h.pinTop.sx < cx);
+        const rightPool = visibleHubs.filter((h) => h.pinTop.sx >= cx);
 
-        // Sort picked top-to-bottom so upper hub always offsets upward and lower hub downward,
-        // and place compact mobile callouts on opposite left/right sides of the globe for 0 collisions across 0..2pi
-        picked.sort((a, b) => a.pinTop.sy - b.pinTop.sy);
-
-        picked.forEach((h, pIdx) => {
-          let goRight = h.pinTop.sx >= cx - 8;
-          if (compact && picked.length === 2) {
-            const other = picked[1 - pIdx];
-            goRight = Math.abs(h.pinTop.sx - other.pinTop.sx) > 2
-              ? h.pinTop.sx > other.pinTop.sx
-              : pIdx === 1;
-          }
-          const dx = goRight ? (compact ? 26 : 44) : (compact ? -26 : -44);
-          const dy = pIdx === 0 ? -18 : 20;
-          drawHudCallout(
-            h.pinTop.sx,
-            h.pinTop.sy,
-            dx,
-            dy,
-            compact ? h.hs.short : h.hs.label,
-            h.hs.col,
-            hudA
+        const useShort = cw < 560;
+        const pickSideTwo = (pool) => {
+          if (pool.length <= 1) return pool.slice();
+          const first = pool[0];
+          const candidates = pool.filter(
+            (h) =>
+              h !== first &&
+              Math.abs(h.pinTop.sy - first.pinTop.sy) > (compact ? 18 : 28) &&
+              // Prevent dragging two high-latitude northern hubs to opposite poles across the whole globe
+              (Math.max(first.pinTop.sy, h.pinTop.sy) >= cy - rPx * 0.24)
           );
-        });
+          if (!candidates.length) return [first];
+          const second = candidates.find((h) => h.hs.isDC !== first.hs.isDC) || candidates[0];
+          const pair = [first, second];
+          pair.sort((a, b) => a.pinTop.sy - b.pinTop.sy);
+          return pair;
+        };
 
-        if (frontSatScreen && !compact) {
-          const sRight = frontSatScreen.sx >= cx;
-          drawHudCallout(
-            frontSatScreen.sx,
-            frontSatScreen.sy,
-            sRight ? 34 : -34,
-            frontSatScreen.sy < cy ? -22 : 22,
-            'SATELLITE FEED · LIVE',
-            '#0284C7',
-            hudA
-          );
-        }
+        const leftPicked = pickSideTwo(leftPool);
+        const rightPicked = pickSideTwo(rightPool);
+
+        const drawSlotCallout = (h, sideSign, slotIdx, slotCount) => {
+          const text = useShort ? h.hs.short : h.hs.label;
+          ctx.save();
+          ctx.globalAlpha = hudA;
+          ctx.font = `${compact ? '500 7.9px' : '500 9.0px'} "Geist Mono", monospace`;
+          const padX = compact ? 5 : 8;
+          const bh = compact ? 17 : 20;
+          const tw = ctx.measureText(text).width;
+          const bw = Math.round(tw + padX * 2 + 10);
+
+          let bx;
+          if (sideSign < 0) {
+            bx = compact ? 6 : Math.round(clamp(cx - rPx * 1.04 - bw, 8, Math.max(8, cx - rPx * 0.78 - bw)));
+          } else {
+            bx = compact ? Math.max(6, cw - bw - 6) : Math.round(clamp(cx + rPx * 0.78, Math.min(cw - bw - 8, cx + rPx * 0.78), cw - bw - 8));
+          }
+
+          let targetY;
+          if (slotCount === 1) {
+            targetY = clamp(h.pinTop.sy - bh * 0.5, 10, ch - bh - 12);
+          } else if (slotIdx === 0) {
+            targetY = compact ? clamp(cy - rPx * 0.90, 8, cy - bh - 8) : clamp(Math.min(h.pinTop.sy - 16, cy - rPx * 0.52), 12, cy - bh - 10);
+          } else {
+            targetY = compact ? clamp(Math.max(h.pinTop.sy + 8, cy + rPx * 0.36), cy + 8, ch - bh - 10) : clamp(Math.max(h.pinTop.sy + 10, cy + rPx * 0.32), cy + 10, ch - bh - 14);
+          }
+          const by = Math.round(targetY);
+
+          const attachX = sideSign < 0 ? bx + bw : bx;
+          const attachY = by + bh * 0.5;
+          const elbowX = Math.round(lerp(h.pinTop.sx, attachX, 0.52));
+
+          ctx.strokeStyle = 'rgba(245, 245, 243, 0.42)';
+          ctx.lineWidth = 0.95;
+          ctx.beginPath();
+          ctx.moveTo(h.pinTop.sx, h.pinTop.sy);
+          ctx.lineTo(elbowX, attachY);
+          ctx.lineTo(attachX, attachY);
+          ctx.stroke();
+
+          ctx.fillStyle = 'rgba(10, 13, 20, 0.92)';
+          ctx.strokeStyle = h.hs.isDC ? 'rgba(79, 209, 255, 0.36)' : 'rgba(255, 181, 71, 0.38)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(bx, by, bw, bh, 2);
+          else ctx.rect(bx, by, bw, bh);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = h.hs.col;
+          ctx.beginPath();
+          ctx.arc(bx + padX + 2.2, by + bh * 0.5, 2.3, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#F5F5F3';
+          ctx.textBaseline = 'middle';
+          ctx.textAlign = 'left';
+          ctx.fillText(text, bx + padX + 8, by + bh * 0.5 + 0.5);
+          ctx.restore();
+        };
+
+        leftPicked.forEach((h, idx) => drawSlotCallout(h, -1, idx, leftPicked.length));
+        rightPicked.forEach((h, idx) => drawSlotCallout(h, 1, idx, rightPicked.length));
       }
     };
 

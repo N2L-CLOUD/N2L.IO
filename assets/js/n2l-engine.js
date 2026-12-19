@@ -483,16 +483,18 @@
 
     var deg2rad = Math.PI / 180;
     var earthHotspots = [
-      { lat: 39.0 * deg2rad, lon: -77.5 * deg2rad, label: 'DATA CENTERS \u00B7 HEAT SPIKE', short: 'DC HEAT SPIKE', col: '#EA580C', isDC: true, prio: 3 },
-      { lat: -15.8 * deg2rad, lon: -47.9 * deg2rad, label: 'POWER GRID \u00B7 94% LOAD', short: 'GRID 94% LOAD', col: '#D97706', isDC: false, prio: 3 },
-      { lat: 31.0 * deg2rad, lon: -99.5 * deg2rad, label: 'POWER GRID \u00B7 94% LOAD', short: 'GRID 94% LOAD', col: '#D97706', isDC: false, prio: 2 },
-      { lat: 50.1 * deg2rad, lon: 8.7 * deg2rad, label: 'EU POWER GRID \u00B7 92% LOAD', short: 'EU GRID 92%', col: '#D97706', isDC: false, prio: 3 },
-      { lat: 6.5 * deg2rad, lon: 3.4 * deg2rad, label: 'POWER GRID \u00B7 PEAK LOAD', short: 'GRID PEAK LOAD', col: '#D97706', isDC: false, prio: 2 },
-      { lat: 19.1 * deg2rad, lon: 72.8 * deg2rad, label: 'POWER GRID \u00B7 95% LOAD', short: 'GRID 95% LOAD', col: '#D97706', isDC: false, prio: 3 },
-      { lat: 35.7 * deg2rad, lon: 139.7 * deg2rad, label: 'DATA CENTERS \u00B7 HEAT SPIKE', short: 'DC HEAT SPIKE', col: '#EA580C', isDC: true, prio: 3 },
-      { lat: -33.8 * deg2rad, lon: 151.2 * deg2rad, label: 'POWER GRID \u00B7 PEAK LOAD', short: 'GRID PEAK LOAD', col: '#0284C7', isDC: false, prio: 2 }
+      { lat: 39.04 * deg2rad, lon: -77.49 * deg2rad, label: 'N. VIRGINIA \u00B7 4.5+ GW DC CLUSTER', short: 'N. VIRGINIA \u00B7 4.5GW', col: '#4FD1FF', isDC: true, prio: 5 },
+      { lat: 32.78 * deg2rad, lon: -96.80 * deg2rad, label: 'TEXAS ERCOT \u00B7 GW GRID QUEUE', short: 'TEXAS \u00B7 ERCOT QUEUE', col: '#FFB547', isDC: false, prio: 4 },
+      { lat: 33.45 * deg2rad, lon: -112.07 * deg2rad, label: 'PHOENIX \u00B7 300+ MW GRID QUEUE', short: 'PHOENIX \u00B7 GRID QUEUE', col: '#FFB547', isDC: false, prio: 3 },
+      { lat: 39.96 * deg2rad, lon: -82.99 * deg2rad, label: 'OHIO PJM \u00B7 HYPERSCALE BUILDOUT', short: 'OHIO \u00B7 DC BUILDOUT', col: '#4FD1FF', isDC: true, prio: 3 },
+      { lat: -23.55 * deg2rad, lon: -46.63 * deg2rad, label: 'S\u00C3O PAULO \u00B7 LATAM DC CORRIDOR', short: 'S\u00C3O PAULO \u00B7 DC HUB', col: '#4FD1FF', isDC: true, prio: 4 },
+      { lat: 53.35 * deg2rad, lon: -6.26 * deg2rad, label: 'DUBLIN \u00B7 EIRGRID CONNECTION CAP', short: 'DUBLIN \u00B7 GRID CAP', col: '#FFB547', isDC: false, prio: 4 },
+      { lat: 50.11 * deg2rad, lon: 8.68 * deg2rad, label: 'FRANKFURT \u00B7 FLAP-D POWER LIMIT', short: 'FRANKFURT \u00B7 FLAP-D', col: '#FFB547', isDC: false, prio: 4 },
+      { lat: 19.08 * deg2rad, lon: 72.88 * deg2rad, label: 'MUMBAI \u00B7 1+ GW DC EXPANSION', short: 'MUMBAI \u00B7 1+ GW DC', col: '#4FD1FF', isDC: true, prio: 4 },
+      { lat: 1.49 * deg2rad, lon: 103.74 * deg2rad, label: 'JOHOR / SG \u00B7 APAC DC SPILLOVER', short: 'JOHOR \u00B7 APAC DC HUB', col: '#4FD1FF', isDC: true, prio: 4 },
+      { lat: 35.68 * deg2rad, lon: 139.77 * deg2rad, label: 'TOKYO \u00B7 TEPCO GRID BOTTLENECK', short: 'TOKYO \u00B7 TEPCO QUEUE', col: '#FFB547', isDC: false, prio: 4 }
     ];
-    var earthGridLinks = [[1, 0], [0, 2], [0, 3], [3, 4], [4, 5], [5, 6], [6, 7]];
+    var earthGridLinks = [[0, 3], [3, 1], [1, 2], [0, 4], [0, 5], [5, 6], [6, 7], [7, 8], [8, 9]];
 
     // Precompute Applied Lab 3D Neural Lattice
     var nnLayers = [];
@@ -652,7 +654,8 @@
       };
 
       var projHubs = earthHotspots.map(function (hs, idx) {
-        return { hs: hs, idx: idx, pt: spherePt(hs.lat, hs.lon, 1.012), pinTop: spherePt(hs.lat, hs.lon, 1.11) };
+        var p3Top = geo3D(Math.cos(hs.lat), Math.sin(hs.lat), hs.lon, 1.095);
+        return { hs: hs, idx: idx, pt: spherePt(hs.lat, hs.lon, 1.012), pinTop: project(p3Top.x, p3Top.y, p3Top.z, yaw, pitch, sc, cx, cy), p3Top: p3Top };
       });
 
       var frontSatScreen = null;
@@ -703,7 +706,7 @@
           });
           var cProj = corners3D.map(function (c) { return project(c.x, c.y, c.z, yaw, pitch, sc, cx, cy); });
           ctx.save();
-          var beamCol = lockedHub ? '234, 88, 12' : '79, 209, 255';
+          var beamCol = lockedHub && !lockedHub.h.hs.isDC ? '255, 181, 71' : '79, 209, 255';
           for (var f = 0; f < 4; f += 1) {
             var cA = cProj[f], cB = cProj[(f + 1) % 4];
             var grad = ctx.createLinearGradient(prSat.sx, prSat.sy, (cA.sx + cB.sx) * 0.5, (cA.sy + cB.sy) * 0.5);
@@ -726,7 +729,7 @@
             ctx.stroke();
           });
           ctx.fillStyle = 'rgba(' + beamCol + ', 0.22)';
-          ctx.strokeStyle = lockedHub ? '#FB923C' : '#4FD1FF';
+          ctx.strokeStyle = lockedHub && !lockedHub.h.hs.isDC ? '#FFB547' : '#4FD1FF';
           ctx.lineWidth = 1.3;
           ctx.beginPath();
           ctx.moveTo(cProj[0].sx, cProj[0].sy);
@@ -884,20 +887,37 @@
       });
 
       projHubs.forEach(function (item) {
-        if (item.pt.z < 0.06) return;
+        if (item.pt.z < 0.05) return;
+        var pulse = 0.5 + 0.5 * Math.sin(simT * 3.1 + item.idx * 1.3);
         ctx.strokeStyle = item.hs.col;
         ctx.lineWidth = 1.25;
         ctx.beginPath();
         ctx.moveTo(item.pt.sx, item.pt.sy);
         ctx.lineTo(item.pinTop.sx, item.pinTop.sy);
         ctx.stroke();
-        ctx.fillStyle = item.hs.col;
-        ctx.strokeStyle = '#FFFFFF';
+
+        if (item.hs.isDC) {
+          drawIsoCube3D(item.p3Top.x, item.p3Top.y, item.p3Top.z, compact ? 0.025 : 0.030, yaw, pitch, sc, cx, cy, {
+            top: '#E0F7FF', left: '#4FD1FF', front: '#0EA5E9', right: '#0369A1', stroke: '#082F49'
+          }, 1);
+        } else {
+          ctx.fillStyle = item.hs.col;
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 1.0;
+          ctx.beginPath();
+          ctx.arc(item.pinTop.sx, item.pinTop.sy, (compact ? 2.5 : 3.3) * item.pinTop.persp, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        ctx.save();
+        ctx.strokeStyle = item.hs.col;
         ctx.lineWidth = 1.0;
+        ctx.globalAlpha = 0.34 + 0.44 * pulse;
         ctx.beginPath();
-        ctx.arc(item.pinTop.sx, item.pinTop.sy, 3.3 * item.pinTop.persp, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.arc(item.pt.sx, item.pt.sy, (compact ? 3.8 + pulse * 3.4 : 5.2 + pulse * 4.8) * item.pt.persp, 0, Math.PI * 2);
         ctx.stroke();
+        ctx.restore();
       });
 
       ctx.strokeStyle = 'rgba(79, 209, 255, 0.34)';
@@ -919,31 +939,85 @@
       });
 
       var visibleHubs = projHubs
-        .filter(function (h) { return h.pt.z > 0.20; })
-        .sort(function (a, b) { return (b.hs.prio * 0.4 + b.pt.z) - (a.hs.prio * 0.4 + a.pt.z); });
-      var picked = [];
-      visibleHubs.forEach(function (h) {
-        if (picked.length < 2 && picked.every(function (p) { return Math.abs(p.pinTop.sy - h.pinTop.sy) > 44 && p.hs.isDC !== h.hs.isDC; })) {
-          picked.push(h);
+        .filter(function (h) { return h.pt.z > 0.14; })
+        .sort(function (a, b) { return (b.hs.prio * 0.32 + b.pt.z) - (a.hs.prio * 0.32 + a.pt.z); });
+      var leftPool = visibleHubs.filter(function (h) { return h.pinTop.sx < cx; });
+      var rightPool = visibleHubs.filter(function (h) { return h.pinTop.sx >= cx; });
+      var useShort = cw < 560;
+      var pickSideTwo = function (pool) {
+        if (pool.length <= 1) return pool.slice();
+        var first = pool[0];
+        var candidates = pool.filter(function (h) {
+          return (
+            h !== first &&
+            Math.abs(h.pinTop.sy - first.pinTop.sy) > (compact ? 18 : 28) &&
+            Math.max(first.pinTop.sy, h.pinTop.sy) >= cy - rPx * 0.24
+          );
+        });
+        if (!candidates.length) return [first];
+        var second = null;
+        for (var i = 0; i < candidates.length; i += 1) {
+          if (candidates[i].hs.isDC !== first.hs.isDC) { second = candidates[i]; break; }
         }
-      });
-      visibleHubs.forEach(function (h) {
-        if (picked.length < 2 && picked.indexOf(h) === -1 && picked.every(function (p) { return Math.abs(p.pinTop.sy - h.pinTop.sy) > 44; })) {
-          picked.push(h);
-        }
-      });
-      picked.sort(function (a, b) { return a.pinTop.sy - b.pinTop.sy; });
-      picked.forEach(function (h, pIdx) {
-        var goRight = h.pinTop.sx >= cx - 8;
-        if (compact && picked.length === 2) {
-          var other = picked[1 - pIdx];
-          goRight = Math.abs(h.pinTop.sx - other.pinTop.sx) > 2 ? h.pinTop.sx > other.pinTop.sx : pIdx === 1;
-        }
-        drawHudCallout(h.pinTop.sx, h.pinTop.sy, goRight ? (compact ? 26 : 42) : (compact ? -26 : -42), pIdx === 0 ? -18 : 20, compact ? h.hs.short : h.hs.label, h.hs.col, 1);
-      });
-      if (frontSatScreen && !compact) {
-        drawHudCallout(frontSatScreen.sx, frontSatScreen.sy, frontSatScreen.sx >= cx ? 32 : -32, frontSatScreen.sy < cy ? -22 : 22, 'SATELLITE FEED \u00B7 LIVE', '#4FD1FF', 1);
-      }
+        if (!second) second = candidates[0];
+        var pair = [first, second];
+        pair.sort(function (a, b) { return a.pinTop.sy - b.pinTop.sy; });
+        return pair;
+      };
+      var leftPicked = pickSideTwo(leftPool);
+      var rightPicked = pickSideTwo(rightPool);
+
+      var drawSlotCallout = function (h, sideSign, slotIdx, slotCount) {
+        var text = useShort ? h.hs.short : h.hs.label;
+        ctx.save();
+        ctx.font = (compact ? '500 7.9px' : '500 9.0px') + ' "Geist Mono", monospace';
+        var padX = compact ? 5 : 8;
+        var bh = compact ? 17 : 20;
+        var tw = ctx.measureText(text).width;
+        var bw = Math.round(tw + padX * 2 + 10);
+        var bx = sideSign < 0
+          ? (compact ? 6 : Math.round(clamp(cx - rPx * 1.04 - bw, 8, Math.max(8, cx - rPx * 0.78 - bw))))
+          : (compact ? Math.max(6, cw - bw - 6) : Math.round(clamp(cx + rPx * 0.78, Math.min(cw - bw - 8, cx + rPx * 0.78), cw - bw - 8)));
+        var targetY;
+        if (slotCount === 1) targetY = clamp(h.pinTop.sy - bh * 0.5, 10, ch - bh - 12);
+        else if (slotIdx === 0) targetY = compact ? clamp(cy - rPx * 0.90, 8, cy - bh - 8) : clamp(Math.min(h.pinTop.sy - 16, cy - rPx * 0.52), 12, cy - bh - 10);
+        else targetY = compact ? clamp(Math.max(h.pinTop.sy + 8, cy + rPx * 0.36), cy + 8, ch - bh - 10) : clamp(Math.max(h.pinTop.sy + 10, cy + rPx * 0.32), cy + 10, ch - bh - 14);
+        var by = Math.round(targetY);
+        var attachX = sideSign < 0 ? bx + bw : bx;
+        var attachY = by + bh * 0.5;
+        var elbowX = Math.round(lerp(h.pinTop.sx, attachX, 0.52));
+
+        ctx.strokeStyle = 'rgba(245, 245, 243, 0.42)';
+        ctx.lineWidth = 0.95;
+        ctx.beginPath();
+        ctx.moveTo(h.pinTop.sx, h.pinTop.sy);
+        ctx.lineTo(elbowX, attachY);
+        ctx.lineTo(attachX, attachY);
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(10, 13, 20, 0.92)';
+        ctx.strokeStyle = h.hs.isDC ? 'rgba(79, 209, 255, 0.36)' : 'rgba(255, 181, 71, 0.38)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(bx, by, bw, bh, 2);
+        else ctx.rect(bx, by, bw, bh);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = h.hs.col;
+        ctx.beginPath();
+        ctx.arc(bx + padX + 2.2, by + bh * 0.5, 2.3, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#F5F5F3';
+        ctx.textBaseline = 'middle';
+        ctx.textAlign = 'left';
+        ctx.fillText(text, bx + padX + 8, by + bh * 0.5 + 0.5);
+        ctx.restore();
+      };
+
+      leftPicked.forEach(function (h, idx) { drawSlotCallout(h, -1, idx, leftPicked.length); });
+      rightPicked.forEach(function (h, idx) { drawSlotCallout(h, 1, idx, rightPicked.length); });
     };
 
     var renderApplied = function (sc, cx, cy) {
@@ -1065,11 +1139,37 @@
           drawIsoCube3D(n.x, n.y + yBob, n.z, 0.082, yaw, pitch, sc, cx, cy, {
             top: '#CCFBF1', left: '#2DD4BF', front: '#14B8A6', right: '#0F766E', stroke: '#064E3B'
           }, 1);
+          var pulse = 0.5 + 0.5 * Math.sin(simT * 2.6 + n.idx);
+          var ringR = Math.max(compact ? 7 : 12, sc * 0.088) + pulse * Math.max(2, sc * 0.022);
+          ctx.save();
+          ctx.globalAlpha = 0.36 + 0.36 * pulse;
+          ctx.strokeStyle = '#34D399';
+          ctx.lineWidth = 1.15;
+          ctx.beginPath();
+          ctx.arc(pr.sx, pr.sy, ringR * pr.persp, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
           return;
         }
-        var baseR = (n.survivor ? 5.4 : 4.0) * pr.persp;
+        var baseR = Math.max(compact ? 2.3 : 3.8, sc * (n.survivor ? 0.036 : 0.027)) * pr.persp;
         ctx.save();
-        ctx.fillStyle = n.survivor ? '#FFB547' : '#94A3B8';
+        if (n.survivor) {
+          ctx.fillStyle = 'rgba(255, 181, 71, 0.20)';
+          ctx.beginPath();
+          ctx.arc(pr.sx, pr.sy, baseR * 1.85, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        var grad = ctx.createRadialGradient(pr.sx - baseR * 0.3, pr.sy - baseR * 0.3, baseR * 0.1, pr.sx, pr.sy, baseR);
+        if (n.survivor) {
+          grad.addColorStop(0, '#FFFBEB');
+          grad.addColorStop(0.5, '#FFB547');
+          grad.addColorStop(1, '#B45309');
+        } else {
+          grad.addColorStop(0, '#FFFFFF');
+          grad.addColorStop(0.65, '#94A3B8');
+          grad.addColorStop(1, '#475569');
+        }
+        ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.arc(pr.sx, pr.sy, baseR, 0, Math.PI * 2);
         ctx.fill();
