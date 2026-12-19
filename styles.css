@@ -1108,12 +1108,13 @@ body:not(.mc-body):not(.home-body) .site-header {
   text-align: center;
 }
 
-/* ATLAS Subpage Vertical 3-Column Spatial Drift */
+/* ATLAS Subpage Vertical 3-Column Spatial Drift (Obsidian Dark) */
 .atlas-drift-stage {
   position: relative;
   height: 580px;
   overflow: hidden;
-  border-block: 1px solid var(--rule);
+  border-block: 1px solid rgba(245, 245, 243, 0.12);
+  background: rgba(5, 6, 8, 0.72);
 }
 
 .atlas-drift-stage::before,
@@ -1122,19 +1123,19 @@ body:not(.mc-body):not(.home-body) .site-header {
   position: absolute;
   left: 0;
   right: 0;
-  height: 76px;
+  height: 84px;
   z-index: 10;
   pointer-events: none;
 }
 
 .atlas-drift-stage::before {
   top: 0;
-  background: linear-gradient(180deg, var(--bg) 0%, transparent 100%);
+  background: linear-gradient(180deg, #050608 0%, rgba(5, 6, 8, 0) 100%);
 }
 
 .atlas-drift-stage::after {
   bottom: 0;
-  background: linear-gradient(0deg, var(--bg) 0%, transparent 100%);
+  background: linear-gradient(0deg, #050608 0%, rgba(5, 6, 8, 0) 100%);
 }
 
 .atlas-drift-grid {
@@ -1165,19 +1166,20 @@ body:not(.mc-body):not(.home-body) .site-header {
 }
 
 .drift-item {
-  border: 1px solid var(--rule);
+  border: 1px solid rgba(245, 245, 243, 0.13);
   border-radius: 3px;
-  background: var(--bg-solid);
+  background: rgba(10, 13, 19, 0.92);
   overflow: hidden;
   flex-shrink: 0;
   transition: border-color 0.25s ease;
 }
 
 .drift-item:hover {
-  border-color: var(--cyan);
+  border-color: #4FD1FF;
 }
 
 .drift-item img {
+  display: block;
   width: 100%;
   height: 190px;
   object-fit: cover;
@@ -1185,17 +1187,22 @@ body:not(.mc-body):not(.home-body) .site-header {
 
 .drift-item-bar {
   padding: 10px 14px;
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid rgba(245, 245, 243, 0.10);
   display: flex;
   justify-content: space-between;
   align-items: center;
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--text);
+  color: #F5F5F3;
+}
+
+.drift-item-bar strong {
+  font-weight: 500;
+  letter-spacing: 0.02em;
 }
 
 .drift-item-bar span {
-  color: var(--text-faint);
+  color: #4FD1FF;
 }
 
 /* ==========================================================================
@@ -3084,8 +3091,22 @@ body:not(.mc-body):not(.home-body) .site-header {
 }
 
 @media (max-width: 860px) {
+  .atlas-drift-stage {
+    height: 460px;
+  }
   .atlas-drift-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .drift-col {
+    gap: 12px;
+  }
+  .drift-item img {
+    height: 145px;
+  }
+  .drift-item-bar {
+    padding: 8px 10px;
+    font-size: 11px;
   }
   .atlas-drift-grid .drift-col--slow {
     display: none;

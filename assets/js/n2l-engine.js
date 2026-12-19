@@ -1293,18 +1293,58 @@
     /* =====================================================================
        SPATIAL 02 — ORBITARIUM: 3D NASA Solar System Ephemeris & Mars Transfer
        ===================================================================== */
+    var orbitariumAsteroidBelt = (function () {
+      var pts = [];
+      var s = 41923;
+      var rnd = function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+      for (var i = 0; i < 86; i += 1) {
+        pts.push({
+          r: 0.68 + rnd() * 0.10,
+          ang: rnd() * Math.PI * 2,
+          y: (rnd() - 0.5) * 0.032,
+          sz: 0.60 + rnd() * 0.80,
+          a: 0.18 + rnd() * 0.24,
+          spd: 0.16 + rnd() * 0.08
+        });
+      }
+      return pts;
+    })();
+
+    var orbitariumKuiperBelt = (function () {
+      var pts = [];
+      var s = 92717;
+      var rnd = function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+      for (var i = 0; i < 185; i += 1) {
+        pts.push({
+          r: 1.49 + rnd() * 0.19,
+          ang: rnd() * Math.PI * 2,
+          y: (rnd() - 0.5) * 0.090,
+          sz: 0.65 + rnd() * 1.00,
+          a: 0.16 + rnd() * 0.28,
+          icy: rnd() > 0.35,
+          spd: 0.025 + rnd() * 0.025
+        });
+      }
+      return pts;
+    })();
+
     var renderOrbitarium = function (w, baseScale, cx, cy) {
       var compact = cw < 480 || ch < 210;
-      var sc = baseScale * (compact ? 1.04 : 0.96) * lerp(0.90, 1.0, w);
-      var yaw = 0.24 + Math.sin(simT * 0.14) * 0.12 + mouseX * 0.20;
-      var pitch = 0.56 - mouseY * 0.12;
+      var sc = baseScale * (compact ? 0.90 : 0.89) * lerp(0.90, 1.0, w);
+      var yaw = 0.28 + Math.sin(simT * 0.10) * 0.12 + mouseX * 0.22;
+      var pitch = 0.50 - mouseY * 0.10;
 
+      // Full 8-planet + Pluto (tilted Kuiper Belt dwarf planet) J2000 solar system
       var planets = [
-        { name: 'MERCURY', r: 0.28, inc: 0.08, speed: 0.95, phase: 0.8, sz: 2.3, col: '#CBD5E1', rim: '#94A3B8' },
-        { name: 'VENUS', r: 0.46, inc: -0.05, speed: 0.62, phase: 2.4, sz: 3.4, col: '#FDE68A', rim: '#F59E0B' },
-        { name: 'EARTH', r: 0.72, inc: 0.0, speed: 0.38, phase: 3.85, sz: 4.5, col: '#4FD1FF', rim: '#BAE6FD', hasMoon: true },
-        { name: 'MARS', r: 1.00, inc: 0.04, speed: 0.24, phase: 0.62, sz: 3.7, col: '#FB923C', rim: '#EA580C' },
-        { name: 'SATURN', r: 1.34, inc: -0.07, speed: 0.11, phase: 5.25, sz: 5.4, col: '#FCD34D', rim: '#D97706', hasRings: true }
+        { name: 'MERCURY', r: 0.24, inc: 0.11,  speed: 1.38, phase: 1.05, sz: 2.8, col: '#E2E8F0', rim: '#64748B', glow: 'rgba(226, 232, 240, 0.22)' },
+        { name: 'VENUS',   r: 0.35, inc: 0.055, speed: 0.98, phase: 2.65, sz: 3.6, col: '#FEF08A', rim: '#B45309', glow: 'rgba(254, 240, 138, 0.26)' },
+        { name: 'EARTH',   r: 0.47, inc: 0.00,  speed: 0.52, phase: 3.55, sz: 4.5, col: '#38BDF8', rim: '#0369A1', hasMoon: true, glow: 'rgba(79, 209, 255, 0.34)' },
+        { name: 'MARS',    r: 0.60, inc: 0.032, speed: 0.34, phase: 5.05, sz: 3.6, col: '#FB923C', rim: '#9A3412', glow: 'rgba(251, 146, 60, 0.28)' },
+        { name: 'JUPITER', r: 0.91, inc: -0.025, speed: 0.15, phase: 0.42, sz: 7.4, col: '#FDBA74', rim: '#7C2D12', isJupiter: true, glow: 'rgba(253, 186, 116, 0.24)' },
+        { name: 'SATURN',  r: 1.12, inc: 0.045, speed: 0.095, phase: 2.15, sz: 5.8, col: '#FDE68A', rim: '#92400E', hasRings: true, glow: 'rgba(253, 230, 138, 0.22)' },
+        { name: 'URANUS',  r: 1.29, inc: -0.018, speed: 0.060, phase: 4.10, sz: 4.6, col: '#67E8F9', rim: '#0E7490', hasUranusRing: true, glow: 'rgba(103, 232, 249, 0.38)' },
+        { name: 'NEPTUNE', r: 1.43, inc: 0.030, speed: 0.042, phase: 5.45, sz: 4.5, col: '#60A5FA', rim: '#1D4ED8', glow: 'rgba(96, 165, 250, 0.44)' },
+        { name: 'PLUTO',   r: 1.56, inc: 0.22,  speed: 0.028, phase: 1.35, sz: 2.7, col: '#F1F5F9', rim: '#64748B', isDwarf: true, glow: 'rgba(226, 232, 240, 0.28)' }
       ];
 
       var orbPt3 = function (p, ang) {
@@ -1314,36 +1354,87 @@
         return { x: x, y: y, z: z * Math.cos(p.inc) };
       };
 
-      // Ecliptic J2000 reference crosshairs + degree ticks on outer ring
+      // 1. Calibrated J2000 Ecliptic Coordinate Reticle + Outer Degree Ticks (Kuiper Boundary)
       ctx.save();
-      ctx.globalAlpha = w * 0.22;
+      ctx.globalAlpha = w * 0.20;
       ctx.strokeStyle = '#4FD1FF';
-      ctx.lineWidth = 0.8;
+      ctx.lineWidth = 0.75;
       [0, Math.PI * 0.5].forEach(function (axA) {
-        var pA = project(Math.cos(axA) * 1.44, 0, Math.sin(axA) * 1.44, yaw, pitch, sc, cx, cy);
-        var pB = project(-Math.cos(axA) * 1.44, 0, -Math.sin(axA) * 1.44, yaw, pitch, sc, cx, cy);
+        var pA = project(Math.cos(axA) * 1.66, 0, Math.sin(axA) * 1.66, yaw, pitch, sc, cx, cy);
+        var pB = project(-Math.cos(axA) * 1.66, 0, -Math.sin(axA) * 1.66, yaw, pitch, sc, cx, cy);
         ctx.beginPath();
         ctx.moveTo(pA.sx, pA.sy);
         ctx.lineTo(pB.sx, pB.sy);
         ctx.stroke();
       });
+      // Outer J2000 ring + 36 degree ticks
+      for (var tIdx = 0; tIdx < 36; tIdx += 1) {
+        var ta0 = (tIdx / 36) * Math.PI * 2;
+        var ta1 = ((tIdx + 1) / 36) * Math.PI * 2;
+        var tr0 = project(Math.cos(ta0) * 1.64, 0, Math.sin(ta0) * 1.64, yaw, pitch, sc, cx, cy);
+        var tr1 = project(Math.cos(ta1) * 1.64, 0, Math.sin(ta1) * 1.64, yaw, pitch, sc, cx, cy);
+        ctx.globalAlpha = w * 0.16;
+        ctx.beginPath();
+        ctx.moveTo(tr0.sx, tr0.sy);
+        ctx.lineTo(tr1.sx, tr1.sy);
+        ctx.stroke();
+
+        var isMajor = tIdx % 9 === 0;
+        var tickIn = isMajor ? 1.56 : 1.60;
+        var tk0 = project(Math.cos(ta0) * tickIn, 0, Math.sin(ta0) * tickIn, yaw, pitch, sc, cx, cy);
+        ctx.globalAlpha = w * (isMajor ? 0.50 : 0.22);
+        ctx.beginPath();
+        ctx.moveTo(tk0.sx, tk0.sy);
+        ctx.lineTo(tr0.sx, tr0.sy);
+        ctx.stroke();
+      }
       ctx.restore();
 
-      // Draw Keplerian orbits (depth-shaded back -> front)
+      // 2. Depth-shaded Main Asteroid Belt + Outer Kuiper Belt (30-50 AU)
+      ctx.save();
+      orbitariumAsteroidBelt.forEach(function (ab) {
+        var a = ab.ang + simT * ab.spd * 0.18;
+        var pr = project(Math.cos(a) * ab.r, ab.y, Math.sin(a) * ab.r, yaw, pitch, sc, cx, cy);
+        var dA = clamp((pr.z + 1.7) / 3.4, 0.22, 1.0);
+        ctx.globalAlpha = w * ab.a * dA;
+        ctx.fillStyle = '#CBD5E1';
+        ctx.beginPath();
+        ctx.arc(pr.sx, pr.sy, ab.sz * pr.persp, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      orbitariumKuiperBelt.forEach(function (kb) {
+        var a = kb.ang + simT * kb.spd * 0.20;
+        var pr = project(Math.cos(a) * kb.r, kb.y, Math.sin(a) * kb.r, yaw, pitch, sc, cx, cy);
+        var dA = clamp((pr.z + 1.8) / 3.6, 0.20, 1.0);
+        ctx.globalAlpha = w * kb.a * dA;
+        ctx.fillStyle = kb.icy ? '#7DD3FC' : '#E2E8F0';
+        ctx.beginPath();
+        ctx.arc(pr.sx, pr.sy, (compact ? kb.sz * 0.85 : kb.sz) * pr.persp, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.restore();
+
+      // 3. Draw all 8 planetary orbits + Pluto's tilted Kuiper Belt orbit (depth-shaded back -> front)
       planets.forEach(function (p, pIdx) {
-        var segs = 72;
+        var segs = compact ? 52 : 68;
+        var isEarth = pIdx === 2;
+        var isJupiter = pIdx === 4;
+        var isUranus = pIdx === 6;
+        var isNeptune = pIdx === 7;
+        var isPluto = pIdx === 8;
         for (var s = 0; s < segs; s += 1) {
+          if (isPluto && s % 2 === 1) continue;
           var a0 = (s / segs) * Math.PI * 2;
           var a1 = ((s + 1) / segs) * Math.PI * 2;
           var q0 = orbPt3(p, a0);
           var q1 = orbPt3(p, a1);
           var pr0 = project(q0.x, q0.y, q0.z, yaw, pitch, sc, cx, cy);
           var pr1 = project(q1.x, q1.y, q1.z, yaw, pitch, sc, cx, cy);
-          var depthA = clamp(((pr0.z + pr1.z) * 0.5 + 1.5) / 3.0, 0.16, 0.88);
+          var depthA = clamp(((pr0.z + pr1.z) * 0.5 + 1.6) / 3.2, 0.16, 0.92);
           ctx.save();
-          ctx.globalAlpha = w * depthA * (pIdx === 2 ? 0.88 : pIdx === 3 ? 0.70 : 0.42);
-          ctx.strokeStyle = pIdx === 2 ? '#4FD1FF' : pIdx === 3 ? 'rgba(251, 146, 60, 0.78)' : 'rgba(245, 245, 243, 0.48)';
-          ctx.lineWidth = pIdx === 2 ? 1.35 : 0.95;
+          ctx.globalAlpha = w * depthA * (isEarth ? 0.78 : isJupiter ? 0.64 : isNeptune ? 0.54 : isUranus ? 0.48 : isPluto ? 0.34 : 0.32);
+          ctx.strokeStyle = isEarth ? '#4FD1FF' : isJupiter ? '#FFB547' : isUranus ? '#67E8F9' : isNeptune ? '#60A5FA' : isPluto ? '#CBD5E1' : 'rgba(245, 245, 243, 0.48)';
+          ctx.lineWidth = isEarth ? 1.25 : isJupiter ? 1.10 : (isUranus || isNeptune) ? 0.95 : 0.75;
           ctx.beginPath();
           ctx.moveTo(pr0.sx, pr0.sy);
           ctx.lineTo(pr1.sx, pr1.sy);
@@ -1352,81 +1443,183 @@
         }
       });
 
-      // Compute current planetary 3D positions
+      // 4. Compute current 3D positions for all 8 planets
       var pStates = planets.map(function (p) {
-        var ang = p.phase + simT * p.speed * 0.42;
+        var ang = p.phase + simT * p.speed * 0.28;
         var pos = orbPt3(p, ang);
         return { p: p, ang: ang, pos: pos, pr: project(pos.x, pos.y, pos.z, yaw, pitch, sc, cx, cy) };
       });
 
       var earthSt = pStates[2];
-      var marsSt = pStates[3];
-      var saturnSt = pStates[4];
+      var jupSt = pStates[4];
 
-      // 3D Hohmann Robotics Transfer Arc from Earth -> Mars + Autonomous Probe in Flight
-      var uProbe = (simT * 0.22) % 1;
-      var transferPts = [];
-      for (var ts = 0; ts <= 32; ts += 1) {
-        var u = ts / 32;
-        var rT = lerp(earthSt.p.r, marsSt.p.r, smoothstep(0, 1, u));
-        var aT = lerp(earthSt.ang, marsSt.ang + 0.55, u);
-        var yArc = Math.sin(u * Math.PI) * 0.14;
-        var tp = project(Math.cos(aT) * rT, yArc, Math.sin(aT) * rT, yaw, pitch, sc, cx, cy);
-        transferPts.push({ u: u, x: Math.cos(aT) * rT, y: yArc, z: Math.sin(aT) * rT, pr: tp });
+      // 5. Autonomous Space-Robotics Multi-Body Gravity-Assist Trajectory:
+      //    Earth -> Jupiter Hyperbolic Gravity-Assist Slingshot -> Outer System / Kuiper Belt
+      //    Plus 3 faint Monte Carlo policy rollout candidates converging onto Jupiter!
+      var jupRadDir = { x: Math.cos(jupSt.ang), z: Math.sin(jupSt.ang) };
+      var jupTanDir = { x: -Math.sin(jupSt.ang), z: Math.cos(jupSt.ang) };
+      // Periapsis point just outside Jupiter's trailing limb so gravity visibly bends the path
+      var pStart = { x: earthSt.pos.x, y: earthSt.pos.y, z: earthSt.pos.z };
+      var pFlyby = {
+        x: jupSt.pos.x + jupRadDir.x * 0.11 - jupTanDir.x * 0.08,
+        y: jupSt.pos.y + 0.035,
+        z: jupSt.pos.z + jupRadDir.z * 0.11 - jupTanDir.z * 0.08
+      };
+      // Outbound deep-space Kuiper Belt target swung forward along Jupiter's velocity boost
+      var outAng = jupSt.ang + 0.78;
+      var pKuiper = {
+        x: Math.cos(outAng) * 1.56,
+        y: 0.09,
+        z: Math.sin(outAng) * 1.56
+      };
+
+      // Smooth C1 piecewise quadratic Bezier spline: Leg 1 (Earth -> Jupiter), Leg 2 (Jupiter -> Kuiper Belt)
+      // Tangent at pFlyby aligned with Jupiter's prograde boost vector
+      var c1 = {
+        x: (pStart.x + pFlyby.x) * 0.5 - jupTanDir.x * 0.24 + jupRadDir.x * 0.06,
+        y: 0.10,
+        z: (pStart.z + pFlyby.z) * 0.5 - jupTanDir.z * 0.24 + jupRadDir.z * 0.06
+      };
+      // Reflect c1 across pFlyby for exact C1 continuity through the hyperbolic gravity-assist bend!
+      var c2 = {
+        x: pFlyby.x + (pFlyby.x - c1.x) * 0.92,
+        y: pFlyby.y + (pFlyby.y - c1.y) * 0.70 + 0.04,
+        z: pFlyby.z + (pFlyby.z - c1.z) * 0.92
+      };
+
+      var evalAssist = function (u, jitterA, jitterB) {
+        var jA = jitterA || 0;
+        var jB = jitterB || 0;
+        if (u <= 0.5) {
+          var t = u * 2;
+          var mt = 1 - t;
+          var cx1 = c1.x + jA;
+          var cz1 = c1.z - jA * 0.8;
+          return {
+            x: mt * mt * pStart.x + 2 * mt * t * cx1 + t * t * (pFlyby.x + jB * 0.35),
+            y: mt * mt * pStart.y + 2 * mt * t * (c1.y + jA * 0.3) + t * t * pFlyby.y,
+            z: mt * mt * pStart.z + 2 * mt * t * cz1 + t * t * (pFlyby.z + jB * 0.35)
+          };
+        } else {
+          var t2 = (u - 0.5) * 2;
+          var mt2 = 1 - t2;
+          var cx2 = c2.x + jB;
+          var cz2 = c2.z + jA * 0.9;
+          return {
+            x: mt2 * mt2 * (pFlyby.x + jB * 0.35) + 2 * mt2 * t2 * cx2 + t2 * t2 * (pKuiper.x + jB * 1.4),
+            y: mt2 * mt2 * pFlyby.y + 2 * mt2 * t2 * c2.y + t2 * t2 * (pKuiper.y + jA * 0.4),
+            z: mt2 * mt2 * (pFlyby.z + jB * 0.35) + 2 * mt2 * t2 * cz2 + t2 * t2 * (pKuiper.z - jB * 1.1)
+          };
+        }
+      };
+
+      // Draw 3 faint Monte Carlo robotics policy rollout arcs (evaluating alternate delta-v burns)
+      ctx.save();
+      [[-0.14, 0.11], [0.13, -0.10], [0.06, 0.15]].forEach(function (jt) {
+        ctx.globalAlpha = w * 0.24;
+        ctx.strokeStyle = '#4FD1FF';
+        ctx.setLineDash([2, 4]);
+        ctx.lineWidth = 0.85;
+        ctx.beginPath();
+        for (var ms = 0; ms <= 36; ms += 1) {
+          var mp3 = evalAssist(ms / 36, jt[0], jt[1]);
+          var mpr = project(mp3.x, mp3.y, mp3.z, yaw, pitch, sc, cx, cy);
+          if (ms === 0) ctx.moveTo(mpr.sx, mpr.sy);
+          else ctx.lineTo(mpr.sx, mpr.sy);
+        }
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+
+      // Sample optimal selected autonomous guidance trajectory
+      var trajPts = [];
+      for (var ts = 0; ts <= 54; ts += 1) {
+        var u = ts / 54;
+        var q3 = evalAssist(u, 0, 0);
+        trajPts.push({ u: u, x: q3.x, y: q3.y, z: q3.z, pr: project(q3.x, q3.y, q3.z, yaw, pitch, sc, cx, cy) });
       }
 
-      ctx.save();
-      ctx.globalAlpha = w * 0.42;
-      ctx.strokeStyle = '#4FD1FF';
-      ctx.setLineDash([3, 3]);
-      ctx.lineWidth = 1.1;
+      // Planned future dashed corridor
+      ctx.globalAlpha = w * 0.44;
+      ctx.strokeStyle = '#34D399';
+      ctx.setLineDash([4, 3]);
+      ctx.lineWidth = 1.15;
       ctx.beginPath();
-      transferPts.forEach(function (tp, idx) {
+      trajPts.forEach(function (tp, idx) {
         if (idx === 0) ctx.moveTo(tp.pr.sx, tp.pr.sy);
         else ctx.lineTo(tp.pr.sx, tp.pr.sy);
       });
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Bright active burn trail behind probe
-      var activeEnd = Math.max(1, Math.floor(uProbe * (transferPts.length - 1)));
-      ctx.globalAlpha = w * 0.92;
+      // Active flown emerald telemetry trail behind probe
+      var uProbe = (simT * 0.145) % 1;
+      var activeEnd = Math.max(1, Math.floor(uProbe * (trajPts.length - 1)));
+      ctx.globalAlpha = w * 0.94;
       ctx.strokeStyle = '#34D399';
-      ctx.lineWidth = 1.85;
+      ctx.lineWidth = 2.0;
       ctx.beginPath();
       for (var k = 0; k <= activeEnd; k += 1) {
-        if (k === 0) ctx.moveTo(transferPts[k].pr.sx, transferPts[k].pr.sy);
-        else ctx.lineTo(transferPts[k].pr.sx, transferPts[k].pr.sy);
+        if (k === 0) ctx.moveTo(trajPts[k].pr.sx, trajPts[k].pr.sy);
+        else ctx.lineTo(trajPts[k].pr.sx, trajPts[k].pr.sy);
       }
       ctx.stroke();
+
+      // Jupiter Gravity-Assist delta-v periapsis burn ring + velocity boost vector
+      var flybyPr = project(pFlyby.x, pFlyby.y, pFlyby.z, yaw, pitch, sc, cx, cy);
+      var nearSlingshot = Math.exp(-Math.pow((uProbe - 0.50) / 0.13, 2));
+      var dvPulse = 0.55 + 0.45 * Math.sin(simT * 4.2);
+      ctx.globalAlpha = w * (0.42 + 0.50 * nearSlingshot);
+      ctx.strokeStyle = '#FFB547';
+      ctx.lineWidth = 1.3 + nearSlingshot * 0.9;
+      ctx.beginPath();
+      ctx.arc(flybyPr.sx, flybyPr.sy, (5.5 + dvPulse * 3.5 + nearSlingshot * 4.5) * flybyPr.persp, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Gravity-well contour rings around Jupiter
+      [0.10, 0.155].forEach(function (gwR, gIdx) {
+        ctx.globalAlpha = w * (gIdx === 0 ? 0.36 : 0.18) * (0.75 + 0.25 * nearSlingshot);
+        ctx.strokeStyle = gIdx === 0 ? '#FFB547' : '#4FD1FF';
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        for (var gs = 0; gs <= 28; gs += 1) {
+          var ga = (gs / 28) * Math.PI * 2;
+          var gpr = project(jupSt.pos.x + Math.cos(ga) * gwR, jupSt.pos.y, jupSt.pos.z + Math.sin(ga) * gwR, yaw, pitch, sc, cx, cy);
+          if (gs === 0) ctx.moveTo(gpr.sx, gpr.sy);
+          else ctx.lineTo(gpr.sx, gpr.sy);
+        }
+        ctx.stroke();
+      });
       ctx.restore();
 
-      var probeNode = transferPts[activeEnd];
+      var probeNode = trajPts[activeEnd];
+      var probeAhead = trajPts[Math.min(trajPts.length - 1, activeEnd + 2)];
 
-      // Sort Sun + Planets + Probe back-to-front in Z so occlusion is 100% physically accurate!
+      // 6. Depth-sort Sun + all 8 Planets + Autonomous Probe back-to-front in Z
       var sunPr = project(0, 0, 0, yaw, pitch, sc, cx, cy);
       var bodies = [{ kind: 'sun', z: sunPr.z, pr: sunPr }];
       pStates.forEach(function (st) { bodies.push({ kind: 'planet', z: st.pr.z, st: st }); });
-      bodies.push({ kind: 'probe', z: probeNode.pr.z, node: probeNode });
+      bodies.push({ kind: 'probe', z: probeNode.pr.z, node: probeNode, ahead: probeAhead });
       bodies.sort(function (a, b) { return a.z - b.z; });
 
       bodies.forEach(function (b) {
         if (b.kind === 'sun') {
-          var sunR = (compact ? 11 : 15) * b.pr.persp;
+          var sunR = (compact ? 8.2 : 11.8) * b.pr.persp;
           ctx.save();
           ctx.globalAlpha = w;
-          var corona = ctx.createRadialGradient(b.pr.sx, b.pr.sy, sunR * 0.3, b.pr.sx, b.pr.sy, sunR * 2.8);
-          corona.addColorStop(0, 'rgba(255, 251, 235, 0.95)');
-          corona.addColorStop(0.32, 'rgba(255, 181, 71, 0.46)');
+          var corona = ctx.createRadialGradient(b.pr.sx, b.pr.sy, sunR * 0.25, b.pr.sx, b.pr.sy, sunR * 2.35);
+          corona.addColorStop(0, 'rgba(255, 251, 235, 0.98)');
+          corona.addColorStop(0.32, 'rgba(255, 196, 92, 0.50)');
+          corona.addColorStop(0.68, 'rgba(249, 115, 22, 0.12)');
           corona.addColorStop(1, 'rgba(255, 181, 71, 0)');
           ctx.fillStyle = corona;
           ctx.beginPath();
-          ctx.arc(b.pr.sx, b.pr.sy, sunR * 2.8, 0, Math.PI * 2);
+          ctx.arc(b.pr.sx, b.pr.sy, sunR * 2.35, 0, Math.PI * 2);
           ctx.fill();
 
           ctx.fillStyle = '#FFFBEB';
           ctx.beginPath();
-          ctx.arc(b.pr.sx, b.pr.sy, sunR * 0.68, 0, Math.PI * 2);
+          ctx.arc(b.pr.sx, b.pr.sy, sunR * 0.66, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
           return;
@@ -1434,20 +1627,51 @@
 
         if (b.kind === 'probe') {
           var pn = b.node;
-          drawIsoCube3D(pn.x, pn.y, pn.z, compact ? 0.032 : 0.036, yaw, pitch, sc, cx, cy, {
-            top: '#ECFDF5', left: '#34D399', front: '#10B981', right: '#047857', stroke: '#064E3B'
-          }, w);
-          // Miniature solar wings on robotic probe
-          var wL = project(pn.x - 0.085, pn.y, pn.z, yaw, pitch, sc, cx, cy);
-          var wR = project(pn.x + 0.085, pn.y, pn.z, yaw, pitch, sc, cx, cy);
+          var pa = b.ahead;
+          // Forward autonomous optical navigation sensor cone pointing along velocity vector
+          var vdx = pa.pr.sx - pn.pr.sx;
+          var vdy = pa.pr.sy - pn.pr.sy;
+          var vLen = Math.hypot(vdx, vdy) || 1;
+          var ux = vdx / vLen;
+          var uy = vdy / vLen;
+          var coneLen = compact ? 18 : 26;
+          var coneSpread = compact ? 7 : 10;
           ctx.save();
-          ctx.globalAlpha = w * 0.92;
+          var coneGrad = ctx.createLinearGradient(pn.pr.sx, pn.pr.sy, pn.pr.sx + ux * coneLen, pn.pr.sy + uy * coneLen);
+          coneGrad.addColorStop(0, 'rgba(79, 209, 255, 0.42)');
+          coneGrad.addColorStop(1, 'rgba(79, 209, 255, 0)');
+          ctx.globalAlpha = w;
+          ctx.fillStyle = coneGrad;
+          ctx.beginPath();
+          ctx.moveTo(pn.pr.sx, pn.pr.sy);
+          ctx.lineTo(pn.pr.sx + ux * coneLen - uy * coneSpread, pn.pr.sy + uy * coneLen + ux * coneSpread);
+          ctx.lineTo(pn.pr.sx + ux * coneLen + uy * coneSpread, pn.pr.sy + uy * coneLen - ux * coneSpread);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+
+          // Gold robotic spacecraft bus
+          drawIsoCube3D(pn.x, pn.y, pn.z, compact ? 0.028 : 0.034, yaw, pitch, sc, cx, cy, {
+            top: '#FEF3C7', left: '#FBBF24', front: '#34D399', right: '#047857', stroke: '#064E3B'
+          }, w);
+
+          // Twin cyan solar / RTG booms + white high-gain antenna dish
+          var wL = project(pn.x - 0.075, pn.y, pn.z, yaw, pitch, sc, cx, cy);
+          var wR = project(pn.x + 0.075, pn.y, pn.z, yaw, pitch, sc, cx, cy);
+          var dish = project(pn.x, pn.y + 0.036, pn.z, yaw, pitch, sc, cx, cy);
+          ctx.save();
+          ctx.globalAlpha = w * 0.94;
           ctx.strokeStyle = '#4FD1FF';
-          ctx.lineWidth = 2.1;
+          ctx.lineWidth = 2.0;
           ctx.beginPath();
           ctx.moveTo(wL.sx, wL.sy);
           ctx.lineTo(wR.sx, wR.sy);
           ctx.stroke();
+
+          ctx.fillStyle = '#F8FAFC';
+          ctx.beginPath();
+          ctx.arc(dish.sx, dish.sy, (compact ? 2.1 : 2.7) * dish.persp, 0, Math.PI * 2);
+          ctx.fill();
           ctx.restore();
           return;
         }
@@ -1460,48 +1684,159 @@
         ctx.save();
         ctx.globalAlpha = w;
 
-        // Saturn tilted 3D ice rings
-        if (p.hasRings) {
-          ctx.strokeStyle = 'rgba(253, 230, 138, 0.68)';
-          ctx.lineWidth = compact ? 1.5 : 2.1;
+        // Subtle atmospheric limb halo so every world (especially Uranus & Neptune) pops cleanly
+        if (p.glow) {
+          var halo = ctx.createRadialGradient(pr.sx, pr.sy, radPx * 0.7, pr.sx, pr.sy, radPx * 2.4);
+          halo.addColorStop(0, p.glow);
+          halo.addColorStop(1, 'rgba(5, 6, 8, 0)');
+          ctx.fillStyle = halo;
           ctx.beginPath();
-          ctx.ellipse(pr.sx, pr.sy, radPx * 2.25, radPx * 0.82, -0.28, 0, Math.PI * 2);
+          ctx.arc(pr.sx, pr.sy, radPx * 2.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Uranus signature tilted vertical ice ring (back half)
+        if (p.hasUranusRing) {
+          ctx.strokeStyle = 'rgba(165, 243, 252, 0.55)';
+          ctx.lineWidth = compact ? 0.9 : 1.15;
+          ctx.beginPath();
+          ctx.ellipse(pr.sx, pr.sy, radPx * 1.75, radPx * 0.55, 1.15, 0, Math.PI * 2);
           ctx.stroke();
         }
 
-        // Lit 3D planetary sphere
-        var pg = ctx.createRadialGradient(pr.sx - radPx * 0.3, pr.sy - radPx * 0.3, radPx * 0.1, pr.sx, pr.sy, radPx);
+        // Saturn BACK ring half (behind planet sphere)
+        if (p.hasRings) {
+          ctx.strokeStyle = 'rgba(253, 230, 138, 0.52)';
+          ctx.lineWidth = compact ? 1.8 : 2.5;
+          ctx.beginPath();
+          ctx.ellipse(pr.sx, pr.sy, radPx * 2.35, radPx * 0.84, -0.30, Math.PI, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // True Sun-facing directional planetary shading!
+        var sdx = sunPr.sx - pr.sx;
+        var sdy = sunPr.sy - pr.sy;
+        var sLen = Math.hypot(sdx, sdy) || 1;
+        var litX = pr.sx + (sdx / sLen) * radPx * 0.38;
+        var litY = pr.sy + (sdy / sLen) * radPx * 0.38;
+        var pg = ctx.createRadialGradient(litX, litY, radPx * 0.08, pr.sx, pr.sy, radPx);
         pg.addColorStop(0, '#FFFFFF');
-        pg.addColorStop(0.45, p.col);
-        pg.addColorStop(1, p.rim);
+        pg.addColorStop(0.36, p.col);
+        pg.addColorStop(0.78, p.rim);
+        pg.addColorStop(1, '#07090E');
         ctx.fillStyle = pg;
         ctx.beginPath();
         ctx.arc(pr.sx, pr.sy, radPx, 0, Math.PI * 2);
         ctx.fill();
 
+        // Subtle atmospheric/equatorial bands on Jupiter
+        if (p.isJupiter) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(pr.sx, pr.sy, radPx, 0, Math.PI * 2);
+          ctx.clip();
+          ctx.strokeStyle = 'rgba(180, 83, 9, 0.45)';
+          ctx.lineWidth = Math.max(1.0, radPx * 0.18);
+          ctx.beginPath();
+          ctx.moveTo(pr.sx - radPx, pr.sy - radPx * 0.25);
+          ctx.lineTo(pr.sx + radPx, pr.sy - radPx * 0.18);
+          ctx.moveTo(pr.sx - radPx, pr.sy + radPx * 0.24);
+          ctx.lineTo(pr.sx + radPx, pr.sy + radPx * 0.30);
+          ctx.stroke();
+          ctx.restore();
+
+          // 2 Galilean moons orbiting Jupiter
+          [0, 1].forEach(function (gm) {
+            var gAng = simT * (gm === 0 ? 1.55 : 0.95) + gm * 2.6;
+            var gR = gm === 0 ? 0.088 : 0.128;
+            var gPr = project(st.pos.x + Math.cos(gAng) * gR, st.pos.y + 0.01, st.pos.z + Math.sin(gAng) * gR, yaw, pitch, sc, cx, cy);
+            ctx.fillStyle = gm === 0 ? '#FEF3C7' : '#BAE6FD';
+            ctx.beginPath();
+            ctx.arc(gPr.sx, gPr.sy, (compact ? 1.15 : 1.45) * gPr.persp, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+        // Saturn FRONT ring half (drawn in front of planet sphere for true 3D occlusion!)
+        if (p.hasRings) {
+          ctx.strokeStyle = 'rgba(253, 230, 138, 0.82)';
+          ctx.lineWidth = compact ? 1.9 : 2.6;
+          ctx.beginPath();
+          ctx.ellipse(pr.sx, pr.sy, radPx * 2.35, radPx * 0.84, -0.30, 0, Math.PI);
+          ctx.stroke();
+          ctx.strokeStyle = 'rgba(245, 158, 11, 0.45)';
+          ctx.lineWidth = compact ? 0.9 : 1.2;
+          ctx.beginPath();
+          ctx.ellipse(pr.sx, pr.sy, radPx * 1.85, radPx * 0.66, -0.30, 0, Math.PI);
+          ctx.stroke();
+        }
+
         // Earth's orbiting Moon
         if (p.hasMoon) {
-          var mAng = simT * 1.65;
-          var mPr = project(st.pos.x + Math.cos(mAng) * 0.11, st.pos.y + 0.02, st.pos.z + Math.sin(mAng) * 0.11, yaw, pitch, sc, cx, cy);
-          ctx.strokeStyle = 'rgba(245, 245, 243, 0.28)';
-          ctx.lineWidth = 0.75;
+          var mAng = simT * 1.85;
+          var mPr = project(st.pos.x + Math.cos(mAng) * 0.085, st.pos.y + 0.015, st.pos.z + Math.sin(mAng) * 0.085, yaw, pitch, sc, cx, cy);
+          ctx.strokeStyle = 'rgba(245, 245, 243, 0.24)';
+          ctx.lineWidth = 0.7;
           ctx.beginPath();
-          ctx.ellipse(pr.sx, pr.sy, 0.11 * sc * pr.persp, 0.11 * sc * pr.persp * Math.sin(pitch), 0, 0, Math.PI * 2);
+          ctx.ellipse(pr.sx, pr.sy, 0.085 * sc * pr.persp, 0.085 * sc * pr.persp * Math.sin(pitch), 0, 0, Math.PI * 2);
           ctx.stroke();
           ctx.fillStyle = '#F8FAFC';
           ctx.beginPath();
-          ctx.arc(mPr.sx, mPr.sy, 1.5 * mPr.persp, 0, Math.PI * 2);
+          ctx.arc(mPr.sx, mPr.sy, 1.35 * mPr.persp, 0, Math.PI * 2);
           ctx.fill();
+        }
+        // Subtle NASA-Eyes-style telemetry micro-labels on Desktop for unmistakable planetary recognition
+        if (!compact && w > 0.45 && p.name !== 'MERCURY' && p.name !== 'VENUS') {
+          ctx.save();
+          ctx.globalAlpha = w * 0.62;
+          ctx.font = '500 8px "Geist Mono", monospace';
+          ctx.fillStyle = p.name === 'EARTH' ? '#7DD3FC' : p.name === 'JUPITER' ? '#FDBA74' : p.name === 'URANUS' ? '#A5F3FC' : p.name === 'NEPTUNE' ? '#93C5FD' : 'rgba(245, 245, 243, 0.72)';
+          ctx.textAlign = pr.sx < cx ? 'right' : 'left';
+          ctx.fillText(p.name, pr.sx + (pr.sx < cx ? -(radPx + 6) : (radPx + 6)), pr.sy + 3);
+          ctx.restore();
         }
         ctx.restore();
       });
 
+      // 7. Grounded, Non-Overlapping HUD Callouts
       if (w > 0.25) {
         var hudA = smoothstep(0.25, 0.75, w);
-        drawHudCallout(earthSt.pr.sx, earthSt.pr.sy, earthSt.pr.sx < cx ? -22 : 22, -22, compact ? 'EARTH \u00B7 J2000' : 'EARTH \u00B7 NASA J2000 EPHEMERIS', '#4FD1FF', hudA);
-        drawHudCallout(probeNode.pr.sx, probeNode.pr.sy, probeNode.pr.sx >= cx ? 24 : -24, 22, compact ? 'MARS TRANSFER' : 'ROBOTICS MARS TRANSFER', '#34D399', hudA);
+        var kuiperAng = compact ? -0.38 : -0.62;
+        var kuiperAnchor = project(Math.cos(kuiperAng) * 1.56, 0, Math.sin(kuiperAng) * 1.56, yaw, pitch, sc, cx, cy);
+        drawHudCallout(
+          kuiperAnchor.sx,
+          kuiperAnchor.sy,
+          compact ? 14 : 20,
+          compact ? -24 : -22,
+          compact ? 'KUIPER BELT \u00B7 J2000' : 'KUIPER BELT \u00B7 30\u201350 AU (J2000)',
+          '#4FD1FF',
+          hudA
+        );
+        drawHudCallout(
+          jupSt.pr.sx,
+          jupSt.pr.sy,
+          jupSt.pr.sx < cx ? -20 : 20,
+          compact ? 22 : 24,
+          compact ? 'JUPITER GRAVITY ASSIST' : 'JUPITER GRAVITY ASSIST (\u0394v)',
+          '#FFB547',
+          hudA
+        );
         if (!compact) {
-          drawHudCallout(saturnSt.pr.sx, saturnSt.pr.sy, saturnSt.pr.sx >= cx ? 22 : -22, -20, 'OUTER SYSTEM \u00B7 SATURN', '#FFB547', hudA);
+          var probeSide = probeNode.pr.sx < cx ? -24 : 24;
+          var probeYOff = probeNode.pr.sy > cy ? 24 : -24;
+          if (Math.abs(probeNode.pr.sx - jupSt.pr.sx) < 110 && Math.abs(probeNode.pr.sy - jupSt.pr.sy) < 70) {
+            probeSide = jupSt.pr.sx < cx ? 28 : -28;
+            probeYOff = -28;
+          }
+          drawHudCallout(
+            probeNode.pr.sx,
+            probeNode.pr.sy,
+            probeSide,
+            probeYOff,
+            'AUTONOMOUS PROBE \u00B7 POLICY ROLLOUT',
+            '#34D399',
+            hudA
+          );
         }
       }
     };
