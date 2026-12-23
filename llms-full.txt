@@ -71,9 +71,9 @@ Runs the mission pipelines: engineers deterministic frontier neural-network syst
 - **VectorScope Cyber (`https://n2l.dev/vectorscope.html`):** Internal R&D platform using neural networks to monitor AI attack surfaces and flag emerging threats in real time.
 
 ### 03 · Media Lab (`https://n2l.dev/media-lab.html`)
-Shares what we find: turns verified mission findings into accessible public science media at **TekBeacon.org** (`https://tekbeacon.org`).
-- **Science Video Broadcasts:** Plain-language science video broadcasts and visual explainers built for chemists, grid engineers, operators, and curious readers alike — 100% open with zero paywalls.
-- **Zero-Paywall Open Technical Reports:** Structured technical dossiers pairing visible physics limits, failed-candidate records, and expired-patent trails while keeping core formulas sealed.
+Operates **TekBeacon.org** (`https://tekbeacon.org`), a zero-paywall Fourth Industrial Revolution broadcast network translating frontier breakthroughs into plain-language explainers — with verified N2L mission briefings featured as a flagship original series.
+- **4IR & Science Broadcasts:** Open translation layer covering physics, math, compute, robotics, energy, biotech, and N2L missions through plain-language motion-graphic broadcasts — 100% open with zero paywalls.
+- **Zero-Paywall Open Technical Reports:** Companion dossiers for N2L mission broadcasts publishing visible physics limits, failed-candidate records, and expired-patent trails while keeping core formulas sealed.
 
 ---
 

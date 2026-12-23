@@ -13,7 +13,7 @@ Building with Transformers, GANs, and CNNs since 2019, Herb Chiposi architected 
 ## Three Labs
 - [Spatial Intelligence Lab](https://n2l.dev/spatial-lab.html): Satalytics, Orbitarium, ATLAS World Models
 - [Applied Intelligence Lab](https://n2l.dev/applied-intelligence-lab.html): Anubis, VectorScope Cyber
-- [Media Lab](https://n2l.dev/media-lab.html): TekBeacon.org plain-language science video broadcasts and zero-paywall open reports
+- [Media Lab](https://n2l.dev/media-lab.html): TekBeacon.org zero-paywall Fourth Industrial Revolution broadcast network & N2L mission briefings
 
 ## Active & Queued Missions
 - [Mission 01 (Active): Server Cooling Without Forever Chemicals](https://n2l.dev/mission-pfas-cooling.html)

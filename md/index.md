@@ -30,7 +30,7 @@ Every verified mission finding is shared in **Plain English**, **Technical Specs
 
 1. **[Spatial Intelligence Lab](https://n2l.dev/spatial-lab.html)** — [Satalytics](https://n2l.dev/satalytics.html), [Orbitarium](https://n2l.dev/orbitarium.html), and [ATLAS World Models](https://n2l.dev/atlas.html).
 2. **[Applied Intelligence Lab](https://n2l.dev/applied-intelligence-lab.html)** — [Anubis](https://n2l.dev/anubis.html) and [VectorScope Cyber](https://n2l.dev/vectorscope.html).
-3. **[Media Lab](https://n2l.dev/media-lab.html)** — Plain-language science video broadcasts and zero-paywall open technical reports at [TekBeacon.org](https://tekbeacon.org).
+3. **[Media Lab](https://n2l.dev/media-lab.html)** — Operates [TekBeacon.org](https://tekbeacon.org), a zero-paywall Fourth Industrial Revolution broadcast network featuring N2L mission briefings and open technical reports as a flagship original series.
 
 ## Links
 
